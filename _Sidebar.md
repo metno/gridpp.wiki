@@ -3,6 +3,7 @@
   - [[Nearest neighbour]]
   - [[Smart neighbour]]
   - [[Elevation gradient]]
+  - [[Coastal gradient]]
 * [[Calibration]]
   - [[Kriging]]
   - [[Neighbourhood methods]]
