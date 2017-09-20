@@ -5,6 +5,7 @@
   - [[Elevation gradient]]
   - [[Coastal gradient]]
 * [[Calibration]]
+  - [[Coastal]]
   - [[Kriging]]
   - [[Neighbourhood methods]]
   - [[Quantile mapping]]
