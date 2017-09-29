@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Basic usage]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
   - [[Smart neighbour]]
