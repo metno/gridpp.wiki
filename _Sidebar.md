@@ -4,6 +4,7 @@
   - [[Smart neighbour]]
   - [[Elevation gradient]]
   - [[Coastal gradient]]
+  - [[Gradient]]
 * [[Calibration]]
   - [[Coastal]]
   - [[Kriging]]
