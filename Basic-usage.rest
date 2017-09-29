@@ -4,6 +4,24 @@ Gridpp is a command-line tool, which is run as follows:
 
    gridpp <input_file> <output_file> -v <variable> -d <downscaler> -c <calibrator>
 
-where **input_file** is a NetCDF file with forecast data and **output_file** is a NetCDF template file with a desired output grid. Gridpp will process variables specified by -v by applying a **downscaler** and one or more **calibrators**. Multiple variables can be processed in a single command.
+where **input_file** is a NetCDF file with forecast data and **output_file** is a NetCDF template file with a desired output grid. Gridpp will process variables specified by -v by applying a **downscaler** and one or more **calibrators**. 
 
 Downscalers interpolate data from the grid found in the input file onto the grid found in the output file. Calibrators adjusts the data (e.g. bias correcting) on the final output grid.
+
+Processing multiple variables
+-----------------------------
+
+Multiple variables can be processed in a single command. This is done by stringing several -v -d -c options together as follows:
+
+.. code-block:: bash
+
+   gridpp <input_file> <output_file> -v <var1> -d <d1> -c <c1> -v <var2> -d <d2> -c <c2>
+
+The same result can be achieved with two invocations of the gridpp command:
+.. code-block:: bash
+
+   gridpp <input_file> <output_file> -v <var1> -d <d1> -c <c1>
+   gridpp <input_file> <output_file> -v <var2> -d <d2> -c <c2>
+
+Using two separate invocations takes long time, since any caching of nearest neighbours used in the downscaling is lost. However, the overall memory requirement is lower, since only one variable is kept in memory at a time.
+
