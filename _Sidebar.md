@@ -1,4 +1,4 @@
-* [[Home]]
+* [[Introduction]]
 * [[Basic usage]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
