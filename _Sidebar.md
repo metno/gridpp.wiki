@@ -1,4 +1,4 @@
-* [[Introduction]]
+* [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Basic usage]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
