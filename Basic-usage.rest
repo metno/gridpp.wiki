@@ -11,7 +11,7 @@ Downscalers interpolate data from the grid found in the input file onto the grid
 Processing multiple variables
 -----------------------------
 
-Multiple variables can be processed in a single command. This is done by stringing several `-v -d -c` options together:
+Multiple variables can be processed in a single command. This is done by stringing several :code:`-v -d -c` options together:
 
 .. code-block:: bash
 
