@@ -3,6 +3,8 @@ Gridpp supports NetCDF/CF files.
 Input files
 -----------
 
+The name of the latitude variable can be specified using the “lat” option.
+
 Output files
 ------------
 
