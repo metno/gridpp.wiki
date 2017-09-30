@@ -7,6 +7,7 @@
   - [[Elevation gradient]]
   - [[Coastal gradient]]
   - [[Gradient]]
+  - [[Pressure]]
 * [[Calibration]]
   - [[Coastal]]
   - [[Kriging]]
