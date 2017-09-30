@@ -1,0 +1,1 @@
+Pressure decreases with height quite predictably. This downscaler adjusts the nearest neighbour up or down by assuming a standard atmosphere. This downscaler should only be used for pressure variables.
