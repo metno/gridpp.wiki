@@ -10,7 +10,6 @@ In order to test gridpp, download these two example files: [[input|http://thredd
 
 About the dataset
 -----------------
-Coming soon
 
 This file contains weather forecasts at 2.5 km resolution from the Metcoop-Arome model used operationally by the Norwegian Meteorological Institute and Swedish Meteorological and Hydrological Institute. Temperature, wind speed, and precipitation is included. This will allow you to test most of the features of gridpp.
 
