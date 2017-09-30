@@ -1,6 +1,6 @@
 [This wiki is under construction]
 
-Gridpp is a command-line program to post-processes weather forecast files. The software supports:
+Gridpp is a program to post-processes weather forecast files. The software supports:
 - Downscaling from one grid resolution to another
 - Calibrating based on observations
 
