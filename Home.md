@@ -4,7 +4,7 @@ Gridpp is a command-line program to post-processes weather forecast files. The s
 
 Download example files
 ----------------------
-In order to test gridpp, download these two example files: [[input| /thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file.
+In order to test gridpp, download these two example files: [[input| |http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file.
 
 About the dataset
 -----------------
