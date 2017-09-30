@@ -6,7 +6,7 @@ Gridpp is a program to post-processes weather forecast files. The software suppo
 
 Download example files
 ----------------------
-In order to test gridpp, download these two example files: [[input|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file (315 MB) and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file (58 MB).
+In order to test gridpp, download these two example files: [[input|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file (315 MB) and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file (0.7 MB).
 
 About the dataset
 -----------------
