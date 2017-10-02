@@ -9,3 +9,4 @@ In many application, smoothing the field spatially can be beneficial. This can a
 The method is relevant for temperature, wind speed, and precipitation.
 
 [[images/smart.jpg]]
+[[images/orig.jpg]]
