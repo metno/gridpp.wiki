@@ -8,6 +8,9 @@ Download example files
 ----------------------
 In order to test gridpp, download these two example files: [[input|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file (315 MB) and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file (0.7 MB).
 
+The output file contains a small domain covering south eastern Norway. Downloading the
+[[output_large|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output_large.nc]] file (58 MB) if you want to test gridpp on the whole Scandinavian peninsula.
+
 About the dataset
 -----------------
 
