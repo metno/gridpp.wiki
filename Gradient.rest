@@ -12,6 +12,7 @@ For temperature, a standard 6.5°C/km lapse rate is often applied. In gridpp, th
 
    gridpp <input> <output> -v T -d gradient constantGradient=-0.0065
    
+[[images/elev.jpg]]
 
 Land-sea gradient
 -----------------
