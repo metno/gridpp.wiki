@@ -7,3 +7,5 @@ If the nearest neighbour is very close to the correct elevation, it makes sense 
 In many application, smoothing the field spatially can be beneficial. This can also be done with this method by allowing the average to be taken of several similar points. The “numSmart” option specified how many smart neighbours to average. If 5 is chosen, then the best 5 neighbours will be averaged.
 
 The method is relevant for temperature, wind speed, and precipitation.
+
+[[images/smart.jpg]]
