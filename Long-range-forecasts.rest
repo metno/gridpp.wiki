@@ -1,0 +1,6 @@
+Temperature
+===========
+
+.. code-block:: bash
+
+  gridpp 0.25_degrees_grid.nc 5km_grid.nc -v T -d bilinear -c qq -p [parameter_file]
