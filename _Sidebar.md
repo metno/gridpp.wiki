@@ -16,3 +16,4 @@
   - [[Wind direction]]
   - [[Zaga]]
 * [[Parameter estimation]]
+* [[gridpp on Yr.no]]
