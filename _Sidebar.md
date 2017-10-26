@@ -17,3 +17,5 @@
   - [[Zaga]]
 * [[Parameter estimation]]
 * [[gridpp on Yr.no]]
+  - [[Short-range forecasts]]
+  - [[Long-range forecasts]]
