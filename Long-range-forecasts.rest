@@ -1,3 +1,5 @@
+The following gridpp commands are used to produce the long-range griddet forecasts for Norway.
+
 Temperature
 ===========
 
