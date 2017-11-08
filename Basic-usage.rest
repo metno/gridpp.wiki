@@ -24,5 +24,5 @@ The same result can be achieved with two invocations of the gridpp command:
    gridpp <input_file> <output_file> -v <var1> -d <d1> -c <c1>
    gridpp <input_file> <output_file> -v <var2> -d <d2> -c <c2>
 
-Using two separate invocations takes long time, since any caching of nearest neighbours used in the downscaling is lost. However, the overall memory requirement is lower, since only one variable is kept in memory at a time.
+Using two separate invocations takes longer since any caching of nearest neighbours used in the downscaling is lost. However, the overall memory requirement is lower, since only one variable is kept in memory at a time.
 
