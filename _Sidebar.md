@@ -4,8 +4,6 @@
 * [[Downscaling]]
   - [[Nearest neighbour]]
   - [[Smart neighbour]]
-  - [[Elevation gradient]]
-  - [[Coastal gradient]]
   - [[Gradient]]
   - [[Pressure]]
 * [[Calibration]]
