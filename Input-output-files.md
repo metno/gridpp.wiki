@@ -7,11 +7,6 @@ In addition, the files must contain variables that specify the latitude and long
 
 Some methods use elevation and/or land-area-fraction information. To use these methods, both input and output files must contain these fields.
 
-Input files
------------
-
-The name of the latitude variable can be specified using the “lat” option.
-
 Output files
 ------------
 
