@@ -12,4 +12,12 @@ Different input and output variables
 .. code-block:: bash
 
   gridpp in.nc out.nc -vi precipitation_amount -v precip_amount_neighbourhood\
-       -c neighbourhood radius=3
+                      -c neighbourhood radius=3
+
+Diagnosing variables
+====================
+
+.. code-block:: bash
+
+  gridpp in.nc out.nc -v symbol\
+                      -c metnoSymbol pressure=air_pressure precipitation=precipitation_amount
