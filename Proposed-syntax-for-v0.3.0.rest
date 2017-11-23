@@ -24,7 +24,7 @@ Diagnosing variables
   gridpp in.nc out.nc -vi precipitation_amount_acc -v precipitation_amount
                       -c deaccumulate
 
-  gridpp in.nc out.nc -v symbol\
+  gridpp in.nc out.nc -v symbol -d bypass\
                       -c metnoSymbol pressure=air_pressure
                                      precipitation=precipitation_amount
                                      temperature=air_temperature_2m
