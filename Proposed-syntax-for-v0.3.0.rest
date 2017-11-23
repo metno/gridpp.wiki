@@ -30,7 +30,14 @@ Diagnosing variables
                       -c metnoSymbol pressure=air_pressure
                                      precipitation=precipitation_amount
                                      temperature=air_temperature_2m
+Multiple outputs
+================
 
+.. code-block:: bash
+
+  gridpp in.nc out.nc -v pop -d bypass
+                      -v precipitation
+                         -c zaga popVariable=pop
 Specifying attributes
 =====================
 
