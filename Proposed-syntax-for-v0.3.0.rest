@@ -22,3 +22,4 @@ Diagnosing variables
   gridpp in.nc out.nc -v symbol\
                       -c metnoSymbol pressure=air_pressure
                                      precipitation=precipitation_amount
+                                     temperature=air_temperature_2m
