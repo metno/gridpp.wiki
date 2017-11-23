@@ -6,8 +6,8 @@ Regular
 
   gridpp in.nc out.nc -v air_temperature -d bilinear -c regression -p params.nc
 
-Regular
-=======
+Different input and output variables
+====================================
 
 .. code-block:: bash
 
