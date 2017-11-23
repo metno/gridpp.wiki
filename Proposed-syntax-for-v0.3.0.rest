@@ -11,4 +11,5 @@ Regular
 
 .. code-block:: bash
 
-  gridpp in.nc out.nc -vi precip -v precip_neighbourhood -c neighbourhood radius=3
+  gridpp in.nc out.nc -vi precipitation_amount -v precip_amount_neighbourhood\
+       -c neighbourhood radius=3
