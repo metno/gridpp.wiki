@@ -19,10 +19,10 @@ Diagnosing variables
 
 .. code-block:: bash
 
+  gridpp in.nc out.nc -vi precipitation_amount_acc -v precipitation_amount\
+                      -c deaccumulate
+
   gridpp in.nc out.nc -v symbol\
                       -c metnoSymbol pressure=air_pressure
                                      precipitation=precipitation_amount
                                      temperature=air_temperature_2m
-
-  gridpp in.nc out.nc -vi precipitation_amount_acc -v precipitation_amount\
-                      -c deaccumulate
