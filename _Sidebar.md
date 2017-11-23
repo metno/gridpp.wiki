@@ -14,7 +14,4 @@
   - [[Wind direction]]
   - [[Zaga]]
 * [[Parameter estimation]]
-* [[gridpp on Yr.no]]
-  - [[Short-range forecasts]]
-  - [[Long-range forecasts]]
 * [[Proposed syntax for v0.3.0]]
