@@ -20,4 +20,5 @@ Diagnosing variables
 .. code-block:: bash
 
   gridpp in.nc out.nc -v symbol\
-                      -c metnoSymbol pressure=air_pressure precipitation=precipitation_amount
+                      -c metnoSymbol pressure=air_pressure
+                                     precipitation=precipitation_amount
