@@ -11,7 +11,7 @@ Different input and output variables
 
 .. code-block:: bash
 
-  gridpp in.nc out.nc -vi precipitation_amount -v precip_amount_neighbourhood\
+  gridpp in.nc out.nc -vi precipitation_amount -v precip_amount_neighbourhood
                       -c neighbourhood radius=3
 
 Diagnosing variables
@@ -19,7 +19,7 @@ Diagnosing variables
 
 .. code-block:: bash
 
-  gridpp in.nc out.nc -vi precipitation_amount_acc -v precipitation_amount\
+  gridpp in.nc out.nc -vi precipitation_amount_acc -v precipitation_amount
                       -c deaccumulate
 
   gridpp in.nc out.nc -v symbol\
@@ -34,5 +34,5 @@ Specifying attributes
 
   gridpp in.nc out.nc -vi precipitation_amount_acc
                       -v precipitation_amount
-                           units=mm standard_name=precipitation_amount\
+                           units=mm standard_name=precipitation_amount
                       -c deaccumulate
