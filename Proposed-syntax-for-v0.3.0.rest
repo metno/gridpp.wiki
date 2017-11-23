@@ -16,6 +16,8 @@ Different input and output variables
   gridpp in.nc out.nc -vi precipitation_amount -v precip_amount_neighbourhood
                       -c neighbourhood radius=3
 
+The output variable will have no units nor standard_name.
+
 Diagnosing variables
 ====================
 
