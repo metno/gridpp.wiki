@@ -26,3 +26,13 @@ Diagnosing variables
                       -c metnoSymbol pressure=air_pressure
                                      precipitation=precipitation_amount
                                      temperature=air_temperature_2m
+
+Specifying attributes
+=====================
+
+.. code-block:: bash
+
+  gridpp in.nc out.nc -vi precipitation_amount_acc
+                      -v precipitation_amount
+                           units=mm standard_name=precipitation_amount\
+                      -c deaccumulate
