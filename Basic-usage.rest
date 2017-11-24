@@ -17,7 +17,8 @@ Multiple variables can be processed in a single command. This is done by stringi
 
 .. code-block:: bash
 
-   gridpp <input_file> <output_file> -v <var1> -d <d1> -c <c1> -v <var2> -d <d2> -c <c2>
+   gridpp <input_file> <output_file> -v <var1> -d <d1> -c <c1>
+                                     -v <var2> -d <d2> -c <c2>
 
 The same result can be achieved with two invocations of the gridpp command:
 
