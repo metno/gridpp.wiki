@@ -10,6 +10,10 @@ where **input_file** is a NetCDF file with forecast data and **output_file** is 
 
 Downscalers interpolate data from the grid found in the input file onto the grid found in the output file. Calibrators adjusts the data (e.g. bias-correcting) on the final output grid.
 
+.. code-block:: bash
+
+   gridpp input.nc output.nc -v <variable> -d <downscaler> -c <calibrator>
+
 Processing multiple variables
 -----------------------------
 
