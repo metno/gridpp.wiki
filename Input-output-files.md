@@ -1,7 +1,7 @@
 Basic requirements
 ------------------
 
-Gridpp supports NetCDF/CF files. The format allows 4 dimensions: x, y, time, and ensemble_member. The files can have additional dimensions, but these will be ignored. The dimenion names are auto-detected, but can all be specified using options.
+Gridpp supports NetCDF files. The format allows 4 dimensions: x, y, time, and ensemble_member. The files can have additional dimensions, but these will be ignored. The dimension names are auto-detected, but can all be specified using options.
 
 In addition, the files must contain variables that specify the latitude and longitude of all grid points. These variables can be 1D vectors for data on regular lat/lon grids. Otherwise they must be 2D.
 
