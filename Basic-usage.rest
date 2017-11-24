@@ -1,3 +1,5 @@
+[This page uses the new syntax in v0.3.0]
+
 Gridpp is a command-line tool, which is run as follows:
 
 .. code-block:: bash
