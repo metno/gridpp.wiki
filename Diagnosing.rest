@@ -3,7 +3,7 @@ Gridpp can diagnose a number of variables based on other variables. This is impl
 Wind
 ----
 
-Wind can be represented by speed and direction or by x and y components. 
+Wind can be represented by speed and direction or by x and y components, which must exist. 
 
 .. code-block:: bash
 
