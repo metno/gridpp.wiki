@@ -1,0 +1,5 @@
+Variables, such as precipitation, are often accumulated in the file. Sometimes operations should be done on deaccumulated fields. To do this use the deaccumulate calibrator:
+
+.. code-block:: bash
+
+  gridpp input.nc output.nc -v precipitation_amount_acc -c deaccumulate
