@@ -1,14 +1,22 @@
 Variable names
 --------------
 
-Gridpp processes fields based on their variable names in the NetCDF files. The variable is not required to exist in the output file. Gridpp will simply write a new variable. Gridpp will write attributes (such as standard_name and units) into the output file if it knows what they are. There are determined in this order:
+Gridpp processes fields based on their variable names in the NetCDF files. The variable is not required to exist in the output file. Gridpp will simply write a new variable.
+
+NetCDF/CF attributes
+--------------------
+
+The [[NetCDF/CF|http://cfconventions.org/]] standard requires that variables are annotated with units and standard_name attributes. Gridpp does not contain any logic to figure out what these should be, so these must be provided by the user. Gridpp will write attributes into the output file if it knows what they are. There are determined in this order:
 
 1) Attributes are provided on the command-line
 2) Attributes are already present in the output file (i.e. when a variable is being overwritten).
+3) Attributes are copied from the variable in the input file
+
+The attributes can be specified on the command-line as follows:
 
 .. code-block:: bash
 
-   gridpp <input_file> <output_file> -vi precip -v precip_acc -c accumulate
+   gridpp <input_file> <output_file> -v precip units=mm standardName=precipitation_amount
 
 Different input and output variable names
 -----------------------------------------
