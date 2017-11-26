@@ -38,5 +38,12 @@ Different input and output variable names
 -----------------------------------------
 
 By default, -v assumes that the name of the variable in the input file is the same as in the output file. There are two cases where this might not be desired:
+
 1) You are processing a variable and want it to have a different name
 2) The names are different in the two files
+
+Use the ``-vi`` option to specify a different variable name from the input file. The following creates accumulates the precip variable and names it precip_acc in the output file:
+
+.. code-block:: bash
+
+   gridpp <input_file> <output_file> -vi precip -v precip_acc -c accumulate
