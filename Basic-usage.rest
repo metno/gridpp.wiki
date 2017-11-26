@@ -34,3 +34,9 @@ The same result can be achieved with two invocations of the gridpp command:
 
 Using two separate invocations takes longer since any caching of nearest neighbours used in the downscaling is lost. However, the overall memory requirement is lower, since only one variable is kept in memory at a time.
 
+Different input and output variable names
+-----------------------------------------
+
+By default, -v assumes that the name of the variable in the input file is the same as in the output file. There are two cases where this might not be desired:
+1) You are processing a variable and want it to have a different name
+2) The names are different in the two files
