@@ -1,6 +1,7 @@
 * [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Basic usage]]
 * [[Input/output files]]
+* [[Variables]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
   - [[Smart neighbour]]
