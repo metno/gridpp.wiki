@@ -10,7 +10,7 @@ Wind can be represented by speed and direction or by x and y components, which m
   gridpp input.nc output.nc -v windspeed -c diagnoseWind x=x_wind_10m y=y_wind_10m\
                             -v winddir   -c diagnoseWind x=x_wind_10m y=y_wind_10m
 
-where x_wind_10m and y_wind_10m are the variable names of the x and y winds.
+where x_wind_10m and y_wind_10m are the variable names of the x and y winds, which must exist.
 
 To diagnose x and y components, use:
 
