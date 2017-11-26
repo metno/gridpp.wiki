@@ -3,3 +3,12 @@ Variables, such as precipitation, are often accumulated in the file. Sometimes o
 .. code-block:: bash
 
   gridpp input.nc output.nc -vi precipitation_amount_acc -v precipitation_amount -c deaccumulate
+
+The variable can be deaccumulated, processed, then accumulated as follows:
+
+.. code-block:: bash
+
+  gridpp input.nc output.nc -v precipitation_amount_acc\
+                            -c deaccumulate\
+                            -c neighbourhood radius=3\
+                            -c accumulate
