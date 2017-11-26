@@ -7,6 +7,32 @@ In addition, the files must contain variables that specify the latitude and long
 
 Some methods use elevation and/or land-area-fraction information. To use these methods, both input and output files must contain these fields.
 
+Specifying dimension names
+--------------------------
+
+Dimensions are auto-detected by checking for commonly used names. However, they can specifically be specified as follows:
+
+.. code-block:: bash
+
+   gridpp input.nc  timeDim=date xDim=lon yDim=lat ensDim=member\
+          output.nc timeDim=time xDim=x yDim=y ensDim=ensemble_member\
+          -v ...
+
+Note that not all dimensions must be specified. Unspecified dimensions will be auto-detected. Also note that dimensions can be different in the input and output files.
+
+Specifying grid variables
+-------------------------
+
+Gridpp uses latitude and longitude values only, and not projection coordinates (e.g. x and y values on a lambert conformal grid). The names of the latitude and longitude variables are auto-detected based on commonly used names, but can be explicitly specified using:
+
+.. code-block:: bash
+
+   gridpp input.nc latVar=latitude lonVar=longitude\
+          output.nc ...
+
+Specifying time stamps
+----------------------
+
 Output files
 ------------
 
