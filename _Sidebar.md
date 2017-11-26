@@ -9,7 +9,7 @@
 * [[Calibration]]
   - [[Accumulating]]
   - [[Coastal]]
-  - [[Diagnosing]]
+  - [[Diagnosing variables]]
   - [[Kriging]]
   - [[Neighbourhood methods]]
   - [[Quantile mapping]]
