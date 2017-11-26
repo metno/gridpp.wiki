@@ -1,6 +1,3 @@
-Variable names
---------------
-
 Gridpp processes fields based on their variable names in the NetCDF files. The variable is not required to exist in the output file. Gridpp will simply write a new variable.
 
 NetCDF/CF attributes
