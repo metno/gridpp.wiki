@@ -7,6 +7,7 @@
   - [[Gradient]]
   - [[Pressure]]
 * [[Calibration]]
+  - [[Accumulating]]
   - [[Coastal]]
   - [[Kriging]]
   - [[Neighbourhood methods]]
