@@ -8,7 +8,9 @@ Gridpp is a command-line tool and processes variables in NetCDF as follows:
 
 where **input_file** is a NetCDF file with forecast or analysis data and **output_file** is a NetCDF template file with a desired output grid. Gridpp will process variables found in the input file by specifying a variable name using ``-v``. This variable is **downscaled** by a method specified by ``-d`` and finally **calibrated** by methods specified by ``-c``. 
 
-Downscalers interpolate data from the grid found in the input file onto the grid found in the output file. Calibrators adjusts the data (e.g. bias-correcting) on the final output grid.
+Downscalers interpolate data from the grid found in the input file onto the grid found in the output file. Calibrators adjusts the downscaled data on the final output grid. Multiple calibrators can be chained one after the other by specifying ``-c`` several times.
+
+As an example, the following will downscale the 2m temperature field in the input (2.5 km resolution) onto the output grid (1.0 km resolution) and then apply a smoothing filter with a 3 gridpoint (i.e. 3km) radius:
 
 .. code-block:: bash
 
