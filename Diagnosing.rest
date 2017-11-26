@@ -10,6 +10,13 @@ Wind can be represented by speed and direction or by x and y components.
   gridpp input.nc output.nc -v windspeed -c diagnoseWind x=x_wind_10m y=y_wind_10m\
                             -v winddir   -c diagnoseWind x=x_wind_10m y=y_wind_10m
 
+To diagnose x and y components, use:
+
+.. code-block:: bash
+
+  gridpp input.nc output.nc -v xwind -c diagnoseWind speed=windspeed direction=winddirection\
+                            -v ywind -c diagnoseWind speed=windspeed direction=winddirection
+
 Humidity
 --------
 
