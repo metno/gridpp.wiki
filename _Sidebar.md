@@ -7,7 +7,7 @@
   - [[Gradient]]
   - [[Pressure]]
 * [[Calibration]]
-  - [[Accumulating]]
+  - [[De/accumulating]]
   - [[Coastal]]
   - [[Diagnosing variables]]
   - [[Kriging]]
