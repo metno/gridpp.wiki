@@ -1,12 +1,12 @@
 [This page uses the new syntax in v0.3.0]
 
-Gridpp is a command-line tool, which is run as follows:
+Gridpp is a command-line tool and processes variables in NetCDF as follows:
 
 .. code-block:: bash
 
    gridpp <input_file> <output_file> -v <variable> -d <downscaler> -c <calibrator>
 
-where **input_file** is a NetCDF file with forecast data and **output_file** is a NetCDF template file with a desired output grid. Gridpp will process variables specified by -v by applying a **downscaler** and one or more **calibrators**. 
+where **input_file** is a NetCDF file with forecast or analysis data and **output_file** is a NetCDF template file with a desired output grid. Gridpp will process variables found in the input file by specifying a variable name using ``-v``. This variable is **downscaled** by a method specified by ``-d`` and finally **calibrated** by methods specified by ``-c``. 
 
 Downscalers interpolate data from the grid found in the input file onto the grid found in the output file. Calibrators adjusts the data (e.g. bias-correcting) on the final output grid.
 
