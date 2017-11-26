@@ -9,3 +9,9 @@ Other statistics can be specified using the ``stat=`` option, for example to fin
 .. code-block:: bash
 
   gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat=max
+
+To compute a specific quantile, such as the 90th percentile, use:
+
+.. code-block:: bash
+
+  gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat=quantile quantile=0.9
