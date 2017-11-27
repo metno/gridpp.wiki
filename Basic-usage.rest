@@ -57,7 +57,7 @@ Some downscalers need specially defined variables. This can abe achieved using t
 
 .. code-block:: bash
 
-   gridpp input.nc output.nc -va tlevel1 name=air_temperature level=1\
+   gridpp input.nc output.nc -va tlevel1 name=air_temperature_2m level=1\
                              -v air_temperature_2m -d gradient elevGradientVariable=tlevel1
 
 
