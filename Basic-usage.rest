@@ -49,8 +49,20 @@ The same result can be achieved with two invocations of the gridpp command:
 
 Using two separate invocations takes longer since any caching of nearest neighbours used in the downscaling is lost. Also, if the processing of the second variable involves results from the first variable, then the variable has to be read a second time. However, the overall memory requirement is lower, since only one variable is kept in memory at a time.
 
-Creating temporary variables
------------------------------
+
+Creating temporary largescale variables
+---------------------------------------
+
+Some downscalers need specially defined variables. This can abe achieved using the -va argument, which creates a variable alias.
+
+.. code-block:: bash
+
+   gridpp input.nc output.nc -va tlevel1 name=air_temperature level=1\
+                             -v air_temperature_2m -d gradient elevGradientVariable=tlevel1
+
+
+Creating temporary downscaled variables
+---------------------------------------
 
 By default, all variables specified by ``-v`` get written to the output. In some cases, a variable might be computed as a temporary input in another calibrator. For example to compute the wetbulb temperature can be used to calculate precipitation phase, however it might not be present in the input file. 
 
