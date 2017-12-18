@@ -12,6 +12,7 @@
   - [[Coastal]]
   - [[Diagnosing variables]]
   - [[Kriging]]
+  - [[Optimal interpolation]]
   - [[Neighbourhood methods]]
   - [[Quantile mapping]]
   - [[Wind direction]]
