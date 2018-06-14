@@ -7,6 +7,7 @@
   - [[Smart neighbour]]
   - [[Gradient]]
   - [[Pressure]]
+  - [[Bilinear]]
 * [[Calibration]]
   - [[De/accumulating]]
   - [[Coastal]]
