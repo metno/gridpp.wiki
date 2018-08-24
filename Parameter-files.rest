@@ -5,7 +5,12 @@ Text format
 
 The text format is space delimited with one parameter set on each line.
 
-The file contains a header row
+The file contains a header row that describes each column. They can be in any order and the following keywords are recognized:
+
+ - lat: Latitude in degrees (north is positive)
+ - lon: Longitude in degrees (west is positive)
+ - time: Leadtime in hours
+ - param<N>: Parameter value (numbered 1 and up)
 
 A linear regression parameter file might look like this:
 
