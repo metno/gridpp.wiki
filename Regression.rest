@@ -1,0 +1,8 @@
+This scheme applies a linear regression to the variable.
+
+The order is determined by the number of regression parameters.
+
+Options
+-------
+
+- order (integer): A value of 0 uses the equation (y = a), a value of 1 (y = a + b * x), a value of 2 (y = a + b * x + c * x ^ 2)
