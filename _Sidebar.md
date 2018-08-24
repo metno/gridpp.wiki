@@ -10,6 +10,7 @@
   - [[Pressure]]
 * [[Calibration]]
   - [[Parameter files]]
+  - [[Regression]]
   - [[De/accumulating]]
   - [[Coastal]]
   - [[Diagnosing variables]]
