@@ -2,6 +2,7 @@
 * [[Basic usage]]
 * [[Input/output files]]
 * [[Variables]]
+* [[Parameter files]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
   - [[Bilinear]]
