@@ -18,9 +18,11 @@ A linear regression parameter file might look like this:
 
 .. code-block:: bash
 
-   lat lon param1 param2
-   60  10  0.1    0.9
-   61  5   0.2    1.1
+   lat  lon  param1 param2
+   59.9 10.7 0.1    0.9
+   60.4 5.5  0.2    1.1
+
+The amount of white space between each column is irrelevant. All lines must have the same number of columns.
 
 NetCDF format
 -------------
