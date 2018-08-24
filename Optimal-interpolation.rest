@@ -1,5 +1,11 @@
 [Available in v0.3.0]
 
+
+
 Options
 -------
 
+The key options are:
+
+- h: Decorrelation length
+- v: Decorrelation length 
