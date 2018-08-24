@@ -1,2 +1,5 @@
 [Available in v0.3.0]
 
+Options
+-------
+
