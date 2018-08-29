@@ -20,4 +20,3 @@
   - [[Quantile mapping]]
   - [[Wind direction]]
   - [[Zaga]]
-* [[Parameter estimation]]
