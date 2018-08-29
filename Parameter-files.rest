@@ -6,6 +6,11 @@ If no leadtime information is defined in the files, then the parameter sets appl
 
    gridpp ... -v [variable] -c regression [regression options] -p filename [parameter options]
 
+Local vs global parameters
+----------------------------
+
+Parameter files can contain parameters that are valid over the whole domain or that vary locally. A locally varying (or location-dependent) parameter file 
+
 Text format
 -----------
 
