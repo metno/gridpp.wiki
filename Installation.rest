@@ -1,6 +1,7 @@
-**Installing from source**
+Installing from source
+----------------------
 
-1. Download the source code from the latest release: https://github.com/metno/gridpp/releases. Unzip
+1. Download the source code from the [[latest release|https://github.com/metno/gridpp/releases]]. Unzip
    the file and navigate into the extracted folder.
 
 2. Create a build directory
@@ -37,6 +38,7 @@ where ``/usr/src/gtest`` is the location of the google test library code.
    cmake --build .
    cmake --build . --target install
 
-**Installing from debian packages**
+Installing from debian packages
+-------------------------------
 
 Follow instructions here: https://launchpad.net/~metno/+archive/ubuntu/gridpp
