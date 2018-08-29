@@ -1,0 +1,11 @@
+This calibrator can override the value in specific gridpoints.
+
+
+Options
+-------
+The radius surrounding each parameter location (in number of gridpoints) is specified by ``radius``. A setting of ``radius=3`` sets a particular value into a 7x7 gridpoint box surrounding the nearest gridpoint to the parameter location. ``maxElevDiff`` prevents the value to be written to gridpoints that are not within some elevation difference relative to the parameter location.
+
+Parameters
+----------
+
+Local parameter files are supported. Parameters must be of length 1 and contains the value to write into the grid.
