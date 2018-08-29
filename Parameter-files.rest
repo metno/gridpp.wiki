@@ -4,7 +4,7 @@ If no leadtime information is defined in the files, then the parameter sets appl
 
 .. code-block:: bash
 
-   gridpp ... -c regression [regression options] -p filename [parameter options]
+   gridpp ... -v [variable definition] -c regression [regression options] -p filename [parameter options]
 
 Text format
 -----------
