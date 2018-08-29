@@ -9,11 +9,13 @@ If no leadtime information is defined in the files, then the parameter sets appl
 Local vs global parameters
 ----------------------------
 
-Parameter files can contain parameters that are valid over the whole domain or that vary locally. A locally varying (or location-dependent) parameter file has parameters defined for one or more geographical points. Often, these points will correspond to the gridpoints on the output grid, but this need not be the case. In general, the input grid, output, grid, and parameter points can be different as shown in this illustration (input grid is shown in yellow, output grid in black, and parameter locations by green circles):
+Parameter files can contain parameters that are valid over the whole domain or that vary locally. A **local**  parameter file has parameters defined for one or more geographical points. Often, these points will correspond to the gridpoints on the output grid, but this need not be the case. In general, the input grid, output, grid, and parameter points can be different as shown in this illustration (input grid is shown in yellow, output grid in black, and parameter locations by green circles):
 
 [[images/parameters1.png]]
 
 Each calibrator can specify which parameter location is used for each gridpoint. Most schemes uses the nearest parameter location when processing a particular gridpoint, but this is not the case with optimal interpolation (`-c oi`), where multiple parameter locations are used for each gridpoint.
+
+**Global** parameters do not have any geographical information and therefore apply to all gridpoints.
 
 Text format
 -----------
