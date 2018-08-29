@@ -4,7 +4,7 @@ The method requires a search radius. The larger the search radius, the more like
 
 If the nearest neighbour is very close to the correct elevation, it makes sense to pick this one, even if an even more exact location further away is found. This can be set using the ``minElevDiff`` option, which specifies how large the elevation difference must be before the nearest neighbour is not to be used.
 
-In many application, smoothing the field spatially can be beneficial. This can also be done with this method by allowing the average to be taken of several similar points. The ``numSmart`` option specified how many smart neighbours to average. If 5 is chosen, then the best 5 neighbours will be averaged.
+In many application, smoothing the field spatially can be beneficial. This can also be done with this method by allowing the average to be taken of several similar points. The ``numSmart`` option specified how many smart neighbours to average. If ``numSmart=5`` is set, then the best 5 neighbours will be averaged.
 
 The method is relevant for temperature, wind speed, and precipitation.
 
