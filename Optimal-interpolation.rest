@@ -13,8 +13,8 @@ OI requires information about the uncertainty of observations and uncertainty of
 
 The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
 
-Horizontal decorrelation
-------------------------
+Decorrelation options
+---------------------
 
 The observations used is limited by three options: ``h``, ``maxLocations``, and ``minRho``. ``h`` sets the horizontal decorrelation length (in meters).
 
