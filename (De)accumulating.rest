@@ -12,6 +12,10 @@ The variable can be deaccumulated, processed, then accumulated as follows:
                             -c deaccumulate\
                             -c neighbourhood radius=3\
                             -c accumulate
+Options
+-------
+
+None
 
 Parameters
 ----------
