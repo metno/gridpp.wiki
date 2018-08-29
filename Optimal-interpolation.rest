@@ -32,4 +32,4 @@ Stations can be further limited by setting ``maxLocations``. For example, if ``m
 Parameter files
 ---------------
 
-The parameter file contains the observation at points as well as information about its uncertainty and covariance structure (for precipitation from radar).
+The parameter file contains the observation at points as well as information about its uncertainty and covariance structure (for precipitation from radar). The first parameter is always the observation. The second is optional and represents a scaling factor for sigma. A value of 0.5 indicates that a particular observation has half the standard error. For precipitation, a third parameter can be used, which is simply a flag that indicates that the observation error covaries with all other observations for which the flag is set. This is needed for radar values, since these errors are often correlated in space.
