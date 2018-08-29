@@ -34,3 +34,27 @@ Gridpp uses latitude and longitude values only, and not projection coordinates (
 
 Specifying time stamps
 ----------------------
+
+Example definition
+------------------
+
+Here is an example of a working structure:
+
+.. code-block:: bash
+
+  netcdf input {                                                                                                                                                                                                                                 
+
+  dimensions:                                                                                                                                                                                                                                    
+        time = UNLIMITED ; // (7 currently)                                                                                                                                                                                                    
+        latitude = 18 ;                                                                                                                                                                                                                        
+        longitude = 36 ;                                                                                                                                                                                                                       
+  variables:                                                                                                                                                                                                                                     
+        double time(time) ;                                                                                                                                                                                                                    
+                time:units = "seconds since 1970-01-01 00:00:00 +0000" ;
+        double forecast_reference_time ;
+                forecast_reference_time:units = "seconds since 1970-01-01 00:00:00 +00:00" ;
+        float longitude(longitude) ;
+        float latitude(latitude) ;
+        float air_temperature_2m(time, surface, latitude, longitude) ;
+
+}
