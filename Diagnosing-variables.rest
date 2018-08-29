@@ -33,3 +33,8 @@ There are several related humidity variables: dewpoint temperature, relative hum
                                            rh=relative_humidity_2m
 
 Wetbulb temperature requires both RH and pressure. However, if pressure is not available, it can be approximated using a standard atmosphere and the elevation field. This is done automatically if ``pressure=`` is not supplied.
+
+Parameters
+----------
+
+None
