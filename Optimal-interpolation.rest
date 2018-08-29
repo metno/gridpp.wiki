@@ -10,5 +10,8 @@ The key options are:
 - h: Decorrelation length
 - v: Decorrelation length 
 
+Horizontal decorrelation
+------------------------
+
 The observations used is limited by three options: `h`, `maxLocations`, and `minRho`:
 [[images/oi1.png]]
