@@ -9,3 +9,5 @@ The key options are:
 
 - h: Decorrelation length
 - v: Decorrelation length 
+
+[[images/oi1.png]]
