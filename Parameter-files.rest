@@ -24,12 +24,13 @@ The text format is space delimited with one parameter set on each line.
 
 The file contains a header row that describes each column. They can be in any order and the following keywords are recognized:
 
-- lat: Latitude in degrees (north is positive)
-- lon: Longitude in degrees (west is positive)
-- time: Leadtime in hours
+- lat: Latitude in degrees (optional; north is positive)
+- lon: Longitude in degrees (optional; west is positive)
+- elev: Elevation in m (optional)
+- time: Leadtime in hours (optional)
 - param<N>: Parameter value (numbered 1 and up)
 
-A linear regression parameter file might look like this:
+Parameter files without lat and lon are treated as global. A linear regression parameter file might look like this:
 
 .. code-block:: bash
 
