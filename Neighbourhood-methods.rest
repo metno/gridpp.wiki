@@ -15,3 +15,8 @@ To compute a specific quantile, such as the 90th percentile, use:
 .. code-block:: bash
 
   gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat=quantile quantile=0.9
+
+Parameters
+----------
+
+Optional. Only global parameter files are supported. If provided, then the parameter set must have one value. This value represents the radius and can be used to have a leadtime-dependent smoothing radius. In this case it overrides the ``radius`` option.
