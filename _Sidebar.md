@@ -21,4 +21,3 @@
   - [[Wind direction]]
   - [[Zaga]]
 * [[Parameter estimation]]
-* [[Proposed syntax for v0.3.0]]
