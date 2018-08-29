@@ -10,6 +10,11 @@ The key options are:
 - h: Decorrelation length
 - v: Decorrelation length 
 
+Error variances
+---------------
+
+OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. 
+
 Horizontal decorrelation
 ------------------------
 
@@ -21,3 +26,8 @@ The image below illustrates how stations are selected (green) and discarded (red
 
 Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
 [[images/oi1.png]]
+
+Parameter files
+---------------
+
+The parameter file contains the observation at points as well as information about its uncertainty and covariance structure (for precipitation from radar).
