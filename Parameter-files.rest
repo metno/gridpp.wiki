@@ -17,6 +17,11 @@ Each calibrator can specify which parameter location is used for each gridpoint.
 
 **Global** parameters do not have any geographical information and therefore apply to all gridpoints.
 
+Temporal parameters
+-------------------
+
+Parameters can also vary with leadtime. If no leadtime information is provided, then parameter sets are valid for all leadtimes.
+
 Text format
 -----------
 
