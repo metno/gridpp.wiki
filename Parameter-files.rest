@@ -11,6 +11,9 @@ Local vs global parameters
 
 Parameter files can contain parameters that are valid over the whole domain or that vary locally. A locally varying (or location-dependent) parameter file 
 
+
+[[images/parameters1.png]]
+
 Text format
 -----------
 
