@@ -13,7 +13,9 @@ The key options are:
 Error variances
 ---------------
 
-OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. 
+OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. The uncertainty can be modified on a station-by-station basis (see Parameter Files below).
+
+The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
 
 Horizontal decorrelation
 ------------------------
