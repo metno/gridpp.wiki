@@ -19,4 +19,4 @@
   - [[Neighbourhood methods]]
   - [[Quantile mapping]]
   - [[Wind direction]]
-  - [[Zaga]]
+  - [[Zero-adjusted Gamma]]
