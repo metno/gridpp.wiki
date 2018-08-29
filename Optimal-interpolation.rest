@@ -13,5 +13,7 @@ The key options are:
 Horizontal decorrelation
 ------------------------
 
-The observations used is limited by three options: `h`, `maxLocations`, and `minRho`:
+The observations used is limited by three options: `h`, `maxLocations`, and `minRho`. `h` sets the horizontal decorrelation length (in meters).
+
+`maxLocations` limits the number of observations points used. For example, if `maxLocations=4`, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large `h` value such that corrections can be applied in sparse areas.
 [[images/oi1.png]]
