@@ -56,4 +56,4 @@ Here is an example of a working structure:
         float longitude(longitude) ;
         float latitude(latitude) ;
         float air_temperature_2m(time, latitude, longitude) ;
-}
+  }
