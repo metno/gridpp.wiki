@@ -9,10 +9,11 @@ If no leadtime information is defined in the files, then the parameter sets appl
 Local vs global parameters
 ----------------------------
 
-Parameter files can contain parameters that are valid over the whole domain or that vary locally. A locally varying (or location-dependent) parameter file 
-
+Parameter files can contain parameters that are valid over the whole domain or that vary locally. A locally varying (or location-dependent) parameter file has parameters defined for one or more geographical points. Often, these points will correspond to the gridpoints on the output grid, but this need not be the case. In general, the input grid, output, grid, and parameter points can be different as shown in this illustration:
 
 [[images/parameters1.png]]
+
+The input grid is shown in yellow, the output grid in black, and parameter locations by green circles.
 
 Text format
 -----------
