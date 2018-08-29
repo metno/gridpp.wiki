@@ -25,6 +25,8 @@ The image below illustrates how stations are selected (green) and discarded (red
 Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
 [[images/oi1.png]]
 
+Observations decorrelate in he vertical too, and is set by the ``v`` option.
+
 Parameter files
 ---------------
 
