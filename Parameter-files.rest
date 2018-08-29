@@ -13,6 +13,8 @@ Parameter files can contain parameters that are valid over the whole domain or t
 
 [[images/parameters1.png]]
 
+Each calibrator can specify which parameter location is used for each gridpoint. Most schemes uses the nearest parameter location when processing a particular gridpoint, but this is not the case with optimal interpolation (`-c oi`), where multiple parameter locations are used for each gridpoint.
+
 Text format
 -----------
 
