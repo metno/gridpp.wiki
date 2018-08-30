@@ -1,6 +1,3 @@
-Notes to developers
-===================
-
 Adding new methods
 ------------------
 Here is a recipe for adding a new calibration method called MyMethod:
