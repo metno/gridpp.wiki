@@ -22,3 +22,5 @@
   - [[Regression]]
   - [[Wind direction]]
   - [[Zero-adjusted Gamma]]
+* Other
+  - [[Developer notes]]
