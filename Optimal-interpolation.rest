@@ -8,13 +8,6 @@ The key options are:
 - h: Decorrelation length
 - v: Decorrelation length 
 
-Error variances
----------------
-
-OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. For example, ``sigma=1`` sets the standard error to 1 degree (for temperature). The uncertainty can be modified on a station-by-station basis (see Parameter Files below).
-
-The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
-
 Decorrelation options
 ---------------------
 
@@ -28,6 +21,18 @@ Stations can be further limited by setting ``maxLocations``. For example, if ``m
 [[images/oi1.png]]
 
 Observations decorrelate in he vertical too, and is set by the ``v`` option.
+
+Error variances
+---------------
+
+OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. For example, ``sigma=1`` sets the standard error to 1 degree (for temperature). The uncertainty can be modified on a station-by-station basis (see Parameter Files below).
+
+The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
+
+Transformation
+--------------
+
+The observations and background can be transformed before the OI is applied by using the ``transform`` option. Currently, only ``transform=boxcox`` is supported. This transformation can be used for precipitation. The ``sigma`` option is set in the transformed space.
 
 Single-member mode
 ------------------
