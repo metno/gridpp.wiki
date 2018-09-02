@@ -9,7 +9,7 @@ The [[NetCDF/CF|http://cfconventions.org/]] standard requires that variables are
 2) Attributes are already present in the variable in the output file
 3) Attributes are copied from the variable in the input file
 
-The attributes can be specified on the command-line as follows:
+Attributes can be specified on the command-line as follows:
 
 .. code-block:: bash
 
