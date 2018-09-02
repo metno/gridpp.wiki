@@ -51,11 +51,11 @@ Using two separate invocations takes longer since any caching of nearest neighbo
 Creating temporary largescale variables
 ---------------------------------------
 
-Some downscalers need specially defined variables. This can abe achieved using the -va argument, which creates a variable alias.
+Some downscalers need specially defined variables. This can abe achieved using the -va argument, which creates a variable alias. In the following example, a temporary variable called tlevel1 is first defined, then used by the gradient downscaler:
 
 .. code-block:: bash
 
-   gridpp input.nc output.nc -va tlevel1 name=air_temperature_2m level=1\
+   gridpp input.nc output.nc -va tlevel1 name=air_temperature_ml level=1\
                              -v air_temperature_2m -d gradient elevGradientVariable=tlevel1
 
 
