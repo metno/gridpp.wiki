@@ -53,4 +53,4 @@ MET-Norway uses the following settings for temperature:
 
 MET-Norway uses the following settings for precipitation:
 
-d=10000 h=-999 sigma=0.15 sigmaC=0.15 wmin=1 dc=3000 maxElevDiff=-999 elevGradient=0 transform=boxcox
+``d=10000 h=-999 sigma=0.15 sigmaC=0.15 wmin=1 dc=3000 maxElevDiff=-999 elevGradient=0 transform=boxcox``
