@@ -9,6 +9,7 @@
   - [[Smart neighbour]]
   - [[Gradient]]
   - [[Pressure]]
+  - [[Upscale]]
 * [[Calibration]]
   - [[Parameter files]]
   - [[(De)accumulating]]
