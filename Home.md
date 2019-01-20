@@ -1,5 +1,3 @@
-[This wiki is under construction]
-
 Gridpp is a program to post-processes weather forecast files, primarily in NetCDF. The software supports two types of operations:
 - Downscaling a field from one grid to another
 - Calibrating a downscaled field based on observations
