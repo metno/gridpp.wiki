@@ -3,7 +3,7 @@ Gridpp processes fields based on their variable names in the NetCDF files. The v
 NetCDF/CF attributes
 --------------------
 
-The [[NetCDF/CF|http://cfconventions.org/]] standard requires that variables are annotated with units and standard_name attributes. Gridpp does not contain any logic to figure out what these should be, so these must be provided by the user. Gridpp will write attributes into the output file if it knows what they are. There are determined in this order:
+The [[NetCDF/CF|http://cfconventions.org/]] standard requires that variables are annotated with units and standard_name attributes. Gridpp does not contain any logic to figure out what these should be, so these must be provided by the user. Gridpp will write attributes into the output file if it knows what they are. They are determined in this order:
 
 1) Attributes are provided on the command-line
 2) Attributes are already present in the variable in the output file
