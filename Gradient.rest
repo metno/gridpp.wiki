@@ -22,3 +22,10 @@ For temperature, a standard 6.5°C/km lapse rate is often applied. In gridpp, th
 
 Land-sea gradient
 -----------------
+
+More info
+
+Options
+-------
+
+- downscaler (string): Which basic downscaler should be used before gradients are computed? One of nearestNeighbour (default), bilinear.
