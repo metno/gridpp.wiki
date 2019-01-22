@@ -29,7 +29,7 @@ Use the ``-vi`` option to specify a different variable from the input file. The 
 
    gridpp <input_file> <output_file> -vi precip -v precip_acc -c accumulate
 
-Creating temporary largescale variables
+Creating temporary input variables
 ---------------------------------------
 
 Some downscalers need specially defined variables. This can abe achieved using the -va argument, which creates a variable alias. In the following example, a temporary variable called tlevel1 is first defined, then used by the gradient downscaler:
