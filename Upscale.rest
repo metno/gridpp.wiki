@@ -5,4 +5,5 @@ For a given gridpoint in the output grid, the average value is computed for the 
 Options
 -------
 
-Other operators can be used, such as median, min, max, or standard deviation by using the ``stat=`` option.
+- stat: Aggregation operator. One of mean, median, min, max, std, or quantile
+- quantile: if ``stat=quantile`` is specified, then this option specifies the quantile (between 0 and 1)
