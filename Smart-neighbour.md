@@ -19,4 +19,3 @@ Example
 -------
 
 [[images/smart.jpg]]
-[[images/orig.jpg]]
