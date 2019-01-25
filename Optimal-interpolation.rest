@@ -47,10 +47,10 @@ The parameter file contains the observation at points as well as information abo
 Settings for different variables
 --------------------------------
 
-MET-Norway uses the following settings for temperature:
+MET Norway uses the following settings for temperature:
 
 ``d=10000 h=100 sigma=0.5 delta=2 wmin=0.5 elevGradient=-0.0065``
 
-MET-Norway uses the following settings for precipitation:
+MET Norway uses the following settings for precipitation:
 
 ``d=10000 h=-999 sigma=0.15 sigmaC=0.15 wmin=1 dc=3000 maxElevDiff=-999 elevGradient=0 transform=boxcox``
