@@ -2,6 +2,7 @@
 
 Options
 -------
+- extrapolation (string): One of '1to1', 'meanSlope', 'nearestSlope', 'zero'.
 
 Parameters
 ----------
