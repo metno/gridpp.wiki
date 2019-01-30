@@ -48,7 +48,9 @@ The amount of white space between each column is irrelevant. All lines must have
 NetCDF format
 -------------
 
-For large parameter sets, the NetCDF format is faster. The file can contain spatial dimensions ``x`` and ``y``, leadtime dimension ``time`` and a parameter dimension ``coeff``. The latter can be controlled using the ``dimName`` option.
+For large parameter sets, the NetCDF format is faster. The file can contain spatial dimensions ``x`` and ``y``, leadtime dimension ``time`` and a parameter dimension ``coeff``. The latter can be controlled using ``dimName=``.
+
+The file can contain ``lat`` and ``lon`` variables to define the positions of the parameter sets, and a ``coefficient`` variable that stores the parameters. The latter can be overridden using ``varName=``.
 
 The following file contains 10 parameter sets, each with 2 parameters.
 
