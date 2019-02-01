@@ -24,7 +24,7 @@ where windspeed and winddirection are the variable names of speed and direction.
 Humidity
 --------
 
-There are several related humidity variables: dewpoint temperature, relative humidity, and wetbulb temperature. These can be diagnosed from each other in combination with temperature (and for wetbulb pressure).
+There are several related humidity variables: dewpoint temperature, relative humidity, and wetbulb temperature. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb).
 
 .. code-block:: bash
 
