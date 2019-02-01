@@ -6,7 +6,7 @@ Gridpp can diagnose a number of humidity variables based on other variables. Thi
                                            temperature=air_temperature_2m\
                                            rh=relative_humidity_2m
 
-Wetbulb temperature requires both RH and pressure. However, if pressure is not available, it can be approximated using a standard atmosphere and the elevation field. This is done automatically if ``pressure=`` is not supplied. For this to work, the output needs an altitude field.
+Wetbulb temperature requires both RH and pressure. However, if pressure is not available, it can be approximated using a standard atmosphere and the elevation field. This is done automatically if ``pressure=`` is not supplied. For this to work, altitude must be designed in the output.
 
 Options
 -------
