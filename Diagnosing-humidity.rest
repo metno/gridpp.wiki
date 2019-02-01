@@ -11,7 +11,7 @@ Wetbulb temperature requires both RH and pressure. However, if pressure is not a
 Options
 -------
 
-- compute (string): which variable to compute
+- compute (string): which variable to compute. One of "rh", "dewpoint", or "wetbulb".
 - temperature (string): name of temperature variable
 - rh (string): name of relative humidity variable
 - dewpoint (string): name of dewpoint variable
