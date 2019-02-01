@@ -1,6 +1,4 @@
-Gridpp can diagnose a number of variables based on other variables. This is implemented as a calibrator.
-
-Wind can be represented by speed and direction or by x and y components, which must exist. 
+Gridpp can diagnose a number of wind variables based on other variables. This is implemented as a calibrator. Wind can be represented by speed and direction or by x and y components, which must exist. 
 
 .. code-block:: bash
 
