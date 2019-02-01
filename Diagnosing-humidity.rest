@@ -8,6 +8,14 @@ There are several related humidity variables: dewpoint temperature, relative hum
 
 Wetbulb temperature requires both RH and pressure. However, if pressure is not available, it can be approximated using a standard atmosphere and the elevation field. This is done automatically if ``pressure=`` is not supplied.
 
+Options
+-------
+
+- compute (string): which variable to compute
+- temperature (string): name of temperature variable
+- rh (string): name of relative humidity variable
+- pressure (string): name of pressure variable
+
 Parameters
 ----------
 
