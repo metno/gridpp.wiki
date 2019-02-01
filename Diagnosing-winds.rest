@@ -17,3 +17,11 @@ To diagnose x and y components, use:
                             -v ywind -c diagnoseWind speed=windspeed direction=winddirection
 
 where windspeed and winddirection are the variable names of speed and direction.
+
+Options
+-------
+
+Parameters
+----------
+
+None
