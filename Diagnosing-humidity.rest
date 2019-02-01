@@ -1,4 +1,4 @@
-There are several related humidity variables: dewpoint temperature, relative humidity, and wetbulb temperature. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb).
+Gridpp can diagnose a number of humidity variables based on other variables. This is implemented as a calibrator. There are several humidity variables: dewpoint temperature, relative humidity, and wetbulb temperature. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb).
 
 .. code-block:: bash
 
