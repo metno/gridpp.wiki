@@ -19,6 +19,8 @@ To compute a specific quantile, such as the 90th percentile, use:
 Options
 -------
 - radius (int): Number of gridpoints.
+- stat (string): One of 'min', 'mean', 'median', 'max', 'std', 'quantile'.
+- quantile (float): If stat=quantile, specify the quantile.
 - fast (bool): Enable fast computation of 'mean', 'min', 'max. Default is true.
 - approx (bool): Compute the result approximately for 'median' or 'quantile' in order to run faster.
 
