@@ -1,5 +1,4 @@
-
-
+Perform operations on time windows.
 
 Options
 -------
