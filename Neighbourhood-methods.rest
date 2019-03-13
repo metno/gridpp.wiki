@@ -16,6 +16,12 @@ To compute a specific quantile, such as the 90th percentile, use:
 
   gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat=quantile quantile=0.9
 
+Options
+-------
+- radius(int): Number of gridpoints.
+- fast(bool): Enable fast computation of 'mean', 'min', 'max. Default is true.
+- approx(bool): Compute the result approximately for 'median' or 'quantile' in order to run faster.
+
 Parameters
 ----------
 
