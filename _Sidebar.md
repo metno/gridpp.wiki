@@ -23,6 +23,7 @@
   - [[Quantile mapping]]
   - [[Regression]]
   - [[Wind direction]]
+  - [[Window]]
   - [[Zero-adjusted Gamma]]
 * Other
   - [[Developer notes]]
