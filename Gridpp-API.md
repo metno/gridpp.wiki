@@ -14,6 +14,8 @@ data_mean = gridpp.neighbourhood(data, radius, 'mean')
 
 ## Downscaling (grid to grid)
 
+The functions `bilinear` and `nearest` can be used to interpolate from one grid to another.
+
 ```python
 import gridpp
 import numpy as np
