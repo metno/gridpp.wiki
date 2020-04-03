@@ -23,8 +23,9 @@ import numpy as np
 data = np.random.rand([100, 100])
 radius = 7
 quantile = 0.9
+num_thresholds = 20
 
-data_mean = gridpp.neighbourhood_quantile(data, quantile, radius, 'mean')
+data_mean = gridpp.neighbourhood_quantile(data, quantile, radius, 'mean', num_thresholds)
 ```
 
 ## Downscaling (grid to grid)
