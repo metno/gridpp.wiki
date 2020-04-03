@@ -47,5 +47,5 @@ lons_d = np.random.rand(20) * 30
 lats_d = np.random.rand(20) * 30
 points = gridpp.Points(lats_d, lons_d)
 
-data_downscaled = gridpp.bilinear(grid, data, points)
+data_downscaled = gridpp.bilinear(grid, points, data)
 ```
