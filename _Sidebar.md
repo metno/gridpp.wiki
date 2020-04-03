@@ -25,5 +25,6 @@
   - [[Wind direction]]
   - [[Window]]
   - [[Zero-adjusted Gamma]]
+* [[Gridpp API]]
 * Other
   - [[Developer notes]]
