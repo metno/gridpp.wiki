@@ -2,6 +2,8 @@ Under development
 
 ## Neighbourhood methods
 
+Neighbourhood calculations on square grids for 'mean', 'min', and 'max' can be calculated as follows:
+
 ```python
 import gridpp
 import numpy as np
@@ -10,6 +12,19 @@ data = np.random.rand([100, 100])
 radius = 7
 
 data_mean = gridpp.neighbourhood(data, radius, 'mean')
+```
+
+To calculate quantiles, use the `neighbourhood_quantile` method:
+
+```python
+import gridpp
+import numpy as np
+
+data = np.random.rand([100, 100])
+radius = 7
+quantile = 0.9
+
+data_mean = gridpp.neighbourhood_quantile(data, quantile, radius, 'mean')
 ```
 
 ## Downscaling (grid to grid)
