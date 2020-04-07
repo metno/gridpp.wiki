@@ -1,7 +1,6 @@
 * [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Installation]]
 * [[Command-line usage]]
-  - [[Basic usage]]
   - [[Input/output files]]
   - [[Variables]]
 * [[Downscaling]]
