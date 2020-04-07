@@ -17,3 +17,5 @@ with netCDF4('output.nc', 'r) as output:
     olons = output.variables['longitude'][:]
     ogrid = gridpp.Grid(olats, olons)
 ```
+
+This retrives air temperature from the first timestep. To process all timesteps in the file, a for loop across all leadtimes would have to be used.
