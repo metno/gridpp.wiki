@@ -1,3 +1,7 @@
+## Python
+
+The library comes as a python module, which can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
+
 To get ready for the examples in the next sections, here is some code that sets up necessary variables:
 
 ```python
