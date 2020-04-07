@@ -1,7 +1,3 @@
-Under development
-
-## Python
-
 To get ready for the examples in the next sections, here is some code that sets up necessary variables:
 
 ```python
