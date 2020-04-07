@@ -30,8 +30,6 @@ Optional. Only global parameter files are supported. If provided, then the param
 
 ## Python examples
 
-## Neighbourhood methods
-
 Neighbourhood calculations on square grids for 'mean', 'min', and 'max' can be calculated as follows:
 
 ```python
