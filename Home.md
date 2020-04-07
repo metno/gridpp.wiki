@@ -2,7 +2,7 @@ Gridpp is post-processing tool for gridded weather forecasts. It consists of a *
 
 The tool includes features such as:
 - A variety of methods for **downscaling** a forecast from a coarse grid to a fine grid
-- **Calibrating** the downscaled grid based on a set of parameters
+- A variety of methods for **calibrating** the downscaled grid based on a set of parameters
 - Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
 - Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
 
