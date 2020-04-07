@@ -6,8 +6,8 @@ The tool includes features such as:
 - Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
 - Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
 
-Example dataset for testing
----------------------------
+Example dataset for testing gridpp
+----------------------------------
 
 We have created a dataset that can be used for testing gridpp.
 The set includes two files that  can be downloaded here: [[input|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file (315 MB) and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file (0.7 MB).
