@@ -33,25 +33,15 @@ Optional. Only global parameter files are supported. If provided, then the param
 Neighbourhood calculations on square grids for 'mean', 'min', and 'max' can be calculated as follows:
 
 ```python
-import gridpp
-import numpy as np
-
-data = np.random.rand([100, 100])
 radius = 7
-
-data_mean = gridpp.neighbourhood(data, radius, 'mean')
+ovalues = gridpp.neighbourhood(ivalues, radius, 'mean')
 ```
 
 To calculate quantiles, use the `neighbourhood_quantile` method:
 
 ```python
-import gridpp
-import numpy as np
-
-data = np.random.rand([100, 100])
 radius = 7
 quantile = 0.9
 num_thresholds = 20
-
-data_mean = gridpp.neighbourhood_quantile(data, quantile, radius, 'mean', num_thresholds)
+ovalues = gridpp.neighbourhood_quantile(ivalues, quantile, radius, 'mean', num_thresholds)
 ```
