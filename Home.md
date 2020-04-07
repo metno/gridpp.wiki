@@ -1,6 +1,10 @@
-Gridpp is a program to perform post-processesing operations  on weather files in NetCDF. The software supports two types of operations:
-- **Downscaling** from one grid to another
+Gridpp is post-processing tool for gridded weather forecasts. It consists of a **library** of commonly-used functions and a **command-line tool** that can apply a set of post-processing methods on forecast files in NetCDF. Gridpp is written in C++ but offers python and R bindings to the functions in the library. The tool is used at MET Norway to produce operational weather forecasts for Yr (https://www.yr.no) weather forecast platform.
+
+The tool includes features such as:
+- A variety of methods for **downscaling** a forecast from a coarse grid to a fine grid
 - **Calibrating** the downscaled grid based on a set of parameters
+- Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
+- Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
 
 Example dataset for testing
 ---------------------------
