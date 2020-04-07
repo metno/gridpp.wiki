@@ -6,10 +6,15 @@ The advantage of the method is that if the values in the input field are physica
 
 None
 
-## CL-example
+## Command-line example
 
 ```bash
 gridpp input.nc output.nc -v air_temperature_2m -d nearestNeighbour
 ```
 
+## python example
+
+```bash
+gridpp input.nc output.nc -v air_temperature_2m -d nearestNeighbour
+```
 [[images/orig.jpg]]
