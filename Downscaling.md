@@ -13,6 +13,7 @@ import netCDF4
 with netCDF4('input.nc', 'r) as input:
     ilats = input.variables['latitude'][:]
     ilons = input.variables['longitude'][:]
+    ivalues = input.variables['air_temperature_2m'][0, :, :]
 with netCDF4('output.nc', 'r) as output:
     olats = output.variables['latitude'][:]
     olons = output.variables['longitude'][:]
