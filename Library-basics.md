@@ -2,6 +2,12 @@
 
 The library comes as a python module, which can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
+To check that the installation worked, run the following:
+
+```python
+import gridpp
+print(gridpp.version)
+
 To get ready for the examples in the next sections, here is some code that sets up necessary variables:
 
 ```python
