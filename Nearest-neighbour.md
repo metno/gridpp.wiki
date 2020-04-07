@@ -11,7 +11,6 @@ gridpp input.nc output.nc -v air_temperature_2m -d nearestNeighbour
 ## Python example
 
 ```python
-import gridpp
 ovalues = gridpp.nearest(igrid, ogrid, ivalues)
 ```
 [[images/orig.jpg]]
