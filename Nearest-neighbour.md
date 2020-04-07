@@ -12,9 +12,10 @@ None
 gridpp input.nc output.nc -v air_temperature_2m -d nearestNeighbour
 ```
 
-## python example
+## Python example
 
-```bash
-gridpp input.nc output.nc -v air_temperature_2m -d nearestNeighbour
+```python
+import gridpp
+ovalues = gridpp.nearest(igrid, ogrid, ivalues)
 ```
 [[images/orig.jpg]]
