@@ -2,7 +2,7 @@ Under development
 
 ## Python
 
-Run the following code to create variables that are needed by the downscaling methods.
+To get ready for the examples in the next sections, here is some code that sets up necessary variables:
 
 ```python
 import gridpp
