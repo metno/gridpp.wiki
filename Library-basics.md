@@ -6,7 +6,8 @@ To check that the installation worked, run the following:
 
 ```python
 import gridpp
-print(gridpp.version)
+print(gridpp.version())
+```
 
 To get ready for the examples in the next sections, here is some code that sets up necessary variables:
 
