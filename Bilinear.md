@@ -8,5 +8,5 @@ None
 
 ```python
 import gridpp
-ovalues = gridpp.nearest(igrid, ogrid, ivalues)
+ovalues = gridpp.bilinear(igrid, ogrid, ivalues)
 ```
