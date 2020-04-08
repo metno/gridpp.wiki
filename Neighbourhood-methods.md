@@ -43,7 +43,7 @@ gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat
 
 Optional. Only global parameter files are supported. If provided, then the parameter set must have one value. This value represents the radius and can be used to have a leadtime-dependent smoothing radius. In this case it overrides the ``radius`` option.
 
-## Python examples
+## Library examples
 
 Neighbourhood calculations on square grids for 'mean', 'min', and 'max' can be calculated as follows:
 
