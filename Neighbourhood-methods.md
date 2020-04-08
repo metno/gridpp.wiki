@@ -9,7 +9,7 @@ To find the neighbourhood **mean**, the domain is accumulated from the lower lef
 v = (upper_left + lower_left - upper_right - lower_right) / N / N
 ```
 
-To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value. Gridpp computes the fraction of cells that exceed a set of thresholds. The quantile can then be approximated by linearly interpolating between these fractions.
+To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value. Gridpp computes the fraction of cells that exceed a set of thresholds. The quantile can then be approximated by linearly interpolating between these fractions. Gridpp can also compute the exact neighbourhood quantile, without approximation if desired.
 
 ## Command-line example
 
