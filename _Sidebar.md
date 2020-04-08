@@ -19,12 +19,12 @@
   - [[Diagnosing winds]]
   - [[Kriging]]
   - [[Neighbourhood methods]]
-  - [[Optimal interpolation]]
   - [[Override]]
   - [[Quantile mapping]]
   - [[Regression]]
   - [[Wind direction]]
   - [[Window]]
   - [[Zero-adjusted Gamma]]
+* [[Optimal interpolation]]
 * Other
   - [[Developer notes]]
