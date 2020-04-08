@@ -6,7 +6,7 @@ Uses the four nearest neighbours and interpolates bilinearly between those.
 gridpp input.nc output.nc -v air_temperature_2m -d bilinear
 ```
 
-## Python example
+## Library example
 
 ```python
 import gridpp
