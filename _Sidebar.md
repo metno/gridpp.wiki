@@ -3,7 +3,7 @@
 * [[Gridpp command-line]]
   - [[Input/output files]]
   - [[Variables]]
-* [[Library basics]]
+* [[Gridpp library]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
   - [[Bilinear]]
