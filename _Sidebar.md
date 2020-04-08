@@ -26,5 +26,7 @@
   - [[Window]]
   - [[Zero-adjusted Gamma]]
 * [[Optimal interpolation]]
+  - [[Deterministic mode]]
+  - [[Ensemble mode]]
 * Other
   - [[Developer notes]]
