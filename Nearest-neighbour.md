@@ -8,7 +8,7 @@ The advantage of the method is that if the values in the input field are physica
 gridpp input.nc output.nc -v air_temperature_2m -d nearestNeighbour
 ```
 
-## Python example
+## Library example
 
 ```python
 ovalues = gridpp.nearest(igrid, ogrid, ivalues)
