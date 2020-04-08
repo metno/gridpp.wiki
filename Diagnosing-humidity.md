@@ -18,10 +18,6 @@ Wetbulb temperature requires both RH and pressure. However, if pressure is not a
 - dewpoint (string): name of dewpoint variable
 - pressure (string): name of pressure variable
 
-### Parameters
-
-None
-
 ## Python examples
 
 ```python
