@@ -9,6 +9,8 @@ To find the neighbourhood **mean**, the domain is accumulated from the lower lef
 v = (upper_left + lower_left - upper_right - lower_right) / N / N
 ```
 
+To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value.
+
 ## Command-line example
 
 The neighbourhood calibrator replaces each gridpoint with a value based on a square neighbourhood around this point. For example, a field can be smoothed by taking the average value in a box with a half-width of 3 gridpoints:
