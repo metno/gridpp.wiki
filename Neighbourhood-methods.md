@@ -4,6 +4,11 @@ These methods can be computationally expensive. Gridpp uses several tricks and a
 
 To find the neighbourhood **minimum** or **maximum**, the domain is split into Nx1 slices. A neighbourhood is then represented by N of these Nx1 slices. The minimum (maximum) is computed for each slice, and then a minimum (maximum) of N of the Nx1 slices is computed. This saves time because the Nx1 minimums (maximums) are reused N times.
 
+To find the neighbourhood **mean**, the domain is accumulated from the lower left corner to the upper right. A neighbourhood mean can be computed by the values at the 4 corners of the neighbourhood:
+```python
+v = (upper_left + lower_left - upper_right - lower_right) / N / N
+```
+
 ## Command-line example
 
 The neighbourhood calibrator replaces each gridpoint with a value based on a square neighbourhood around this point. For example, a field can be smoothed by taking the average value in a box with a half-width of 3 gridpoints:
