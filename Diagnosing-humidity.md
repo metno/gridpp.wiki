@@ -19,3 +19,9 @@ Wetbulb temperature requires both RH and pressure. However, if pressure is not a
 ### Parameters
 
 None
+
+## Python examples
+
+```python
+value = gridpp.dewpoint(278.15, 0.9)
+```
