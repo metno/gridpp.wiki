@@ -39,7 +39,7 @@ gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat
 - fast (bool): Enable fast computation of 'mean', 'min', 'max, or 'sum'. Default is true.
 - approx (bool): Compute the result approximately for 'median' or 'quantile' in order to run faster.
 
-## Parameters
+### Parameters
 
 Optional. Only global parameter files are supported. If provided, then the parameter set must have one value. This value represents the radius and can be used to have a leadtime-dependent smoothing radius. In this case it overrides the ``radius`` option.
 
