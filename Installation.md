@@ -16,6 +16,7 @@ On Ubuntu Bionic, these can be installed like this:
 
 Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
 
+
 Installing from source
 ----------------------
 
