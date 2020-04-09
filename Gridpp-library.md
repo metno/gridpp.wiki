@@ -13,6 +13,11 @@ print(gridpp.version())
 
 The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, and **numpy arrays**. When a function returns an array, it will return it as a tuple.
 
+### Datatypes
+
+The library consists mostly of functions that take scalars, strings, and vectors as inputs. However, gridpp has several classes.
+
+The **Grid** class encapsulates a 2 dimensional gridded field of locations. The **Points** class encapsulates a 1 dimensional vector of locations. Both classes have member functions for retrieving nearby points.
 
 ### Required setup for examples
 
