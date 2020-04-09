@@ -21,8 +21,7 @@ Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that ca
 pip3 install gridpp --user
 ```
 
-Installing from source
-----------------------
+## Installing from source
 
 1. Download the source code from the [[latest release|https://github.com/metno/gridpp/releases]]. Unzip
    the file and navigate into the extracted folder.
