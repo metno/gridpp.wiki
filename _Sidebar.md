@@ -11,7 +11,7 @@
   - [[Gradient]]
   - [[Pressure]]
   - [[Upscale]]
-* [[Diagnosting]]
+* [[Diagnosing variables]]
   - [[Humidity]]
   - [[Winds]]
   - [[Aviation]]
