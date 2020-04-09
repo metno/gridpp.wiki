@@ -1,3 +1,5 @@
+There are three components to gridpp: The gridpp command-line tool, the gridpp library, and the gridpp python package.
+
 ## Required dependencies
 - [[Boost|https://www.boost.org/]] >= 1.59
 - [[Armadillo|http://arma.sourceforge.net/]] >= 6.6
