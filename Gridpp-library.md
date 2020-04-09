@@ -8,7 +8,7 @@ The functions in the library generally take scalar or arrays as inputs. Arrays c
 
 ### Required setup for examples
 
-To get ready for the examples in the next sections, here is some code that sets up necessary variables:
+To get ready for the examples in the next sections, here is some code that sets up necessary variables (you will need the [[example data|Example-data]]):
 
 ```python
 import gridpp
