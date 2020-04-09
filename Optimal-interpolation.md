@@ -2,8 +2,6 @@ Optimal interpolation (OI) can be used to create **gridded analysis** by combini
 
 A Gaussian assumption is used, however the background and observations can be transformed using a box-cox transformation.
 
-OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
-
 ## Covariance structures
 
 The covariance structure for the OI can be specified in two ways. One way is to define a static covariance function that is a function of horizontal distance, vertical distance, and land/sea differences. Gridpp can also use the covariance structure from an ensemble prediction system, which allows the covariance to be weather dependent.
@@ -19,12 +17,14 @@ Stations can be further limited by setting ``maxLocations``. For example, if ``m
 
 Observations decorrelate in he vertical too, and is set by the ``v`` option.
 
-### Error variances
+## Error variances
 
 OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. For example, ``sigma=1`` sets the standard error to 1 degree (for temperature). The uncertainty can be modified on a station-by-station basis (see Parameter Files below).
 
 The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
 
-### Transformation
+## Transformation
+
+OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
 
 The observations and background can be transformed before the OI is applied by using the ``transform`` option. Currently, only ``transform=boxcox`` is supported. This transformation can be used for precipitation. The ``sigma`` option is set in the transformed space.
