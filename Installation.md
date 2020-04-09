@@ -47,13 +47,12 @@ cmake .. -DCMAKE_INSTALL_PREFIX=<custom path>
 
 4. Run cmake to install
 
-.. code-block:: bash
+```bash
+cmake --build .
+cmake --build . --target install
+```
 
-   cmake --build .
-   cmake --build . --target install
-
-Installing from debian packages
--------------------------------
+## Installing from debian packages
 
 Follow instructions here: https://launchpad.net/~metno/+archive/ubuntu/gridpp
 
