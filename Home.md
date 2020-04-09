@@ -5,8 +5,8 @@ Gridpp a is post-processing tool for gridded weather forecasts. It consists of a
 Gridpp is written in C++ but offers python and (and soon R) bindings to the functions in the library. The tool is used at MET Norway to produce operational weather forecasts for Yr (https://www.yr.no).
 
 The tool includes features such as:
-- A variety of methods for **downscaling** a forecast from a coarse grid to a fine grid
-- A variety of methods for **calibrating** the downscaled grid based on a set of parameters
+- Methods for **downscaling** a forecast from a coarse grid to a fine grid
+- Methods for **calibrating** the downscaled grid based on a set of parameters
 - Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
 - Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
 
