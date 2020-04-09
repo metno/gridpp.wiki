@@ -4,7 +4,7 @@
 - GSL
 - Netcdf
 
-## Installation on Ubuntu Bionic
+On Ubuntu Bionic, these can be installed like this:
 ```bash
   sudo apt-get update
   sudo apt-get install libboost-all-dev
