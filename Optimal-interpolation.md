@@ -38,6 +38,6 @@ OI is designed for both temperature and precipitation and can be specified using
 
 The observations and background can be transformed before the OI is applied by using the ``transform`` option. Currently, only ``transform=boxcox`` is supported. This transformation can be used for precipitation. The ``sigma`` option is set in the transformed space.
 
-## Exatrapolation
+## Anti-extrapolation
 
 [[images/extrapolation.png]]
