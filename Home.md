@@ -9,6 +9,7 @@ The tool includes features such as:
 - Methods for **calibrating** the downscaled grid based on a set of parameters
 - Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
 - Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
+- Efficient data structures for finding nearest points in a vector or grid of points.
 
 In gridpp, all grids are specified using latitude and longitude coordinates. That is, grids do not need to be on specific projections. This complicates calculations a bit, but makes it a more flexible tool.
 
