@@ -1,4 +1,4 @@
-**[This wiki is under development]**
+**[April 9, 2020: This wiki is under a lot of development right now]**
 
 Gridpp is post-processing tool for gridded weather forecasts. It consists of a **library** of commonly-used methods and a **command-line tool** that can apply these methods to forecast fields in NetCDF files.
 
