@@ -2,7 +2,7 @@
 - [[Boost|https://www.boost.org/]] >= 1.59
 - [[Armadillo|http://arma.sourceforge.net/]] >= 6.6
 - [[GNU Scientific Library|https://www.gnu.org/software/gsl/]]
-- Netcdf
+- [[Netcdf|https://www.unidata.ucar.edu/software/netcdf/]]
 
 On Ubuntu Bionic, these can be installed like this:
 ```bash
