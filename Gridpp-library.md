@@ -13,7 +13,7 @@ print(gridpp.version())
 
 The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, and **numpy arrays**. When a function returns an array, it will return it as a tuple.
 
-### Datatypes
+### Grid and Points classes
 
 The library consists mostly of functions that take scalars, strings, and vectors as inputs. However, gridpp has several classes.
 
