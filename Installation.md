@@ -1,7 +1,7 @@
 ## Required dependencies
 - [[Boost|https://www.boost.org/]] >= 1.59
 - [[Armadillo|http://arma.sourceforge.net/]] >= 6.6
-- GSL
+- [[GNU Scientific Library|https://www.gnu.org/software/gsl/]]
 - Netcdf
 
 On Ubuntu Bionic, these can be installed like this:
