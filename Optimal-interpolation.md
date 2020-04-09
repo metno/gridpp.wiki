@@ -2,7 +2,7 @@ Optimal interpolation (OI) can be used to create **gridded analysis** by combini
 
 Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose.
 
-So far, OI in gridpp has  been applied to **temperature**, **precipitation**, and **cloud ceiling**.
+So far, OI in gridpp has  been applied to **temperature** (operational temperature forecasts on Yr), **precipitation** (operational gridded analyses at MET Norway), and **cloud ceiling**.
 
 ## Covariance structures
 
