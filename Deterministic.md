@@ -15,3 +15,21 @@ MET Norway uses the following settings for temperature:
 MET Norway uses the following settings for precipitation:
 
 ``d=10000 h=-999 sigma=0.15 sigmaC=0.15 wmin=1 dc=3000 maxElevDiff=-999 elevGradient=0 transform=boxcox``
+
+## Library examples
+
+```python
+obs = [280, 250, 270]
+ci = [1, 1, 1]
+points = gridpp.points([60, 59.9, 59.8], [10.7, 10.8, 10.9], [200, 100, 50])
+min_rho = 0.0013
+h = 10000
+v = 200
+wmin = 0
+max_points = 10
+elev_gradient = -0.0065
+epsilon = 0.5
+output = gridpp.optimal_interpolation(ivalues, grid, obs, ci, points,
+                                      min_rho, h, v, wmin, max_points,
+                                      elev_gradient, epsilon)
+```
