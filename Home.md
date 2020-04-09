@@ -14,6 +14,6 @@ Gridpp includes the following:
 In gridpp, all grids are specified using latitude and longitude coordinates. That is, grids do not need to be on specific projections. This complicates calculations a bit, but makes it a more flexible tool.
 
 ## News
-Date | News
+:Date | :News
 -----|------
 April 9, 2020 | Gridpp is being restructured to expose its API.
