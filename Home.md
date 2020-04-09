@@ -9,7 +9,7 @@ Gridpp is written in C++ but offers python and (and soon R) bindings to the func
 - Methods for **calibrating** the downscaled grid based on a set of parameters
 - Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
 - Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
-- Efficient data structures for finding nearest points in a vector or grid of points.
+- Efficient data structures for nearest location lookup in a vector or grid of locations.
 
 This wiki includes documentation and examples of how to use the gridpp command-line tool and the python interface to the gridpp library.
 
