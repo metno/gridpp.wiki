@@ -2,7 +2,7 @@ The gridpp library contains a set of functions. As the command-line version of g
 
 ## Python
 
-The library comes as a python module, which can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
+After installing the package, it can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
 To check that the installation worked, run the following:
 
