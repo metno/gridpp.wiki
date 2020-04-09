@@ -1,18 +1,20 @@
-Here are installation instructions for Ubuntu.
+## Required dependencies
+- boost >= 1.59
+- armadillo >= 6.6
+- GSL
+- Netcdf
 
-Install dependencies
---------------------
-
-.. code-block:: bash
-
+## Installation on Ubuntu Bionic
+```bash
   sudo apt-get update
   sudo apt-get install libboost-all-dev
   sudo apt-get install libgsl0-dev libblas-dev
   sudo apt-get install netcdf-bin libnetcdf-dev
   sudo apt-get install cmake
+  sudo apt-get install libarmadillo6 libarmadillo-dev
+```
 
-You also need [[Armadillo 6.6|http://arma.sourceforge.net/]] or later installed. Apt-get only has
-version 6.5 on Ubuntu Xenial.
+Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
 
 Optional: If you are developing the code, install the google test library:
 
