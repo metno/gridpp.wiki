@@ -1,6 +1,6 @@
 Optimal interpolation (OI) can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points. OI weights the background and the observations based on the uncertainty of each data source.
 
-The OI method in gridpp has so far been applied to temperature, precipitation, and cloud ceiling.
+The OI method in gridpp has so far been applied to **temperature**, **precipitation**, and **cloud ceiling**.
 
 ## Covariance structures
 
