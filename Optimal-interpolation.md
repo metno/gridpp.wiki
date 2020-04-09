@@ -1,3 +1,5 @@
+Optimal interpolation can be used to create gridded analysis by combining a gridded background field (e.g. from an NWP model) with observations at points.
+
 OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
 
 ### Options
