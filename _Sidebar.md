@@ -14,6 +14,7 @@
 * [[Diagnostics]]
   - [[Humidity]]
   - [[Winds]]
+  - [[Aviation]]
 * [[Calibration]]
   - [[Parameter files]]
   - [[(De)accumulating]]
