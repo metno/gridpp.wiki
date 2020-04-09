@@ -24,7 +24,7 @@ The python package is available on [[pypi.org|https://pypi.org/project/gridpp/]]
 pip3 install gridpp --user
 ```
 
-To check that the installation worked, run the following:
+To check that the installation worked, run the following in python3:
 ```python
 import gridpp
 print(gridpp.version())
