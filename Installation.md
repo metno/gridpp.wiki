@@ -6,12 +6,12 @@
 
 On Ubuntu Bionic, these can be installed like this:
 ```bash
-  sudo apt-get update
-  sudo apt-get install libboost-all-dev
-  sudo apt-get install libgsl0-dev libblas-dev
-  sudo apt-get install netcdf-bin libnetcdf-dev
-  sudo apt-get install cmake
-  sudo apt-get install libarmadillo6 libarmadillo-dev
+sudo apt-get update
+sudo apt-get install libboost-all-dev
+sudo apt-get install libgsl0-dev libblas-dev
+sudo apt-get install netcdf-bin libnetcdf-dev
+sudo apt-get install cmake
+sudo apt-get install libarmadillo6 libarmadillo-dev
 ```
 
 Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
