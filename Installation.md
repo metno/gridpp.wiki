@@ -24,7 +24,7 @@ The python package is available on [[pypi.org|https://pypi.org/project/gridpp/]]
 pip3 install gridpp --user
 ```
 
-## Installing from source
+## Full gridpp installation from source
 
 1. Either download the source code from the [[latest release|https://github.com/metno/gridpp/releases]], unzip
    the file and navigate into the extracted folder; or clone the repo from github.
