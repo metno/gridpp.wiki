@@ -5,6 +5,7 @@
   - [[Input/output files]]
   - [[Variables]]
 * [[Gridpp library]]
+  - [[Grids and points]]
 * [[Downscaling]]
   - [[Nearest neighbour]]
   - [[Bilinear]]
