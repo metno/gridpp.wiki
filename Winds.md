@@ -23,3 +23,11 @@ where windspeed and winddirection are the variable names of speed and direction.
 - y (string): name of y-wind variable
 - speed (string): name of wind speed variable
 - direction (string): name of wind direction variable
+
+## Library example
+
+```python
+x = 10
+y = 5
+wind_speed = gridpp.wind_speed(x, y)
+```
