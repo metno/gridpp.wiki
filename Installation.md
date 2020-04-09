@@ -45,14 +45,6 @@ This will set up gridpp to be installed in /usr/local/bin on Ubuntu. To specify 
 cmake .. -DCMAKE_INSTALL_PREFIX=<custom path>
 ```
 
-If you are developing code, run the following instead:
-
-```bash
-cmake .. -DCMAKE_BUILD_TYPE=DEBUG -DENABLE_TESTS=ON -DGTEST_DIR=/usr/src/gtest
-```
-
-where ``/usr/src/gtest`` is the location of the google test library code.
-
 4. Run cmake to install
 
 .. code-block:: bash
@@ -74,3 +66,11 @@ sudo apt-get install libgtest-dev
 sudo apt-get install lcov
 sudo sudo gem install coveralls-lcov
 ```
+
+Change the cmake step above to the following:
+
+```bash
+cmake .. -DCMAKE_BUILD_TYPE=DEBUG -DENABLE_TESTS=ON -DGTEST_DIR=/usr/src/gtest
+```
+
+where ``/usr/src/gtest`` is the location of the google test library code.
