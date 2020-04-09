@@ -34,3 +34,5 @@
   - [[Ensemble]]
 * Other
   - [[Developer notes]]
+  - [[References]]
+  - [[Useful links]]
