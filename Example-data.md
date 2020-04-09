@@ -8,4 +8,6 @@ The **input.nc** file contains weather forecasts at 2.5 km resolution from the M
 
 The **output.nc** file is a template file at 1.0 km resolution that you will create forecasts for.
 
+[TODO: Add a file with observations for testing OI]
+
 [[images/t2m.jpg]]
