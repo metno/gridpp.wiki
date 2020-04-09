@@ -1,4 +1,4 @@
-Gridpp is a command-line tool and processes NetCDF files as follows:
+The Gridpp command-line tool processes NetCDF files as follows:
 
 .. code-block:: bash
 
