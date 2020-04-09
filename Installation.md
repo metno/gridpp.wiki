@@ -1,6 +1,6 @@
 ## Required dependencies
-- boost >= 1.59
-- armadillo >= 6.6
+- [[Boost|https://www.boost.org/]] >= 1.59
+- [[Armadillo|http://arma.sourceforge.net/]] >= 6.6
 - GSL
 - Netcdf
 
