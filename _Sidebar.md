@@ -15,7 +15,7 @@
   - [[Humidity]]
   - [[Winds]]
   - [[Aviation]]
-  - [[(De)accumulating]]
+  - [[(De)accumulate]]
 * [[Calibration]]
   - [[Parameter files]]
   - [[Coastal]]
