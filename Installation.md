@@ -54,11 +54,6 @@ cmake .. -DCMAKE_INSTALL_PREFIX=<custom path>
 cmake --build .
 cmake --build . --target install
 ```
-
-## Installing from debian packages
-
-Follow instructions here: https://launchpad.net/~metno/+archive/ubuntu/gridpp
-
 ## Additional dependencies for developing the code
 
 Optional: If you are developing the code, install the google test library:
