@@ -1,6 +1,6 @@
-### Single-member mode
+## Command-line example
 
-When the input file is deterministic, or does not contain enough ensemble members (specified by ``minEns``), the single-member mode is used. In this case, a static covariance structure is used.
+When the input file is deterministic, or does not contain enough ensemble members (specified by ``minEns``), the deterministic mode is automatically used. In this case, a static covariance structure is used.
 
 ### Parameters
 
