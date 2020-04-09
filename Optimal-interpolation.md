@@ -1,6 +1,6 @@
 Optimal interpolation (OI) can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points. OI weights the background and the observations based on the uncertainty of each data source.
 
-A Gaussian assumption is used, however the background and observations can be transformed using a box-cox transformation.
+The OI method in gridpp has so far been applied to temperature, precipitation, and cloud ceiling.
 
 ## Covariance structures
 
@@ -24,6 +24,8 @@ OI requires information about the uncertainty of observations and uncertainty of
 The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
 
 ## Transformation
+
+A Gaussian assumption is used, however the background and observations can be transformed using a box-cox transformation.
 
 OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
 
