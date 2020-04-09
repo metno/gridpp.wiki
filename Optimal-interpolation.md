@@ -40,4 +40,6 @@ The observations and background can be transformed before the OI is applied by u
 
 ## Anti-extrapolation
 
+When OI interpolates the increment between observations, it can in some cases create increments that extrapolate outside the range of values of the increments at the observation points. Gridpp can prevent the extrapolation.
+
 [[images/extrapolation.png]]
