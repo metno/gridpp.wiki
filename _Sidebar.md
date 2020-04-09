@@ -32,7 +32,5 @@
 * [[Optimal interpolation]]
   - [[Deterministic]]
   - [[Ensemble]]
-* Other
-  - [[Developer notes]]
-  - [[References]]
-  - [[Useful links]]
+* [[References and links]]
+* [[Developer notes]]
