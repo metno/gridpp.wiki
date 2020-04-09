@@ -1,3 +1,5 @@
+Currently, language bindings for Python exists, but more languages (like R) will be added in the future. All examples in this wiki use the python interface.
+
 ## Python
 
 The library comes as a python module, which can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
