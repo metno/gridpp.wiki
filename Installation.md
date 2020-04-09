@@ -39,7 +39,7 @@ cd build
 cmake ..
 ```
 
-This will set up gridpp to be installed in /usr/local/bin on Ubuntu. To specify a custom installation path, use:
+This will set up the gridpp command-line tool to be installed in /usr/local/bin on Ubuntu. To specify a custom installation path, use:
 
 ```bash
 cmake .. -DCMAKE_INSTALL_PREFIX=<custom path>
