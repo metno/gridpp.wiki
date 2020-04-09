@@ -16,6 +16,10 @@ sudo apt-get install libarmadillo6 libarmadillo-dev
 
 Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
 
+## Installing the python library only
+```bash
+pip3 install gridpp --user
+```
 
 Installing from source
 ----------------------
