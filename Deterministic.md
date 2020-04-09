@@ -18,6 +18,8 @@ MET Norway uses the following settings for precipitation:
 
 ## Library examples
 
+The following example uses 3 observations:
+
 ```python
 obs = [280, 250, 270]
 ci = [1, 1, 1]
