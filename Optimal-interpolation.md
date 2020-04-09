@@ -6,14 +6,7 @@ A Gaussian assumption is used, however the background and observations can be tr
 
 OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
 
-### Options
-
-The key options are:
-
-- h: Decorrelation length
-- v: Decorrelation length 
-
-### Decorrelation options
+## Covariance structures
 
 The observations used is limited by three options: ``h``, ``maxLocations``, and ``minRho``. ``h`` sets the horizontal decorrelation length (in meters).
 
