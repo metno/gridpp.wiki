@@ -1,6 +1,6 @@
 Optimal interpolation (OI) can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points. OI weights the background and the observations based on the uncertainty of each data source.
 
-Gridpp's OI method does not quality control the observations. Check out [[Titanlib|https://github.com/metno/titanlib]].
+Gridpp's OI method does not quality control (QC) the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains a set of suitable QC functions.
 
 The OI method in gridpp has so far been applied to **temperature**, **precipitation**, and **cloud ceiling**.
 
