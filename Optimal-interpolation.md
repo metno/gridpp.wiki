@@ -1,4 +1,8 @@
-Optimal interpolation can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points.
+Optimal interpolation (OI) can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points.
+
+The covariance structure for the OI can be specified in two ways. One way is to define a static covariance function that is a function of horizontal distance, vertical distance, and land/sea differences. Gridpp can also use the covariance structure from an ensemble prediction system, which allows the covariance to be weather dependent.
+
+A Gaussian assumption is used, however the background and observations can be transformed using a box-cox transformation.
 
 OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
 
