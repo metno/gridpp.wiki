@@ -4,13 +4,6 @@ The gridpp library contains a set of functions. As the command-line version of g
 
 After installing the package, it can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
-To check that the installation worked, run the following:
-
-```python
-import gridpp
-print(gridpp.version())
-```
-
 The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, and **numpy arrays**. When a function returns an array, it will return it as a tuple.
 
 ### Required setup for examples
