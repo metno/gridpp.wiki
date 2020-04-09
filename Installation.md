@@ -16,14 +16,6 @@
 
 Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
 
-Optional: If you are developing the code, install the google test library:
-
-.. code-block:: bash
-
-  sudo apt-get install libgtest-dev
-  sudo apt-get install lcov
-  sudo sudo gem install coveralls-lcov
-
 Installing from source
 ----------------------
 
@@ -68,3 +60,13 @@ Installing from debian packages
 -------------------------------
 
 Follow instructions here: https://launchpad.net/~metno/+archive/ubuntu/gridpp
+
+## Additional dependencies for developing the code
+
+Optional: If you are developing the code, install the google test library:
+
+```bash
+sudo apt-get install libgtest-dev
+sudo apt-get install lcov
+sudo sudo gem install coveralls-lcov
+```
