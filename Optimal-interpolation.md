@@ -37,3 +37,7 @@ A Gaussian assumption is used, however the background and observations can be tr
 OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
 
 The observations and background can be transformed before the OI is applied by using the ``transform`` option. Currently, only ``transform=boxcox`` is supported. This transformation can be used for precipitation. The ``sigma`` option is set in the transformed space.
+
+## Exatrapolation
+
+[[images/extrapolation.png]]
