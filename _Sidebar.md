@@ -7,7 +7,7 @@
 * [[Gridpp library]]
   - [[Grids and points]]
 * [[Downscaling]]
-  - [[Nearest neighbour]]
+  - [[Nearest]]
   - [[Bilinear]]
   - [[Smart neighbour]]
   - [[Gradient]]
