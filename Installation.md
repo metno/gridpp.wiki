@@ -23,8 +23,8 @@ pip3 install gridpp --user
 
 ## Installing from source
 
-1. Download the source code from the [[latest release|https://github.com/metno/gridpp/releases]]. Unzip
-   the file and navigate into the extracted folder.
+1. Either download the source code from the [[latest release|https://github.com/metno/gridpp/releases]], unzip
+   the file and navigate into the extracted folder; or clone the repo from github.
 
 2. Create a build directory
 
