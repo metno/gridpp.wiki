@@ -11,6 +11,8 @@ Gridpp includes the following:
 - Data assimilation using **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble).
 - Efficient data structures for finding nearest points in a vector or grid of points.
 
+This wiki includes documentation and examples of how to use the gridpp command-line tool and the python interface to the gridpp library.
+
 ## News
 
 Date  | News |
