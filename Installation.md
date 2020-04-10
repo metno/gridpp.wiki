@@ -60,20 +60,3 @@ cmake .. -DCMAKE_INSTALL_PREFIX=<custom path>
 cmake --build .
 cmake --build . --target install
 ```
-## Additional dependencies for developing the code
-
-Optional: If you are developing the code, install the google test library:
-
-```bash
-sudo apt-get install libgtest-dev
-sudo apt-get install lcov
-sudo sudo gem install coveralls-lcov
-```
-
-Change the cmake step above to the following:
-
-```bash
-cmake .. -DCMAKE_BUILD_TYPE=DEBUG -DENABLE_TESTS=ON -DGTEST_DIR=/usr/src/gtest
-```
-
-where ``/usr/src/gtest`` is the location of the google test library code.
