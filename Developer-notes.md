@@ -1,6 +1,6 @@
 ## Additional dependencies for developing the code
 
-Optional: If you are developing the code, install the google test library:
+If you are developing the code, install the google test library:
 
 ```bash
 sudo apt-get install libgtest-dev
