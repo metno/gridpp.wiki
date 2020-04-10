@@ -1,6 +1,6 @@
-## Additional dependencies for developing the code
+## Additional compilation steps
 
-If you are developing the code, install the google test library:
+To enable the automated tests, install the google test library:
 
 ```bash
 sudo apt-get install libgtest-dev
@@ -8,7 +8,7 @@ sudo apt-get install lcov
 sudo sudo gem install coveralls-lcov
 ```
 
-Change the cmake step above to the following:
+Change the cmake step in the installation instructions to the following:
 
 ```bash
 cmake .. -DCMAKE_BUILD_TYPE=DEBUG -DENABLE_TESTS=ON -DGTEST_DIR=/usr/src/gtest
