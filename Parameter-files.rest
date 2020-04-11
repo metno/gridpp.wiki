@@ -1,4 +1,5 @@
 This section is only relevant for the gridpp command-line tool.
+
 Parameter files contain the coefficients that a calibrator uses. They are specified using ``-p``, which is specified after a calibrator definition. For example, a simple linear regression scheme (e.g. ``a + bx``) contains two parameters. A single instance of a vector with one value of a and b is called parameter set. A parameter file contains parameter sets for one or more positions and one or more leadtimes. It is up to each calibrator to define the behaviour.
 
 If no leadtime information is defined in the files, then the parameter sets apply to all leadtimes. If no position information is defined in the files, then the parameter sets apply to the whole grid and therefore do not vary in space.
