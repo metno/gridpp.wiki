@@ -8,7 +8,7 @@ The functions in the library generally take scalar or arrays as inputs. Arrays c
 
 ### Required setup for examples
 
-To get ready for the examples in the next sections, here is some code that sets up necessary variables (you will also need the [[test dataset|Data-for-testing]]):
+To get ready for the examples in the next sections, below is some code that sets up necessary variables (you will also need the [[test dataset|Data-for-testing]]. This retrieves air temperature from the first timestep of the test file.
 
 ```python
 import gridpp
@@ -27,5 +27,3 @@ with netCDF4('output.nc', 'r) as output:
     olons = output.variables['longitude'][:]
     ogrid = gridpp.Grid(olats, olons)
 ```
-
-This retrives air temperature from the first timestep. To process all timesteps in the file, a for loop across all leadtimes would have to be used.
