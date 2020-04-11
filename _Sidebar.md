@@ -1,6 +1,6 @@
 * [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Installation]]
-* [[Example data]]
+* [[Data for testing]]
 * [[Gridpp library]]
   - [[Grids and points]]
 * [[Gridpp command line]]
