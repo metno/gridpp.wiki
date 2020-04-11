@@ -1,3 +1,5 @@
+# Command-line examples
+
 Variables, such as precipitation, are often accumulated in the file. Sometimes operations should be done on deaccumulated fields. To do this use the deaccumulate calibrator:
 
 .. code-block:: bash
@@ -12,12 +14,5 @@ The variable can be deaccumulated, processed, then accumulated as follows:
                             -c deaccumulate\
                             -c neighbourhood radius=3\
                             -c accumulate
-Options
--------
 
-None
-
-Parameters
-----------
-
-None
+## Library examples
