@@ -17,4 +17,4 @@ This wiki includes documentation and examples of how to use the gridpp command-l
 
 Date  | News |
 :-----|:------ |
-April 9, 2020 | Gridpp is being restructured to expose its API.
+April 9, 2020 | Gridpp is being restructured to offer an API to its core functions.
