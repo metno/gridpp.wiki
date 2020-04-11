@@ -7,5 +7,5 @@ Calibrators typically require a [[parameter file|Parameter files]].
 ## Library examples
 
 ```python
-gridpp.Parameters(obspoints, values, gridpp.Nearest())
+parameters = gridpp.Parameters(obspoints, values, gridpp.Nearest())
 ```
