@@ -2,6 +2,8 @@ The gridpp library contains a set of functions. As the command-line version of g
 
 The header file with the available functions can be found in [[include/gridpp.h|https://github.com/metno/gridpp/blob/library/include/gridpp.h]].
 
+The documentation is found [[here|https://tnipen.github.io/gridpp/namespacegridpp.html]].
+
 ## Python
 
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
