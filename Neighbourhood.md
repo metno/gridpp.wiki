@@ -1,15 +1,15 @@
 Neighbourhood methods compute for each gridpoint a statistic based on values within a neighbourhood surrounding this gridpoint.
 
-These methods can be computationally expensive. If there are G gridpoints and the full-width of the neighbourhood is R, then the computational complexity is O(GR^2). Gridpp uses several tricks and approximations to improve the computational speed. To improve speed, the main strategy is to find ways that reuse calculations that have been done for one neighbourhood when processing another neighbourhood.
+These methods can be computationally expensive. A naiive method has  computational complexity of O(GR^2), where G is the number of gridpoints and R is the full-width of the neighbourhood. Gridpp uses several tricks and approximations to improve the computational speed. To improve speed, the main strategy is to find ways that reuse calculations that have been done for one neighbourhood when processing another neighbourhood.
 
-To find the neighbourhood **mean**, the domain is accumulated from the lower left corner to the upper right. This algorithm is O(G). A neighbourhood mean can be computed by the values at the 4 corners of the neighbourhood:
+To find the neighbourhood **mean**, the domain is accumulated from the lower left corner to the upper right. This algorithm is O(G) and is independent of the neighbourhood size. A neighbourhood mean can be computed by the values at the 4 corners of the neighbourhood:
 ```python
-v = (upper_left + lower_left - upper_right - lower_right) / N / N
+v = (upper_left + lower_left - upper_right - lower_right) / R / R
 ```
 
-To find the neighbourhood **minimum** or **maximum**, the domain is split into Nx1 slices. A neighbourhood is then represented by N of these Nx1 slices. The minimum (maximum) is computed for each slice, and then a minimum (maximum) of N of the Nx1 slices is computed. This saves time because the Nx1 minimums (maximums) are reused N times.
+To find the neighbourhood **minimum** or **maximum**, the domain is split into Nx1 slices. A neighbourhood is then represented by R of these Rx1 slices. The minimum (maximum) is computed for each slice, and then a minimum (maximum) of R of the Rx1 slices is computed. This saves time because the Nx1 minimums (maximums) are reused R times. This algorithm has time complexity O(GRlog(R)).
 
-To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value. Gridpp computes the fraction of cells that exceed a set of thresholds. The quantile can then be approximated by linearly interpolating between these fractions. Gridpp can also compute the exact neighbourhood quantile, without approximation if desired.
+To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value. Gridpp computes the fraction of cells that exceed a set of T thresholds. The quantile can then be approximated by linearly interpolating between these fractions. Gridpp can also compute the exact neighbourhood quantile, without approximation if desired. This has time complexity O(GT).
 
 ## Command-line example
 
