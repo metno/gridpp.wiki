@@ -69,3 +69,10 @@ quantile = 0.9
 num_thresholds = 20
 ovalues = gridpp.neighbourhood_quantile(ivalues, quantile, radius, num_thresholds)
 ```
+
+To calculate ensemble neighbourhoods, use the `_ens` functions:
+```python
+ivalues_ens = np.random.rand([100, 80, 10]) # 10 member ensemble
+radius = 7
+ovalues = gridpp.neighbourhood_ens(ivalues_ens, radius, gridpp.Mean)
+```
