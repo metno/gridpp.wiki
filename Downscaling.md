@@ -6,7 +6,7 @@ If no downscaler is selected, a nearest neighbour approach is used. Also, if the
 
 ## Library example
 
-Downscaling methods require objects that describe the metadata of the gridpoints.
+Downscaling methods require objects that describe the metadata of the gridpoints. The `Grid` object defines this and can be initialized with 2D arrays of latitude and longitudes:
 
 ```python
 grid = gridpp.Grid(lats, lons)
