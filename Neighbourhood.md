@@ -17,6 +17,8 @@ To find the neighbourhood **minimum** or **maximum**, the domain is split into N
 
 To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value. Gridpp computes the fraction of cells that exceed a set of T thresholds. The quantile can then be approximated by linearly interpolating between these fractions. Gridpp can also compute the exact neighbourhood quantile, without approximation if desired. This has time complexity O(GT). [Brute force].
 
+Neighbourhoods for **ensembles**
+
 ## Command-line example
 
 The neighbourhood calibrator replaces each gridpoint with a value based on a square neighbourhood around this point. For example, a field can be smoothed by taking the average value in a box with a half-width of 3 gridpoints:
@@ -36,6 +38,7 @@ To compute a specific quantile, such as the 90th percentile, use:
 ```bash
 gridpp input.nc output.nc -v precipitation_amount -c neighbourhood radius=3 stat=quantile quantile=0.9
 ```
+The command-line interface only supports member-by-member neighbourhoods (i.e not neighbourhoods across the ensemble members).
 
 ### Options
 
