@@ -49,7 +49,7 @@ Neighbourhood calculations on square grids for 'mean', 'min', and 'max' can be c
 
 ```python
 radius = 7
-ovalues = gridpp.neighbourhood(ivalues, radius, 'mean')
+ovalues = gridpp.neighbourhood(ivalues, radius, gridpp.Mean)
 ```
 
 To calculate quantiles, use the `neighbourhood_quantile` method:
@@ -58,5 +58,5 @@ To calculate quantiles, use the `neighbourhood_quantile` method:
 radius = 7
 quantile = 0.9
 num_thresholds = 20
-ovalues = gridpp.neighbourhood_quantile(ivalues, quantile, radius, 'mean', num_thresholds)
+ovalues = gridpp.neighbourhood_quantile(ivalues, quantile, radius, num_thresholds)
 ```
