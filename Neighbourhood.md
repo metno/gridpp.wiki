@@ -45,7 +45,7 @@ Optional. Only global parameter files are supported. If provided, then the param
 
 ## Library examples
 
-Neighbourhood calculations on square grids for 'mean', 'min', and 'max' can be calculated as follows:
+Neighbourhood min, mean, and max for on square neighbourhoods can be calculated as follows:
 
 ```python
 radius = 7
