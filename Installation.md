@@ -5,6 +5,7 @@ There are three components to gridpp: The gridpp command-line tool, the gridpp l
 - [[Armadillo|http://arma.sourceforge.net/]] >= 6.6
 - [[GNU Scientific Library|https://www.gnu.org/software/gsl/]]
 - [[Netcdf|https://www.unidata.ucar.edu/software/netcdf/]]
+- [[CMAKE|https://cmake.org/]], to compile gridpp from source.
 
 On Ubuntu Bionic, these can be installed like this:
 ```bash
