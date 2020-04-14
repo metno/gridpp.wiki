@@ -2,7 +2,6 @@ The gridpp library contains a set of functions. As the command-line version of g
 
 The **documentation** for the library is found [[here|https://tnipen.github.io/gridpp/namespacegridpp.html]]. The header file with the available functions can be found in [[include/gridpp.h|https://github.com/metno/gridpp/blob/library/include/gridpp.h]].
 
-
 ## Python
 
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
@@ -11,7 +10,7 @@ The functions in the library generally take scalar or arrays as inputs. Arrays c
 
 ### Required setup for examples
 
-To get ready for the examples in the next sections, run the code below to set up necessary variables (you will also need the [[test dataset|Data-for-testing]]. This retrieves air temperature from the first timestep of the test file.
+To get ready for the examples in the next sections, run the code below to set up necessary variables (you will also need the [[test dataset|Data-for-testing]]). This retrieves air temperature from the first timestep of the test file.
 
 ```python
 import gridpp
