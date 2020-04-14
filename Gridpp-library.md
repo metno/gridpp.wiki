@@ -7,7 +7,7 @@ The **documentation** for the library is found [[here|https://tnipen.github.io/g
 
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
-The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, and **numpy arrays**. When a function returns an array, it will return it as a tuple.
+The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, or **numpy arrays**. When a function returns an array, it will return it as a tuple.
 
 ### Required setup for examples
 
