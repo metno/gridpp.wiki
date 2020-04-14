@@ -17,7 +17,7 @@ sudo apt-get install cmake
 sudo apt-get install libarmadillo6 libarmadillo-dev
 ```
 
-Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
+Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. On Xenial, you need to install  [[Armadillo 6.6|http://arma.sourceforge.net/]] or later manually.
 
 ## Installing the python interface to gridpp only
 The python package is available on [[pypi.org|https://pypi.org/project/gridpp/]]. Provided you have installed the dependencies listed above, you can install the most recent release of the python package as follows:
