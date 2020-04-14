@@ -8,7 +8,7 @@ Gridpp is written in C++ but offers python and (and soon R) bindings to the func
 - Methods for **downscaling** a forecast from a coarse grid to a fine grid, such as bilinear or nearest neighbour methods.
 - Methods for **calibrating** a downscaled grid, such as quantile mapping.
 - Computationally efficient **neighbourhood** methods to compute neighbourhood min, mean, max, and any quantile.
-- Functions for **diagnosting** variables, such as relative humidity from temperature and dewpoint temperature.
+- Functions for **diagnosing** variables, such as relative humidity from temperature and dewpoint temperature.
 - Data assimilation methods such as **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble)
 - Efficient data structures for nearest location lookup in a vector or grid of locations
 
