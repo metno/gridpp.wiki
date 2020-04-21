@@ -15,7 +15,12 @@ Numpy arrays can be of any numeric dtype, such as float32, float64, int32.
 
 As of now, when a function returns an array, it will return it as a tuple.
 
-For example, the C++ function `vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)` can be used in python as follows:
+For example, the C++ function:
+```c++
+vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
+```
+
+can be used in python as follows:
 
 ```python
 >>> import gridpp
