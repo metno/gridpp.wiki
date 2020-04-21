@@ -6,7 +6,7 @@ Functions will throw `std::invalid_argument` exceptions when input arguments are
 
 ## Grid and points
 
-The library consists mostly of functions that take scalars (`float`, `int`) and vectors (1D, 2D, 3D std::vector) as inputs. However, gridpp has several classes.
+The library consists mostly of functions that take scalars (`float`, `int`) and vectors (1D, 2D, 3D `std::vector`) as inputs. However, gridpp has several classes.
 
 The **Grid** class encapsulates a 2 dimensional gridded field of locations. The **Points** class encapsulates a 1 dimensional vector of locations. Both classes have member functions for retrieving nearby points. Both classes use the helper class KDTree, which uses the [[rtree implementation in boost|https://www.boost.org/doc/libs/1_65_1/libs/geometry/doc/html/geometry/reference/spatial_indexes/boost__geometry__index__rtree.html]].
 
