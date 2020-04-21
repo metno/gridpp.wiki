@@ -6,7 +6,7 @@ Functions will throw `std::invalid_argument` exceptions when input arguments are
 
 ## Grid and points
 
-The library consists mostly of functions that take scalars (float, int), strings (std::string), and vectors (std::vector) as inputs. However, gridpp has several classes.
+The library consists mostly of functions that take scalars (`float`, `int`) and vectors (1D, 2D, 3D std::vector) as inputs. However, gridpp has several classes.
 
 The **Grid** class encapsulates a 2 dimensional gridded field of locations. The **Points** class encapsulates a 1 dimensional vector of locations. Both classes have member functions for retrieving nearby points.
 
