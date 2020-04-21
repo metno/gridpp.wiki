@@ -15,7 +15,7 @@ C++ type  | Python types |
 `vec` | 1D `np.array`, list, tuple |
 `vec2` | 2D `np.array`, list of lists, tuple of tuples |
 `vec3` | 3D `np.array`, list of list of lists, tuple of tuple of tuples |
-`Staticstic` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, `gridpp.Sum` |
+`Statistic` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, `gridpp.Sum` |
 
 Numpy arrays can be of any numeric dtype, such as float32, float64, int32.
 
