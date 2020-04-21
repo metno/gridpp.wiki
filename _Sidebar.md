@@ -2,7 +2,6 @@
 * [[Installation]]
 * [[Data for testing]]
 * [[Gridpp library]]
-  - [[Grids and points]]
 * [[Gridpp command line]]
   - [[Input/output files]]
   - [[Variables]]
