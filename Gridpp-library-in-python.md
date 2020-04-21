@@ -1,6 +1,3 @@
-
-## Python
-
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
 Although the documentation page above is for C++, the same functions are available in python, with the same function signature.
