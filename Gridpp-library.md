@@ -5,3 +5,9 @@ The **documentation** for the library is found [[here|https://tnipen.github.io/g
 Functions will throw `std::invalid_argument` exceptions when input arguments are invalid (e.g. dimension mismatch between arguments) and `std::runtime_error` for other errors.
 
 ## Grid and points
+
+The library consists mostly of functions that take scalars, strings, and vectors as inputs. However, gridpp has several classes.
+
+The **Grid** class encapsulates a 2 dimensional gridded field of locations. The **Points** class encapsulates a 1 dimensional vector of locations. Both classes have member functions for retrieving nearby points.
+
+The Grid class does not require the points to form a regular grid in a known projection. Instead, only the latitude and longitude coordinates are used. The latitude/longitude coordinates are converted to 3D spherical coordinates and distances between points are calculated in 3D space. Thus distances do not follow the curvature of the earth byt are straight-line distance through the earth. This has little impact for most applications. It also allows the grids to be projection-free.
