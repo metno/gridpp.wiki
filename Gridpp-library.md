@@ -10,9 +10,9 @@ Although the documentation page above is for C++, the same functions are availab
 
 C++ type  | Python types |
 :-----|:------ |
-vec | 1D `np.array`, list, tuple |
-vec2 | 2D `np.array`, list of lists, tuple of tuples |
-vec3 | 3D `np.array`, list of list of lists, tuple of tuple of tuples` |
+`vec` | 1D `np.array`, list, tuple |
+`vec2` | 2D `np.array`, list of lists, tuple of tuples |
+`vec3` | 3D `np.array`, list of list of lists, tuple of tuple of tuples` |
 
 The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, or **numpy arrays**. When a function returns an array, it will return it as a tuple.
 
