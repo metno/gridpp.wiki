@@ -10,8 +10,8 @@ Although the documentation page above is for C++, the same functions are availab
 
 C++ type  | Python types |
 :-----|:------ |
-std::vector<float> | 1D np.array, list, tuple |
-std::vector<std::vector<float> > | 2D np.array, list, tuple |
+`std::vector<float>` | `1D np.array`, `list`, `tuple` |
+`std::vector<std::vector<float> >` | `2D np.array`, `list(list)`, `tuple(tuple)` |
 
 The functions in the library generally take scalar or arrays as inputs. Arrays can be passed in as **tuples**,  **lists**, or **numpy arrays**. When a function returns an array, it will return it as a tuple.
 
