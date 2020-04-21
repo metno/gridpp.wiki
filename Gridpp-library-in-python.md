@@ -15,6 +15,14 @@ Numpy arrays can be of any numeric dtype, such as float32, float64, int32.
 
 As of now, when a function returns an array, it will return it as a tuple.
 
+For example, the C++ function `vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)` can be used in python as follows:
+
+```python
+>>> import gridpp
+>>> gridpp.neighbourhood([[1,2,3],[4,5,6],[7,8,9]], 1, gridpp.Mean)
+>>> ((3.0, 3.5, 4.0), (4.5, 5.0, 5.5), (6.0, 6.5, 7.0))
+```
+
 ### Required setup for examples
 
 To get ready for the examples in the next sections, run the code below to set up necessary variables (you will also need the [[test dataset|Data-for-testing]]). This retrieves air temperature from the first timestep of the test file.
