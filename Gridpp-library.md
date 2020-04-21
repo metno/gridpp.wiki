@@ -15,7 +15,7 @@ C++ type  | Python types |
 `vec` | 1D `np.array`, list, tuple |
 `vec2` | 2D `np.array`, list of lists, tuple of tuples |
 `vec3` | 3D `np.array`, list of list of lists, tuple of tuple of tuples |
-`Staticsti` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`,`gridpp.Max`,`gridpp.Std`,`gridpp.Variance`,
+`Staticstic` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, `gridpp.Sum`
 
 
 
