@@ -2,7 +2,7 @@
 * [[Installation]]
 * [[Data for testing]]
 * [[Gridpp library]]
-  - [[Python]]
+  - [[Python|Gridpp library in python]]
 * [[Gridpp command line]]
   - [[Input/output files]]
   - [[Variables]]
