@@ -2,7 +2,7 @@ The gridpp library contains functions for the core algorithms in gridpp. As the 
 
 The **documentation** for the library is found [[here|https://tnipen.github.io/gridpp/namespacegridpp.html]]. The header file with the available functions can be found in [[include/gridpp.h|https://github.com/metno/gridpp/blob/library/include/gridpp.h]].
 
-## Grid and points
+## Classes for describing locations
 
 The library consists mostly of functions that take scalars (`float`, `int`) and vectors (1D, 2D, 3D `std::vector`) as inputs. However, gridpp has several classes.
 
