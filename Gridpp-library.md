@@ -10,6 +10,8 @@ Although the documentation page above is for C++, the same functions are availab
 
 C++ type  | Python types |
 :-----|:------ |
+`float` | Any scalar |
+`int` | Any scalar |
 `vec` | 1D `np.array`, list, tuple |
 `vec2` | 2D `np.array`, list of lists, tuple of tuples |
 `vec3` | 3D `np.array`, list of list of lists, tuple of tuple of tuples |
