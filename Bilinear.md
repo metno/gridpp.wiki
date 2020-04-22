@@ -10,5 +10,5 @@ gridpp input.nc output.nc -v air_temperature_2m -d bilinear
 
 ```python
 import gridpp
-ovalues = gridpp.bilinear(igrid, ogrid, ivalues)
+ovalues = gridpp.bilinear(igrid, ogrid, temp_analysis[:, :, 0])
 ```
