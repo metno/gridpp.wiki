@@ -1,5 +1,5 @@
 We have created a dataset that can be used for testing both the gridpp library and the command-line tool.
-The set includes two files that  can be downloaded here: [[input|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file (315 MB) and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file (0.7 MB).
+The set includes five files that  can be downloaded here:
 
 Type  | Valid date | Size |
 :-----|:------ |:------ |
