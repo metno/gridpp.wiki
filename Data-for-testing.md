@@ -1,6 +1,14 @@
 We have created a dataset that can be used for testing both the gridpp library and the command-line tool.
 The set includes two files that  can be downloaded here: [[input|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/input.nc]] file (315 MB) and [[output|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output.nc]] file (0.7 MB).
 
+Type  | Valid date | Size |
+:-----|:------ |:------ |
+Observations | 20190822T10Z | 9.3 KB |
+Ensemble analysis | 20190822T10Z | 110 MB |
+Deterministic forecast | 20190822T00Z | 200 MB |
+Small output grid | | 700 KB |
+Large output grid | | 58 MB |
+
 The output file contains a small domain covering south eastern Norway and is suitable for quick testing. Download the
 [[output_large|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output_large.nc]] file (58 MB) if you want to test gridpp on the whole Scandinavian peninsula (but computation time is longer).
 
