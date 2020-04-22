@@ -3,7 +3,7 @@ The set includes two files that  can be downloaded here: [[input|http://thredds.
 
 Type  | Valid date | Size |
 :-----|:------ |:------ |
-Observations | 20190822T10Z | 9.3 KB |
+[[Observations|http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/obs_20190822T10Z.nc]] | 20190822T10Z | 9.3 KB |
 Ensemble analysis | 20190822T10Z | 110 MB |
 Deterministic forecast | 20190822T00Z | 200 MB |
 Small output grid | | 700 KB |
