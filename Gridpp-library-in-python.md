@@ -37,14 +37,14 @@ import gridpp
 import netCDF4
 
 # Input grid
-with netCDF4('forecast.nc', 'r) as input:
+with netCDF4('forecast.nc', 'r') as input:
     ilats = input.variables['latitude'][:]
     ilons = input.variables['longitude'][:]
     ivalues = input.variables['air_temperature_2m'][0, :, :]
     igrid = gridpp.Grid(ilats, ilons)
 
 # Output grid
-with netCDF4('output.nc', 'r) as output:
+with netCDF4('output.nc', 'r') as output:
     olats = output.variables['latitude'][:]
     olons = output.variables['longitude'][:]
     ogrid = gridpp.Grid(olats, olons)
