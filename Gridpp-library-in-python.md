@@ -48,4 +48,10 @@ with netCDF4.Dataset('output.nc', 'r') as output:
     olats = output.variables['latitude'][:]
     olons = output.variables['longitude'][:]
     ogrid = gridpp.Grid(olats, olons)
+
+# Observations
+with netCDF4.Dataset('obs.nc', 'r') as obs:
+    plats = obs.variables['latitude'][:]
+    plons = obs.variables['longitude'][:]
+    pgrid = gridpp.Points(plats, plons)
 ```
