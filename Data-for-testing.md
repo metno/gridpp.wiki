@@ -9,13 +9,8 @@ Type  | Valid date | Timesteps | Size |
 [Small output grid](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/output_small.nc) | | | 700 KB |
 [Large output grid](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/output.nc) | | | 58 MB |
 
-The output file contains a small domain covering south eastern Norway and is suitable for quick testing. Download the
-[[output_large|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output_large.nc]] file (58 MB) if you want to test gridpp on the whole Scandinavian peninsula (but computation time is longer).
+The analysis and forecast files contains NWP output at 2.5 km resolution from the Metcoop Ensemble Prediction System (MEPS) model used operationally by the Norwegian Meteorological Institute, Swedish Meteorological and Hydrological Institute, and the Finnish Meteorological Institute. Temperature and precipitation is included. This will allow you to test most of the features of gridpp.
 
-The **input.nc** file contains weather forecasts at 2.5 km resolution from the Metcoop-Arome model used operationally by the Norwegian Meteorological Institute and Swedish Meteorological and Hydrological Institute. The forecast was initialized 2016-01-24 at 00 UTC and gives forecasts for 66 hours forward. Temperature, wind speed, and precipitation is included. This will allow you to test most of the features of gridpp.
-
-The **output.nc** file is a template file at 1.0 km resolution that you will create forecasts for.
-
-[TODO: Add a file with observations for testing OI]
+Only one of the two output files are needed. The small output file contains a small domain covering south eastern Norway and is suitable for quick testing. The large output grid covers the whole Scandinavian peninsula, but the examples will take longer to compute. Both output files are at 1.0 km resolution.
 
 [[images/t2m.jpg]]
