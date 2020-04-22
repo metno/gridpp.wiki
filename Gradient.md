@@ -2,30 +2,27 @@ In v0.3.0, a combined coastal and elevation gradient approach is implemented. Th
 
 The two gradients are then added.
 
-Elevation gradient
-------------------
+## Elevation gradient
 Meteorological variables change predictably with elevation. When a high resolution topography is available, coarse resolution models can be downscaled by fitting the variable to the new topography.
 
 For temperature, a standard 6.5°C/km lapse rate is often applied. In gridpp, this is done using
 
-.. code-block:: bash
-
-   gridpp <input> <output> -v T -d gradient constantGradient=-0.0065
+```bash
+gridpp <input> <output> -v T -d gradient constantGradient=-0.0065
+```
 
 [[images/elev.jpg]]
 
-.. code-block:: bash
-
-   gridpp <input> <output> -v T -d gradient radius=3
+```bash
+gridpp <input> <output> -v T -d gradient radius=3
+```
 
 [[images/model_gradient.jpg]]
 
-Land-sea gradient
------------------
+## Land-sea gradient
 
 More info
 
-Options
--------
+## Options
 
 - downscaler (string): Which basic downscaler should be used before gradients are computed? One of nearestNeighbour (default), bilinear.
