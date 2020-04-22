@@ -2,6 +2,11 @@ In v0.3.0, a combined coastal and elevation gradient approach is implemented. Th
 
 The two gradients are then added.
 
+## Library example
+```python
+
+```
+
 ## Elevation gradient
 Meteorological variables change predictably with elevation. When a high resolution topography is available, coarse resolution models can be downscaled by fitting the variable to the new topography.
 
