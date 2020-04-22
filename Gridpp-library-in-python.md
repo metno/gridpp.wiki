@@ -35,23 +35,31 @@ To get ready for the examples in the next sections, run the code below to set up
 ```python
 import gridpp
 import netCDF4
+import numpy as np
 
-# Input grid
-with netCDF4.Dataset('forecast.nc', 'r') as input:
-    ilats = input.variables['latitude'][:]
-    ilons = input.variables['longitude'][:]
-    ivalues = input.variables['air_temperature_2m'][0, :, :]
+# Input data
+with netCDF4.Dataset('analysis.nc', 'r') as file:
+    ilats = file.variables['latitude'][:]
+    ilons = file.variables['longitude'][:]
     igrid = gridpp.Grid(ilats, ilons)
+    temp_analysis = np.moveaxis(np.squeeze(file.variables['air_temperature_2m'][:]), 0, 2)
+    precip_analysis = np.moveaxis(np.squeeze(file.variables['air_temperature_2m'][:]), 0, 2)
+
+with netCDF4.Dataset('forecast.nc', 'r') as file:
+    temp_forecast = np.squeeze(file.variables['air_temperature_2m'][:])
+    precip_forecast = np.squeeze(file.variables['air_temperature_2m'][:])
 
 # Output grid
-with netCDF4.Dataset('output.nc', 'r') as output:
-    olats = output.variables['latitude'][:]
-    olons = output.variables['longitude'][:]
+with netCDF4.Dataset('output.nc', 'r') as file:
+    olats = file.variables['latitude'][:]
+    olons = file.variables['longitude'][:]
     ogrid = gridpp.Grid(olats, olons)
 
 # Observations
-with netCDF4.Dataset('obs.nc', 'r') as obs:
-    plats = obs.variables['latitude'][:]
-    plons = obs.variables['longitude'][:]
+with netCDF4.Dataset('obs.nc', 'r') as file:
+    plats = file.variables['latitude'][:]
+    plons = file.variables['longitude'][:]
     pgrid = gridpp.Points(plats, plons)
+    temp_obs = file.variables['air_temperature_2m'][:]
+    precip_obs = file.variables['precipitation_amount'][:]
 ```
