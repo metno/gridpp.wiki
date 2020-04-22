@@ -2,7 +2,7 @@ We have created a dataset that can be used for testing both the gridpp library a
 The set includes five files that  can be downloaded here:
 
 Type  | Valid date | Timesteps | Size |
-:-----|:------ |:------ |
+:-----|:------ |:------ |:------ |
 [Observations](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/obs_20190822T10Z.nc) | 20190822T10Z | 1 | 9.3 KB |
 [Ensemble analysis](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/meps_20190822T10Z.nc) | 20190822T10Z | 1 | 110 MB |
 [Deterministic forecast](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/arome_20190822T00Z.nc) | 20190822T00Z | 67 | 200 MB |
