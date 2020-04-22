@@ -4,7 +4,8 @@ The two gradients are then added.
 
 ## Library example
 ```python
-
+import gridpp
+ovalues = gridpp.simple_gradient(igrid, ogrid, temp_analysis[:, :, 0], -0.0065)
 ```
 
 ## Elevation gradient
