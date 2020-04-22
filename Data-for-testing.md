@@ -1,13 +1,13 @@
 We have created a dataset that can be used for testing both the gridpp library and the command-line tool.
 The set includes five files that  can be downloaded here:
 
-Type  | Valid date | Size |
+Type  | Valid date | Timesteps | Size |
 :-----|:------ |:------ |
-[Observations](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/obs_20190822T10Z.nc) | 20190822T10Z | 9.3 KB |
-[Ensemble analysis](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/meps_20190822T10Z.nc) | 20190822T10Z | 110 MB |
-[Deterministic forecast](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/arome_20190822T00Z.nc) | 20190822T00Z | 200 MB |
-[Small output grid](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/output_small.nc) | | 700 KB |
-[Large output grid](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/output.nc) | | 58 MB |
+[Observations](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/obs_20190822T10Z.nc) | 20190822T10Z | 1 | 9.3 KB |
+[Ensemble analysis](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/meps_20190822T10Z.nc) | 20190822T10Z | 1 | 110 MB |
+[Deterministic forecast](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/arome_20190822T00Z.nc) | 20190822T00Z | 67 | 200 MB |
+[Small output grid](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/output_small.nc) | | | 700 KB |
+[Large output grid](http://thredds.met.no//thredds/fileServer/metusers/thomasn/gridpp/output.nc) | | | 58 MB |
 
 The output file contains a small domain covering south eastern Norway and is suitable for quick testing. Download the
 [[output_large|http://thredds.met.no/thredds/fileServer/metusers/thomasn/gridpp/output_large.nc]] file (58 MB) if you want to test gridpp on the whole Scandinavian peninsula (but computation time is longer).
