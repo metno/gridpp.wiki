@@ -24,24 +24,6 @@ The following example uses 3 observations:
 
 ```python
 obs = [280, 250, 270]
-ci = [1, 1, 1]
-points = gridpp.points([60, 59.9, 59.8], [10.7, 10.8, 10.9], [200, 100, 50])
-min_rho = 0.0013
-h = 10000
-v = 200
-wmin = 0
-max_points = 10
-elev_gradient = -0.0065
-epsilon = 0.5
-output = gridpp.optimal_interpolation(ivalues, grid, obs, ci, points,
-                                      min_rho, h, v, wmin, max_points,
-                                      elev_gradient, epsilon)
-```
-
-New signature
-
-```python
-obs = [280, 250, 270]
 variance_ratios = [0.1, 0.1, 0.1]
 points = gridpp.points([60, 59.9, 59.8], [10.7, 10.8, 10.9], [200, 100, 50])
 pbackground = gridpp.bilinear(grid, points, ivalues)
@@ -50,4 +32,13 @@ v = 200
 structure = gridpp.BarnesStructure(h, v)
 max_points = 10
 output = gridpp.optimal_interpolation(grid, ivalues, points, obs, variance_ratios, pbackground, max_points)
+```
+
+## R example
+```R
+structure = BarnesStructure(10000, 0)
+pbackground = nearest(igrid, points, array2list(temp_analysis[,,1]))
+ratios = rep(0.1 , length(pbackground))
+max_points = 5
+ovalues = optimal_interpolation(igrid, array2list(temp_analysis[,,1]), points, temp_obs, ratios, pbackground, structure, max_points)
 ```
