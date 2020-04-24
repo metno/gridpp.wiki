@@ -3,7 +3,7 @@
 * [[Data for testing]]
 * [[Gridpp library]]
   - [[Python|Gridpp library in python]]
-  - [[R|Gridpp library in python]]
+  - [[R|Gridpp library in R]]
 * [[Gridpp command line]]
   - [[Input/output files]]
   - [[Variables]]
