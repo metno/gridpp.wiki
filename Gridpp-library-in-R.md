@@ -1,5 +1,7 @@
 [Under development]
 
+The package can be loaded as follows (from the build/extras/SWIG/R folder):
+
 ```R
 dyn.load("gridpp.so")
 source("gridpp.R")
