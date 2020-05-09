@@ -14,7 +14,7 @@ Both classes have efficient methods for retrieving the nearest point, the neares
 
 Functions (such as `bilinear`) require both a 2D vector of values, and a `Grid` object to describe the coordinates of the 2D vector.
 
-### Parallelization
+## Parallelization
 
 Many gridpp functions are configured to run on multiple processors. To enable this, either set the `OMP_NUM_THREADS=` environment variable to the number of parallel threads to use, or call the following function, before calling any other functions:
 
