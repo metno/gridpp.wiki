@@ -16,10 +16,10 @@ Functions (such as `bilinear`) require both a 2D vector of values, and a `Grid` 
 
 ### Parallelization
 
-Many gridpp functions are configured to run on multiple processors. To enable this, either set the `OMP_NUM_THREADS=` environment variable to the number of parallel threads to use, or call the following in python, before calling any other functions:
+Many gridpp functions are configured to run on multiple processors. To enable this, either set the `OMP_NUM_THREADS=` environment variable to the number of parallel threads to use, or call the following function, before calling any other functions:
 
-```python
-gridpp.set_omp_threads(4)
+```c++
+gridpp::set_omp_threads(4);
 ```
 
 If `OMP_NUM_THREADS=` is not set and `gridpp.set_omp_threads` is never called, a default of 1 thread will be used.
