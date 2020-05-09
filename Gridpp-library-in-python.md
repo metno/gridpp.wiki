@@ -28,6 +28,14 @@ can be used in python as follows:
 >>> ((3.0, 3.5, 4.0), (4.5, 5.0, 5.5), (6.0, 6.5, 7.0))
 ```
 
+### Parallelization
+
+Many gridpp functions are configured to run on multiple processors. To enable this, either set the `OMP_NUM_THREADS=` environment variable to the number of parallel threads to use, or call the following in python, before calling any other functions:
+
+```python
+gridpp.set_omp_threads(4)
+```
+
 ### Required setup for examples
 
 To get ready for the examples in the next sections, run the code below to set up necessary variables (you will also need the [[test datasets|Data-for-testing]]). This retrieves air temperature and precipitation from the observation, analysis, and forecast files as well as metadata about the grids.
