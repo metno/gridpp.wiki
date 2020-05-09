@@ -22,7 +22,7 @@ Many gridpp functions are configured to run on multiple processors. To enable th
 gridpp::set_omp_threads(4);
 ```
 
-If `OMP_NUM_THREADS=` is not set and `gridpp.set_omp_threads` is never called, a default of 1 thread will be used.
+If `OMP_NUM_THREADS=` is not set and `gridpp::set_omp_threads` is never called, a default of 1 thread will be used. This applies also to any of the language bindings.
 
 ## Exceptions
 
