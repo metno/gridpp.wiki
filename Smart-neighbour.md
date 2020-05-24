@@ -15,7 +15,12 @@ Options
 - numSmart (into): number of smart neighbours to take the average from
 - minElevDiff (float): minimum elevation difference needed for the method to kick in. Otherwise, the nearest neighbour is used. By default, this is turned off.
 
-Example
--------
+Command-line example
+--------------------
+
+LIbrary example
+---------------
+
+Not available yet.
 
 [[images/smart.jpg]]
