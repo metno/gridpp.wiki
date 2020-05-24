@@ -8,15 +8,12 @@ In many application, smoothing the field spatially can be beneficial. This can a
 
 The method is relevant for temperature, wind speed, and precipitation.
 
-Options
--------
-
-- radius (int): search radius in number of gridpoints.
-- numSmart (into): number of smart neighbours to take the average from
-- minElevDiff (float): minimum elevation difference needed for the method to kick in. Otherwise, the nearest neighbour is used. By default, this is turned off.
-
 Command-line example
 --------------------
+
+```bash
+gridpp input.nc output.nc -v air_temperature_2m -d smart radius=5 numSmart=3 minElevDiff=200
+```
 
 Library example
 ---------------
