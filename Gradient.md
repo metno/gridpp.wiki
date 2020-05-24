@@ -17,7 +17,7 @@ ovalues = gridpp.simple_gradient(igrid, ogrid, temp_analysis[:, :, 0], -0.0065)
 
 The following applies a 6.5°C/km lapse rate:
 ```bash
-gridpp inpu.nc output.nc -v air_temperature_2m -d gradient constantGradient=-0.0065
+gridpp input.nc output.nc -v air_temperature_2m -d gradient constantGradient=-0.0065
 ```
 
 [[images/elev.jpg]]
@@ -25,7 +25,7 @@ gridpp inpu.nc output.nc -v air_temperature_2m -d gradient constantGradient=-0.0
 The following uses a local gradient based on a neighbourhood with radius of 3 gridpoints:
 
 ```bash
-gridpp <input> <output> -v T -d gradient radius=3
+gridpp input.nc output.nc -v air_temperature_2m -d gradient radius=3
 ```
 
 [[images/model_gradient.jpg]]
