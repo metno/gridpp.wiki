@@ -18,7 +18,7 @@ Options
 Command-line example
 --------------------
 
-LIbrary example
+Library example
 ---------------
 
 Not available yet.
