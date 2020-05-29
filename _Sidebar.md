@@ -1,6 +1,6 @@
 * [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Installation]]
-* [[Data for testing]]
+* [[Dataset for testing]]
 * [[Gridpp library]]
   - [[Python|Gridpp library in python]]
   - [[R|Gridpp library in R]]
