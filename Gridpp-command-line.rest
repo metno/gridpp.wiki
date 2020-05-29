@@ -1,4 +1,4 @@
-The Gridpp command-line tool processes NetCDF files as follows:
+The Gridpp command-line tool is a convenient way to apply gridpp methods to variables in NetCDF files. The tool processes NetCDF files as follows:
 
 .. code-block:: bash
 
