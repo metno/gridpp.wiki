@@ -1,6 +1,4 @@
-After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`. Read the [[header file documentation|https://tnipen.github.io/gridpp/namespacegridpp.html]] to see available functions. All functions available in the C++ library are also made available in python, with the same function signature.
-
-For example, the C++ function:
+After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`. Read the [[header file documentation|https://tnipen.github.io/gridpp/namespacegridpp.html]] to see available functions. All functions available in the C++ library are also made available in python, with the same function signature. For example, the C++ function:
 ```c++
 vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
 ```
