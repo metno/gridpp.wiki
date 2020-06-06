@@ -1,4 +1,4 @@
-After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
+After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`. Read the [[header file documentation|https://tnipen.github.io/gridpp/namespacegridpp.html]] to see available functions.
 
 For example, the C++ function:
 ```c++
