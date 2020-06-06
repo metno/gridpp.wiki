@@ -13,7 +13,7 @@ C++ type  | Python types |
 `vec3` | 3D `np.array`, list of list of lists, tuple of tuple of tuples |
 `Statistic` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, `gridpp.Sum` |
 
-**For best performance, use numpy arrays** with dtypes of float32 and int32, since these already store their data sequentially in C. Using tuples or lists incurr decent a conversion penality.
+**For best performance, use numpy arrays** since these already store their data sequentially in C. Using tuples or lists incurr decent a conversion penality. Also, numpy arrays with dtypes of float32 and int32 are ideal, since then no conversion from (for example) double is made.
 
 All python vectors are automatically converted to C++ floats when passed to C++ functions that expect floats. Python vectors are automatically converted to C++ ints when passed to C++ functions that expect ints. This means you can pass numpy arrays of any numeric dtype, such as float32, float64, int32.
 
