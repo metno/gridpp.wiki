@@ -15,7 +15,7 @@ can be used in python as follows:
 ...       [6. , 6.5, 7. ]], dtype=float32)
 ```
 
-## Supported data types
+## Input data types
 
 All functions available in the C++ library are also made available in python, with the same function signature. The SWIG interface does type checking and casting when required, and the following types can be used:
 
@@ -33,6 +33,7 @@ C++ type  | Python types |
 
 All python vectors are automatically converted to C++ floats when passed to C++ functions that expect floats. Python vectors are automatically converted to C++ ints when passed to C++ functions that expect ints. This means you can pass numpy arrays of any numeric dtype, such as float32, float64, int32.
 
+## Output data types
 All C++ functions will numpy arrays either of dtype float32 or int32 depending on the output type on the C++ side.
 
 ## Required setup for examples
