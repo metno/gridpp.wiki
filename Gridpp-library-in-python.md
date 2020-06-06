@@ -8,8 +8,11 @@ can be used in python as follows:
 
 ```python
 >>> import gridpp
->>> gridpp.neighbourhood([[1,2,3],[4,5,6],[7,8,9]], 1, gridpp.Mean)
->>> ((3.0, 3.5, 4.0), (4.5, 5.0, 5.5), (6.0, 6.5, 7.0))
+>>> import numpy as np
+>>> gridpp.neighbourhood(np.array([[1,2,3],[4,5,6],[7,8,9]]), 1, gridpp.Mean)
+>>> array([3. , 3.5, 4. ],
+...       [4.5, 5. , 5.5],
+...       [6., 6.5, 7.]], dtype=float32)
 ```
 
 
