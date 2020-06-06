@@ -18,5 +18,5 @@ This wiki includes documentation and examples of how to use the gridpp command-l
 
 Date  | News |
 :-----|:------ |
-June 15, 2020 | A prototype version of gridpp library v0.4.0 is available.
+June 15, 2020 | A prototype version of gridpp library v0.4.2 is available.
 April 9, 2020 | Gridpp is being restructured to offer an API to its core functions.
