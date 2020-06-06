@@ -32,7 +32,7 @@ can be used in python as follows:
 >>> ((3.0, 3.5, 4.0), (4.5, 5.0, 5.5), (6.0, 6.5, 7.0))
 ```
 
-### Required setup for examples
+## Required setup for examples
 
 To get ready for the examples in the next sections, run the code below to set up necessary variables (you will also need the [[test datasets|Data-for-testing]]). This retrieves air temperature and precipitation from the observation, analysis, and forecast files as well as metadata about the grids.
 
