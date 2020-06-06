@@ -26,6 +26,7 @@ C++ type  | Python types |
 `vec` | 1D `np.array`, list, tuple |
 `vec2` | 2D `np.array`, list of lists, tuple of tuples |
 `vec3` | 3D `np.array`, list of list of lists, tuple of tuple of tuples |
+`ivec` | 1D `np.array`, list, tuple |
 `Statistic` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, `gridpp.Sum` |
 
 **For best performance, use numpy arrays** since these already store their data sequentially in C. Using tuples or lists incurr decent a conversion penality. Also, numpy arrays with dtypes of float32 and int32 are ideal, since then no conversion from (for example) double is made.
