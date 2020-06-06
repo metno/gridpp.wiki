@@ -1,5 +1,7 @@
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
+# Supported data types
+
 All functions available in the C++ library are also made available in python, with the same function signature. The SWIG interface does type checking and casting when required, and the following types can be used:
 
 C++ type  | Python types |
