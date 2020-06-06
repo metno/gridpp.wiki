@@ -1,5 +1,19 @@
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`.
 
+For example, the C++ function:
+```c++
+vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
+```
+can be used in python as follows:
+
+```python
+>>> import gridpp
+>>> gridpp.neighbourhood([[1,2,3],[4,5,6],[7,8,9]], 1, gridpp.Mean)
+>>> ((3.0, 3.5, 4.0), (4.5, 5.0, 5.5), (6.0, 6.5, 7.0))
+```
+
+
+
 ## Supported data types
 
 All functions available in the C++ library are also made available in python, with the same function signature. The SWIG interface does type checking and casting when required, and the following types can be used:
@@ -18,19 +32,6 @@ C++ type  | Python types |
 All python vectors are automatically converted to C++ floats when passed to C++ functions that expect floats. Python vectors are automatically converted to C++ ints when passed to C++ functions that expect ints. This means you can pass numpy arrays of any numeric dtype, such as float32, float64, int32.
 
 All C++ functions will numpy arrays either of dtype float32 or int32 depending on the output type on the C++ side.
-
-For example, the C++ function:
-```c++
-vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
-```
-
-can be used in python as follows:
-
-```python
->>> import gridpp
->>> gridpp.neighbourhood([[1,2,3],[4,5,6],[7,8,9]], 1, gridpp.Mean)
->>> ((3.0, 3.5, 4.0), (4.5, 5.0, 5.5), (6.0, 6.5, 7.0))
-```
 
 ## Required setup for examples
 
