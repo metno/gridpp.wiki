@@ -12,10 +12,8 @@ can be used in python as follows:
 >>> gridpp.neighbourhood(np.array([[1,2,3],[4,5,6],[7,8,9]]), 1, gridpp.Mean)
 >>> array([3. , 3.5, 4. ],
 ...       [4.5, 5. , 5.5],
-...       [6., 6.5, 7.]], dtype=float32)
+...       [6. , 6.5, 7. ]], dtype=float32)
 ```
-
-
 
 ## Supported data types
 
