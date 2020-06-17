@@ -7,6 +7,7 @@
 * [[Gridpp command line]]
   - [[Input/output files]]
   - [[Variables]]
+  - [[Downscalers]]
 * [[Downscaling]]
   - [[Nearest]]
   - [[Bilinear]]
