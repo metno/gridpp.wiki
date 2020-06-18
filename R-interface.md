@@ -1,4 +1,4 @@
-[Under development]
+**[Under development]**
 
 The package can be loaded as follows (from the build/extras/SWIG/R folder):
 
