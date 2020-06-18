@@ -11,6 +11,8 @@ points = gridpp.Points(lats, lons)
 
 The library operates exclusively with latitude,longitude coordinates, instead of x,y coordinates on projected grids. This means grids do not need to be on a specific projection. The latitude/longitude coordinates are converted to 3D spherical coordinates and distances between points are calculated in 3D space. Thus distances do not follow the curvature of the earth but are straight-line distance through the earth.
 
+`Grid` and `Points` are used extensively in gridpp, to represent metadata about gridded fields and (typically) observations, respectively.
+
 ## Getting nearest neighbours
 
 Both classes have efficient methods for retrieving the nearest point, the nearest N points, and all points within a specified radius. `Grid` and `Points` use the helper class `KDTree`, which uses the [[rtree implementation in boost|https://www.boost.org/doc/libs/1_65_1/libs/geometry/doc/html/geometry/reference/spatial_indexes/boost__geometry__index__rtree.html]].
@@ -37,7 +39,3 @@ To get the `num` nearest locations, use:
 index = grid.get_clossest_neighbour(lat, lon, num)
 index = points.get_closest_neighbour(lat, lon, num)
 ```
-
-
-
-Functions (such as `bilinear`) require both a 2D vector of values, and a `Grid` object to describe the coordinates of the 2D vector.
