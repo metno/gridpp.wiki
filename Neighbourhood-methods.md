@@ -17,8 +17,6 @@ ovalues = gridpp.neighbourhood(ivalues, radius, gridpp.Mean)
 
 ## Neighbourhood quantiles
 
-To find a neighbourhood **quantile** (such as the median), there is no way to reuse the calculations from one neighbourhood when processing the next. This is because the whole neighbourhood must be sorted. Instead, gridpp uses a method that gives an approximate value. Gridpp computes the fraction of cells that exceed a set of T thresholds. The quantile can then be approximated by linearly interpolating between these fractions. Gridpp can also compute the exact neighbourhood quantile, without approximation if desired. This has time complexity O(GT). [Brute force].
-
 Neighbourhoods for **ensembles** add the ensebmle dimension to the neighbourhood. When computing a statistic, the statistic is calculated by pooling all ensemble members together, creating a single field (instead of one field for each ensemble member).
 
 To calculate quantiles, use the `neighbourhood_quantile` method:
