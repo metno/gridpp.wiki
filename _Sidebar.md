@@ -10,7 +10,7 @@
   - [[Neighbourhood methods]]
   - [[Optimal interpolation]]
   - [[Gridpp in R|Gridpp library in R]]
-* [[Gridpp command line]]
+* [[Gridpp command line client]]
   - [[Input/output files]]
   - [[Variables]]
   - [[Downscalers]]
