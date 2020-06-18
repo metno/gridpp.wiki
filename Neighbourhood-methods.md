@@ -1,8 +1,9 @@
 Neighbourhood methods compute for each gridpoint a statistic based on values within a neighbourhood surrounding this gridpoint.
 
-The function in gridpp looks like this:
+The functions in gridpp look like this:
 ```python
-values = gridpp.neighbourhood(input, radius, statistic)
+values = gridpp.neighbourhood(input_2d, radius, statistic)
+values = gridpp.neighbourhood_ens(input_3d, radius, statistic)
 ```
 where `input` is a 2D or 3D field, radius is the half-width of the neighbourhood, and statistic is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
 
