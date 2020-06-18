@@ -42,24 +42,6 @@ OI only requires the ratio of the error variance of the observations and backgro
 
 The computation time for OI is dependent on how many observations are available within the localization radius. If the domain has areas with very high density of stations, the calculations in this region can dominate the total computation time. `max_points` limits the number of observations that can be used for any particular gridpoint. If more observations are available, only the `max_points` stations with the highest correlation are used.
 
-[[images/oi1.png]]
-
-Observations decorrelate in he vertical too, and is set by the ``v`` option.
-
-## Transformation
-
-A Gaussian assumption is used, however the background and observations can be transformed using a box-cox transformation.
-
-OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
-
-The observations and background can be transformed before the OI is applied by using the ``transform`` option. Currently, only ``transform=boxcox`` is supported. This transformation can be used for precipitation. The ``sigma`` option is set in the transformed space.
-
-## Anti-extrapolation
-
-When OI interpolates the increment between observations, it can in some cases create increments that extrapolate outside the range of values of the increments at the observation points. Gridpp can prevent the extrapolation.
-
-[[images/extrapolation.png]]
-
 
 ## Python examples
 
