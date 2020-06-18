@@ -1,5 +1,10 @@
 Neighbourhood methods compute for each gridpoint a statistic based on values within a neighbourhood surrounding this gridpoint.
 
+The function in gridpp looks like this:
+```python
+values = gridpp.neighbourhood(input, radius, statistic)
+```
+
 These methods can be computationally expensive. A naiive method has  computational complexity of O(GR^2), where G is the number of gridpoints and R is the full-width of the neighbourhood. Gridpp uses several tricks and approximations to improve the computational speed. To improve speed, the main strategy is to find ways that reuse calculations that have been done for one neighbourhood when processing another neighbourhood.
 
 To find the neighbourhood **mean**, the domain is accumulated from the lower left corner to the upper right. This algorithm is O(G) and is independent of the neighbourhood size. A neighbourhood mean can be computed by the values at the 4 corners of the neighbourhood:
