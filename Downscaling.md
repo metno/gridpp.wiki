@@ -27,7 +27,8 @@ Some meteorological variables such as temperature change predictably with elevat
 
 ```python
 gradient = -0.0065 # C/m
-ovalues = gridpp.simple_gradient(igrid, ogrid, temp_analysis[:, :, 0], gradient)
+ovalues = gridpp.simple_gradient(igrid, ogrid,
+             temp_analysis[:, :, 0], gradient)
 ```
 
 More advanced methods, where the gradient is allowed to vary dynamically will be added in the future.
