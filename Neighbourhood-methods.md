@@ -27,8 +27,8 @@ ovalues = gridpp.neighbourhood(ivalues, radius, gridpp.Mean)
 
 To compute neighbourhood quantiles (such as median) use:
 ```python
-values = gridpp.neighbourhood_quantile(input_2d, quantile, radius)
-values = gridpp.neighbourhood_quantile_ens(input_3d, quantile, radius)
+values = gridpp.neighbourhood_quantile(input, quantile, radius)
+values = gridpp.neighbourhood_quantile_ens(input, quantile, radius)
 ```
 To calculate quantiles, use the `neighbourhood_quantile` method:
 
