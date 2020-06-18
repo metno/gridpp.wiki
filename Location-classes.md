@@ -1,4 +1,4 @@
-The gridpp library supports two classes for describing geographical positions of datasets. The `Grid` class encapsulates a 2 dimensional gridded field of locations. It can be created from 2D vectors of latitude and longitude (degrees) as follows:
+Gridpp uses two classes for describing geographical positions of datasets. The `Grid` class encapsulates a 2 dimensional gridded field of locations. It can be created from 2D vectors of latitude and longitude (degrees) as follows:
 
 ```python
 grid = gridpp.Grid(lats, lons)
