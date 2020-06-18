@@ -1,5 +1,3 @@
-**[April 9, 2020: This wiki is under a lot of development right now]**
-
 Gridpp a is a tool for performing statistical post-processing of gridded weather forecasts. It consists of a **library** of commonly-used post-processing methods and a **command-line tool** that applies these methods to forecast fields in NetCDF files.
 
 Gridpp is written in C++ but offers python bindings to the functions in the library. The tool is used at MET Norway to produce operational weather forecasts for Yr (https://www.yr.no).
