@@ -21,3 +21,5 @@ Stations can be further limited by setting ``maxLocations``. For example, if ``m
 [[images/oi1.png]]
 
 Observations decorrelate in he vertical too, and is set by the ``v`` option.
+
+[[images/oi2.png]]
