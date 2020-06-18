@@ -4,7 +4,8 @@ Gridpp's OI method does not perform any quality control (QC) on the observations
 
 The OI function signature looks like this:
 ```
-gridpp.optimal_interpolation(bgrid, background, points, pobs, pratios, pvacjgriybdm structure, max_points) 
+gridpp.optimal_interpolation(bgrid, background, points, pobs, pratios,
+   pbackground, structure, max_points) 
 ```
 
 ## Structure function
