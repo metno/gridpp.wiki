@@ -6,7 +6,7 @@
   - [[R interface]]
   - [[Location classes]]
   - [[Downscaling]]
-  - [[Calibration]]
+  - [[Statistical methods]]
   - [[Diagnosing variables]]
   - [[Neighbourhood methods]]
   - [[Optimal interpolation]]
