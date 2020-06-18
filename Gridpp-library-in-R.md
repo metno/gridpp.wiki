@@ -57,3 +57,13 @@ temp_obs = ncvar_get(nc, 'air_temperature_2m')
 precip_obs = ncvar_get(nc, 'precipitation_amount')
 nc_close(nc)
 ```
+
+## Optimal interpolation example
+## R example
+```R
+structure = BarnesStructure(10000, 0)
+pbackground = nearest(igrid, points, array2list(temp_analysis[,,1]))
+ratios = rep(0.1 , length(pbackground))
+max_points = 5
+ovalues = optimal_interpolation(igrid, array2list(temp_analysis[,,1]), points, temp_obs, ratios, pbackground, structure, max_points)
+```
