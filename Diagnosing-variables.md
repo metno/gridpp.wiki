@@ -14,8 +14,7 @@ value = gridpp.wetbulb(temperature, pressure, rh)
 ```
 ## Wind
 
-Gridpp can diagnose a number of wind variables based on other variables. This is implemented as a calibrator. Wind can be represented by speed and direction or by x and y components, which must exist. 
-
+Gridpp can convert from x and y components to wind_speed (in the future between direction as well):
 ```
 x = 10
 y = 5
