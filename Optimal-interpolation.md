@@ -1,18 +1,10 @@
 Optimal interpolation (OI) can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points. OI weights the background and the observations based on the uncertainty of each data source.
 
-The OI method in gridpp has the following features:
-- Static covariance functions (based on elevation and land/sea boundaries)
-- Weather dependent covariance structures from NWP ensembles
-
 Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose. For a complete step-by-step guide, checkout https://tnipen.github.io/2020/06/15/titanlib-gridpp.html.
-
-So far, OI in gridpp has  been applied to **temperature** (operational temperature forecasts on Yr), **precipitation** (operational gridded analyses at MET Norway), and **cloud ceiling**.
 
 ## Structure function
 
-The covariance structure for the OI can be specified in two ways. One way is to define a static covariance function that is a function of horizontal distance, vertical distance, and land/sea differences. Gridpp can also use the covariance structure from an ensemble prediction system, which allows the covariance to be weather dependent.
-
-The observations used is limited by three options: ``h``, ``maxLocations``, and ``minRho``. ``h`` sets the horizontal decorrelation length (in meters).
+Gridpp supports several structure functions. 
 
 [[images/oi2.png]]
 
