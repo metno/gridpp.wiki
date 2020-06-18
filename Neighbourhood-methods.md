@@ -2,10 +2,18 @@ Neighbourhood methods compute for each gridpoint a statistic based on values wit
 
 The functions in gridpp look like this:
 ```python
-values = gridpp.neighbourhood(input_2d, radius, statistic)
-values = gridpp.neighbourhood_ens(input_3d, radius, statistic)
+values = gridpp.neighbourhood(input, radius, statistic)
 ```
-where the first is used for processing a single 2D field, and the second is for processing an ensemble of 2D fields. Both return 2D fields. `radius` is the half-width of the neighbourhood, and `statistic` is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
+where `input` is a 2D field, `radius` is the half-width of the neighbourhood, and `statistic` is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
+
+## Ensemble neighbourhoods
+
+Neighbourhoods can also be computed by pooling ensemble members together, creating a single field (instead of one field for each ensemble member). For this use:
+
+```python
+values = gridpp.neighbourhood_ens(input, radius, statistic)
+```
+where `input` in this case is a 3D field, with the ensemble dimension being last.
 
 
 To compute the neighbourhood mean on a 15x15 square neighbourhood, use:
@@ -17,8 +25,11 @@ ovalues = gridpp.neighbourhood(ivalues, radius, gridpp.Mean)
 
 ## Neighbourhood quantiles
 
-Neighbourhoods for **ensembles** add the ensebmle dimension to the neighbourhood. When computing a statistic, the statistic is calculated by pooling all ensemble members together, creating a single field (instead of one field for each ensemble member).
-
+To compute neighbourhood quantiles (such as median) use:
+```python
+values = gridpp.neighbourhood_quantile(input_2d, quantile, radius)
+values = gridpp.neighbourhood_quantile_ens(input_3d, quantile, radius)
+```
 To calculate quantiles, use the `neighbourhood_quantile` method:
 
 ```python
