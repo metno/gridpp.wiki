@@ -32,19 +32,19 @@ Applying the observation operator to the background field results in a vector of
 pbackground = gridpp.nearest(bgrid, points, background)
 ```
 
-Any of the [[downscalers|Downscaling]] can be used, or the user can compute the values using their own preferred method.
-
-## Maximum locations
-Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
-[[images/oi1.png]]
-
-Observations decorrelate in he vertical too, and is set by the ``v`` option.
+Any of gridpp's [[downscalers|Downscaling]] can be used for this, or the users can compute the values using their own preferred method.
 
 ## Error variances
 
-OI requires information about the uncertainty of observations and uncertainty of the background. ``sigma`` sets the standard error of the observation. For example, ``sigma=1`` sets the standard error to 1 degree (for temperature). The uncertainty can be modified on a station-by-station basis (see Parameter Files below).
+OI only requires the ratio of the error variance of the observations and background. Since observations are more trustworth than the background, values less than 1 are typically used. The error variance ratios are passed in as vectors, meaning that different observations can be assigned diferent ratios.
 
-The uncertainty of the background comes from the ensemble spread. This spread is often too low and can therefore be inflated by setting the ``delta`` option. For example, ``delta=2`` doubles the ensemble spread.
+## Maximum locations
+
+The computation time for OI is dependent on how many observations are available within the localization radius. If the domain has areas with very high density of stations, the calculations in this region can dominate the total computation time. `max_points` limits the number of observations that can be used for any particular gridpoint. If more observations are available, only the `max_points` stations with the highest correlation are used.
+
+[[images/oi1.png]]
+
+Observations decorrelate in he vertical too, and is set by the ``v`` option.
 
 ## Transformation
 
