@@ -15,14 +15,12 @@ values = gridpp.neighbourhood_ens(input, radius, statistic)
 ```
 where `input` in this case is a 3D field, with the ensemble dimension being last.
 
-
 To compute the neighbourhood mean on a 15x15 square neighbourhood, use:
 
 ```python
 radius = 7
 ovalues = gridpp.neighbourhood(ivalues, radius, gridpp.Mean)
 ```
-
 ## Neighbourhood quantiles
 
 To compute neighbourhood quantiles (such as median) use:
@@ -30,7 +28,15 @@ To compute neighbourhood quantiles (such as median) use:
 values = gridpp.neighbourhood_quantile(input, quantile, radius)
 values = gridpp.neighbourhood_quantile_ens(input, quantile, radius)
 ```
-To calculate quantiles, use the `neighbourhood_quantile` method:
+
+## Fast neighbourhood quantiles
+The standard neighbourhood_quantile function is computationly expensive. To significantly reduce computation, at the cost of accuracy, use:
+```python
+values = gridpp.neighbourhood_quantile_fast(input, quantile, radius, thresholds)
+values = gridpp.neighbourhood_quantile_ens_fast(input, quantile, radius, thresholds)
+```
+where `thresholds` is a vector of approximation thresholds. Gridpp computes for each threshold, the fraction of the neighbourhood that exceeds each threshold, and computes the quantile from these fractions using piecewise-linear interpolation.
+
 
 ```python
 radius = 7
