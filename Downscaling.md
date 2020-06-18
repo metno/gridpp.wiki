@@ -34,7 +34,6 @@ In v0.3.0, a combined coastal and elevation gradient approach is implemented. Th
 
 The two gradients are then added.
 
-## Library example
 Currently, only a fixed elevation gradient is supported in the library:
 
 ```python
