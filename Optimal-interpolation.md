@@ -46,7 +46,7 @@ The computation time for OI is dependent on how many observations are available 
 ## Example
 
 ```python
-pbackground = gridpp.bilinear(grid, points, background)
+pbackground = gridpp.bilinear(grid, points, temp_analysis)
 pratios = np.full(points.size(), 0.1)
 h = 100000
 v = 200
