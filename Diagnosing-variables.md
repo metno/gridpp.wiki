@@ -4,10 +4,10 @@ Gridpp can diagnose a number of humidity variables based on other variables.
 There are several humidity variables: **dewpoint temperature**, **relative humidity**, and **wetbulb temperature**. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb):
 
 ```python
-temperature = 278
-dewpoint = 275
-rh = 0.9
-pressure = 101325
+temperature = 278 # K
+dewpoint = 275 # K
+rh = 0.9 # fraction
+pressure = 101325 # pa
 value = gridpp.dewpoint(temperature, rh)
 value = gridpp.relative_humidity(temperature, dewpoint)
 value = gridpp.wetbulb(temperature, pressure, rh)
