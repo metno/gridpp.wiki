@@ -1,7 +1,7 @@
 * [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Installation]]
 * [[Dataset for testing]]
-* [[Gridpp API|Gridpp library in python]]
+* [[Gridpp API]]
   - [[Downscaling]]
   - [[Calibration]]
     - [[Parameter files]]
