@@ -9,8 +9,10 @@ gridpp.quantile_mapping(input, fcst, ref, policy)
 ```
 where `input` is either a scalar, a 1D vector, or a 2D vector, `fcst` is a 1D vector of forecast samples, `ref` is a 1D vector of reference samples, and `policy` is an extrapolation policcy specifying how values are extrapolated outside the domain of `fcst`. The following extrapolation policies are supported: `gridpp.OneToOne`, a one-to-one line is used outside the domain); `gridpp.MeanSlope`, the slope between the two extreme points on the curve is used to extrapolate; `gridpp.NearstSlope`, the slope between the two lowest points is used below the curve (similarly for the two highest points); and `gridpp.Zero`, a slope of 0 outside the curve.
 
+Here is an example: 
 ```python
+input = 275
 fcst = [250, 270, 290, 310]
 obs = [240, 275, 290, 305]
-gridpp.quantile_mapping(ivalues, fcst, ref, gridpp.ExtrapolationOneToOne)
+gridpp.quantile_mapping(input, fcst, ref, gridpp.ExtrapolationOneToOne)
 ```
