@@ -26,6 +26,14 @@ structure = gridpp.CressmanStructure(100000, 200)
 
 ## Observation operator
 
+Applying the observation operator to the background field results in a vector of values at the observation points. There are several methods to do this, but a typical one is nearest neighbour.
+
+```
+pbackground = gridpp.nearest(bgrid, points, background)
+```
+
+Any of the [[downscalers|Downscaling]] can be used, or the user can compute the values using their own preferred method.
+
 ## Maximum locations
 Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
 [[images/oi1.png]]
