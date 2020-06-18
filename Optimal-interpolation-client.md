@@ -32,3 +32,18 @@ Observations decorrelate in he vertical too, and is set by the ``v`` option.
 The image below illustrates how stations are selected (green) and discarded (red) for a particular gridpoint. In the left panel, all stations within some radius are selected, which is based on the set values for ``h`` and ``minRho``. 
 
 [[images/oi2.png]]
+
+## Transformation
+
+A Gaussian assumption is used, however the background and observations can be transformed using a box-cox transformation.
+
+OI is designed for both temperature and precipitation and can be specified using ``type``. When ``type=precipitation``, the background and observations are transformed using a box-cox transformation.
+
+The observations and background can be transformed before the OI is applied by using the ``transform`` option. Currently, only ``transform=boxcox`` is supported. This transformation can be used for precipitation. The ``sigma`` option is set in the transformed space.
+
+## Anti-extrapolation
+
+When OI interpolates the increment between observations, it can in some cases create increments that extrapolate outside the range of values of the increments at the observation points. Gridpp can prevent the extrapolation.
+
+[[images/extrapolation.png]]
+
