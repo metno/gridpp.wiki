@@ -6,7 +6,7 @@
   - [[Downscaling]]
   - [[Calibration]]
   - [[Diagnosing variables]]
-  - [[Neighbourhoods]]
+  - [[Neighbourhood methods]]
   - [[Optimal interpolation]]
   - [[Gridpp in R|Gridpp library in R]]
 * [[Gridpp command line]]
