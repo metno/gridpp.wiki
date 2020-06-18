@@ -15,3 +15,9 @@ MET Norway uses the following settings for temperature:
 MET Norway uses the following settings for precipitation:
 
 ``d=10000 h=-999 sigma=0.15 sigmaC=0.15 wmin=1 dc=3000 maxElevDiff=-999 elevGradient=0 transform=boxcox``
+
+## Maximum locations
+Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
+[[images/oi1.png]]
+
+Observations decorrelate in he vertical too, and is set by the ``v`` option.
