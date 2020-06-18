@@ -32,7 +32,7 @@ C++ type  | Python types |
 All python vectors are automatically converted to C++ floats when passed to C++ functions that expect floats. Python vectors are automatically converted to C++ ints when passed to C++ functions that expect ints. This means you can pass numpy arrays of any numeric dtype, such as float32, float64, int32.
 
 ## Output data types
-All C++ functions will numpy arrays either of dtype float32 or int32 depending on the output type on the C++ side.
+When arrays are returned from the C++ function back to python, they are converted to numpy arrays either of dtype float32 or int32 depending on the output type on the C++ side.
 
 ## Setup for examples
 
