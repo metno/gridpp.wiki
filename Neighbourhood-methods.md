@@ -8,7 +8,7 @@ values = gridpp.neighbourhood_ens(input_3d, radius, statistic)
 where the first is used for processing a single 2D field, and the second is for processing an ensemble of 2D fields. Both return 2D fields. `radius` is the half-width of the neighbourhood, and `statistic` is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
 
 
-Neighbourhood min, mean, and max for on square neighbourhoods can be calculated as follows:
+To compute the neighbourhood mean on a 15x15 square neighbourhood, use:
 
 ```python
 radius = 7
