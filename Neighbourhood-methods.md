@@ -19,7 +19,7 @@ To find a neighbourhood **quantile** (such as the median), there is no way to re
 
 Neighbourhoods for **ensembles** add the ensebmle dimension to the neighbourhood. When computing a statistic, the statistic is calculated by pooling all ensemble members together, creating a single field (instead of one field for each ensemble member).
 
-## Library examples
+## Examples
 
 Neighbourhood min, mean, and max for on square neighbourhoods can be calculated as follows:
 
