@@ -53,3 +53,6 @@ The following example uses 3 observations:
 ```python
 
 ```
+
+## Ensemble mode
+Gridpp also supports an Ensemble-based Statistical Interpolation (EnSI; Lussana et al. 2019) scheme that uses spatial structure information from an ensemble of NWP model runs.
