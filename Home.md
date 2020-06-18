@@ -10,7 +10,7 @@ Gridpp is written in C++ but offers python bindings to the functions in the libr
 - Data assimilation methods such as **optimal interpolation** (OI) to merge observations and gridded forecasts (deterministic or ensemble)
 - Efficient data structures for nearest location lookup in a vector or grid of locations
 
-This wiki includes documentation and examples of how to use the gridpp command-line tool and the python interface to the gridpp library.
+This wiki includes documentation and examples of how to use the python interface to the gridpp library and the gridpp command-line tool.
 
 ## News
 
