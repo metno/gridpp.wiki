@@ -1,8 +1,6 @@
+## Aviation
+
 Gridpp can compute QNH from surface pressure and altitude.
-
-## Command-line example
-
-## Library example
 
 ```python
 import gridpp
