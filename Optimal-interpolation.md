@@ -1,10 +1,14 @@
 Optimal interpolation (OI) can be used to create **gridded analysis** by combining a gridded **background field** (e.g. from an NWP model) with **observations** at points. OI weights the background and the observations based on the uncertainty of each data source.
 
-Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose. For a complete step-by-step guide, checkout https://tnipen.github.io/2020/06/15/titanlib-gridpp.html.
+Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose. For a complete step-by-step guide on creating gridded analysis, checkout https://tnipen.github.io/2020/06/15/titanlib-gridpp.html.
 
 ## Structure function
 
 Gridpp supports several structure functions. 
+
+```
+structure = gridpp.BarnesStructure(100000, 200)
+```
 
 [[images/oi2.png]]
 
@@ -12,6 +16,7 @@ The image below illustrates how stations are selected (green) and discarded (red
 
 ## Observation operator
 
+## Maximum locations
 Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
 [[images/oi1.png]]
 
