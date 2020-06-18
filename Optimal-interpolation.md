@@ -43,9 +43,7 @@ OI only requires the ratio of the error variance of the observations and backgro
 The computation time for OI is dependent on how many observations are available within the localization radius. If the domain has areas with very high density of stations, the calculations in this region can dominate the total computation time. `max_points` limits the number of observations that can be used for any particular gridpoint. If more observations are available, only the `max_points` stations with the highest correlation are used.
 
 
-## Python examples
-
-The following example uses 3 observations:
+## Example
 
 ```python
 
