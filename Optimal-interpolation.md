@@ -4,12 +4,11 @@ The OI method in gridpp has the following features:
 - Static covariance functions (based on elevation and land/sea boundaries)
 - Weather dependent covariance structures from NWP ensembles
 
-
 Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose.
 
 So far, OI in gridpp has  been applied to **temperature** (operational temperature forecasts on Yr), **precipitation** (operational gridded analyses at MET Norway), and **cloud ceiling**.
 
-## Covariance structures
+## Structure function
 
 The covariance structure for the OI can be specified in two ways. One way is to define a static covariance function that is a function of horizontal distance, vertical distance, and land/sea differences. Gridpp can also use the covariance structure from an ensemble prediction system, which allows the covariance to be weather dependent.
 
@@ -18,6 +17,8 @@ The observations used is limited by three options: ``h``, ``maxLocations``, and 
 [[images/oi2.png]]
 
 The image below illustrates how stations are selected (green) and discarded (red) for a particular gridpoint. In the left panel, all stations within some radius are selected, which is based on the set values for ``h`` and ``minRho``. 
+
+## Observation operator
 
 Stations can be further limited by setting ``maxLocations``. For example, if ``maxLocations=4``, then only the 4 locations with highest rho value are used (as in the right figure). This reduces computation time significantly in some cases. It also allows for the correction to be localized in dense areas, while still allowing for a large ``h`` value such that corrections can be applied in sparse areas.
 [[images/oi1.png]]
@@ -45,20 +46,10 @@ When OI interpolates the increment between observations, it can in some cases cr
 [[images/extrapolation.png]]
 
 
-## Library examples
-
-[Under development]
+## Python examples
 
 The following example uses 3 observations:
 
 ```python
-obs = [280, 250, 270]
-variance_ratios = [0.1, 0.1, 0.1]
-points = gridpp.points([60, 59.9, 59.8], [10.7, 10.8, 10.9], [200, 100, 50])
-pbackground = gridpp.bilinear(grid, points, ivalues)
-h = 10000
-v = 200
-structure = gridpp.BarnesStructure(h, v)
-max_points = 10
-output = gridpp.optimal_interpolation(grid, ivalues, points, obs, variance_ratios, pbackground, max_points)
+
 ```
