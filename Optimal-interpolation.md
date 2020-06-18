@@ -46,7 +46,14 @@ The computation time for OI is dependent on how many observations are available 
 ## Example
 
 ```python
-
+pbackground = gridpp.bilinear(grid, points, background)
+pratios = np.full(points.size(), 0.1)
+h = 100000
+v = 200
+structure = gridpp.BarnesStructure(h, v)
+max_points = 50
+analysis = gridpp.optimal_interpolation(bgrid, background, points,
+        obs, pratios, pbackground, structure, max_points)
 ```
 
 ## Ensemble mode
