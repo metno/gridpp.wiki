@@ -8,8 +8,6 @@
   - [[Diagnosing variables]]
   - [[Neighbourhoods]]
   - [[Optimal interpolation]]
-    - [[Deterministic]]
-    - [[Ensemble]]
   - [[Gridpp in R|Gridpp library in R]]
 * [[Gridpp command line]]
   - [[Input/output files]]
