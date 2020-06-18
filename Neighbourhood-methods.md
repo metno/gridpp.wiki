@@ -4,6 +4,7 @@ The function in gridpp looks like this:
 ```python
 values = gridpp.neighbourhood(input, radius, statistic)
 ```
+where `input` is a 2D or 3D field, radius is the half-width of the neighbourhood, and statistic is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
 
 These methods can be computationally expensive. A naiive method has  computational complexity of O(GR^2), where G is the number of gridpoints and R is the full-width of the neighbourhood. Gridpp uses several tricks and approximations to improve the computational speed. To improve speed, the main strategy is to find ways that reuse calculations that have been done for one neighbourhood when processing another neighbourhood.
 
