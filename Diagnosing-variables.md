@@ -1,3 +1,11 @@
+## Humidity
+
+Gridpp can diagnose a number of humidity variables based on other variables. There are several humidity variables: **dewpoint temperature**, **relative humidity**, and **wetbulb temperature**. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb).
+
+```python
+value = gridpp.dewpoint(278.15, 0.9)
+```
+
 ## Aviation
 
 Gridpp can compute QNH from surface pressure and altitude.
