@@ -19,7 +19,10 @@ structure = gridpp.BarnesStructure(100000, 200)
 
 The first argument is the horizontal decorrelation length scale (in meters) and the second is the vertical decorrelation length scale (in meters). Optionally, a third argument specifying the decorrelation length across land area fraction (units 1), and a fourth argumnet specifying the maximum length that an observations will have an effect (in meters, also called the localization radius). If the third is unspecified, land area fractions are ignored in the structure function., If the fourth is unspecified, 3.64 times the horizontal scale is used.
 
-The image below illustrates how stations are selected (green) and discarded (red) for a particular gridpoint. In the left panel, all stations within some radius are selected, which is based on the set values for ``h`` and ``minRho``. 
+A Cressman structure function is also available, where correlations decrease linearly to 0 at the length scales:
+```
+structure = gridpp.CressmanStructure(100000, 200)
+```
 
 ## Observation operator
 
