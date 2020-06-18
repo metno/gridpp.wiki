@@ -1,4 +1,4 @@
-Gridpp can diagnose a number of humidity variables based on other variables. 
+Gridpp has convenience functions for converting between related weather variables.
 
 ## Humidity
 There are several humidity variables: **dewpoint temperature**, **relative humidity**, and **wetbulb temperature**. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb):
