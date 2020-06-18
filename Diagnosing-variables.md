@@ -23,7 +23,7 @@ wind_speed = gridpp.wind_speed(x, y)
 
 ## Aviation
 
-Gridpp can compute QNH from surface pressure and altitude.
+To compute QNH from surface pressure and altitude:
 
 ```python
 pressure = 90000  # pa
