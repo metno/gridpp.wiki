@@ -59,7 +59,6 @@ nc_close(nc)
 ```
 
 ## Optimal interpolation example
-## R example
 ```R
 structure = BarnesStructure(10000, 0)
 pbackground = nearest(igrid, points, array2list(temp_analysis[,,1]))
