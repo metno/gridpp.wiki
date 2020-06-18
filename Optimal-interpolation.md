@@ -7,6 +7,7 @@ The OI function signature looks like this:
 gridpp.optimal_interpolation(bgrid, background, points, pobs, pratios,
    pbackground, structure, max_points) 
 ```
+where `bgrid` is the background grid, `background` is the 2D background field, `points` is the  locations of the observations, `pobs` is a vector of observations, `pratios` is ratio of observation error variance to background error variance, `pbackground` is the background interpolated to the observation points, `structure` is a structure function object, and `max_points` specifies the maximum number of observations to use for a gridpoint.
 
 ## Structure function
 
