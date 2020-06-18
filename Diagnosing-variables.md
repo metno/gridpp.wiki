@@ -9,6 +9,7 @@ value = gridpp.dewpoint(278.15, 0.9)
 
 Gridpp can diagnose a number of wind variables based on other variables. This is implemented as a calibrator. Wind can be represented by speed and direction or by x and y components, which must exist. 
 
+```
 x = 10
 y = 5
 wind_speed = gridpp.wind_speed(x, y)
