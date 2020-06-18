@@ -1,4 +1,6 @@
-The gridpp library contains functions for the core algorithms in gridpp. As the command-line version of gridpp was built first, we are in the process of exposing all of these methods through the gridpp API. Gridpp is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. All examples using the library in this wiki use the python interface.
+The gridpp library contains functions for the core algorithms in gridpp. As the command-line version of gridpp was built first, we are in the process of exposing all of these methods through the gridpp API. Most are available, but not all.
+
+Gridpp is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. All examples using the library in this wiki use the python interface.
 
 The **documentation** for the functions in the API is found [[here|https://tnipen.github.io/gridpp/namespacegridpp.html]]. The header file with the available functions can be found in [[include/gridpp.h|https://github.com/metno/gridpp/blob/library/include/gridpp.h]].
 
