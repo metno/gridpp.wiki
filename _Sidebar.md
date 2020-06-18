@@ -27,5 +27,6 @@
   - [[Downscalers]]
   - [[Calibrators]]
     - [[Time window]]
+  - [[Neighbourhood]
 * [[Developer notes]]
 * [[References and links]]
