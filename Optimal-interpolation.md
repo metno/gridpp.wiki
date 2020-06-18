@@ -2,9 +2,14 @@ Optimal interpolation (OI) can be used to create **gridded analysis** by combini
 
 Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose. For a complete step-by-step guide on creating gridded analysis, checkout https://tnipen.github.io/2020/06/15/titanlib-gridpp.html.
 
+The OI function signature looks like this:
+```
+gridpp.optimal_interpolation(bgrid, background, points, pobs, pratios, pvacjgriybdm structure, max_points) 
+```
+
 ## Structure function
 
-Gridpp supports several structure functions. 
+The structure function specifies how analysis increments are spread spatially. Gridpp supports several structure functions, but typically 
 
 ```
 structure = gridpp.BarnesStructure(100000, 200)
