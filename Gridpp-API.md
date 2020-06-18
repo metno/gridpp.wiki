@@ -96,7 +96,7 @@ with netCDF4.Dataset('output.nc', 'r') as file:
 with netCDF4.Dataset('obs.nc', 'r') as file:
     plats = file.variables['latitude'][:]
     plons = file.variables['longitude'][:]
-    pgrid = gridpp.Points(plats, plons)
+    points = gridpp.Points(plats, plons)
     temp_obs = file.variables['air_temperature_2m'][:]
     precip_obs = file.variables['precipitation_amount'][:]
 ```
