@@ -11,11 +11,13 @@ where `bgrid` is the background grid, `background` is the 2D background field, `
 
 ## Structure function
 
-The structure function specifies how analysis increments are spread spatially. Gridpp supports several structure functions, but typically 
+The structure function specifies how analysis increments are spread spatially. Gridpp supports several structure functions, but typically a gaussian function is used (Barnes 1973):
 
 ```
 structure = gridpp.BarnesStructure(100000, 200)
 ```
+
+The first argument is the horizontal decorrelation length scale (in meters) and the second is the vertical decorrelation length scale (in meters). Optionally, a third argument specifying the decorrelation length across land area fraction (units 1), and a fourth argumnet specifying the maximum length that an observations will have an effect (in meters, also called the localization radius). If the third is unspecified, land area fractions are ignored in the structure function., If the fourth is unspecified, 3.64 times the horizontal scale is used.
 
 [[images/oi2.png]]
 
