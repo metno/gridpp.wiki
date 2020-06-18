@@ -13,7 +13,6 @@ sudo apt-get update
 sudo apt-get install libboost-all-dev
 sudo apt-get install libgsl0-dev libblas-dev
 sudo apt-get install netcdf-bin libnetcdf-dev
-sudo apt-get install cmake
 sudo apt-get install libarmadillo6 libarmadillo-dev
 ```
 
