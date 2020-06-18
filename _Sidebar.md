@@ -2,7 +2,7 @@
 * [[Installation]]
 * [[Dataset for testing]]
 * [[Gridpp API]]
-  - [[Setup in python]
+  - [[Setup in python]]
   - [[Location classes]]
   - [[Downscaling]]
   - [[Calibration]]
