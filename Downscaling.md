@@ -2,11 +2,7 @@ The downscaling methods in gridpp interpolates data on one grid to another (usua
 
 [[images/downscale.png]]
 
-Downscaling methods require objects that describe the metadata of the gridpoints. The `Grid` object defines this and can be initialized with 2D arrays of latitude and longitudes:
-
-```python
-grid = gridpp.Grid(lats, lons)
-```
+Downscaling methods require `Grid` objects that describe the metadata of the gridpoints.
 
 ## Nearest neighbour
 The approach will give box like fields if the output field is much higher resolution than the input field.
