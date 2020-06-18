@@ -1,1 +1,0 @@
-The ensemble approach uses both the static covariance structure and the covariance from the ensemble.
