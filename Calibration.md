@@ -2,7 +2,7 @@ Gridpp supports a number of basic statistical methods for gridded forecasts.
 
 ## Quantile mapping
 
-Quantile mapping uses the relationship between historical forecasts and a reference dataset.
+Quantile mapping uses the relationship between historical forecasts and a reference dataset. A curve is created by sorting the forecast and reference points.
 
 ```python
 gridpp.quantile_mapping(input, fcst, ref, policy)
