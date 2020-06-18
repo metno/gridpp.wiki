@@ -22,4 +22,6 @@ Stations can be further limited by setting ``maxLocations``. For example, if ``m
 
 Observations decorrelate in he vertical too, and is set by the ``v`` option.
 
+The image below illustrates how stations are selected (green) and discarded (red) for a particular gridpoint. In the left panel, all stations within some radius are selected, which is based on the set values for ``h`` and ``minRho``. 
+
 [[images/oi2.png]]
