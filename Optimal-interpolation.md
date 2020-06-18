@@ -4,7 +4,7 @@ The OI method in gridpp has the following features:
 - Static covariance functions (based on elevation and land/sea boundaries)
 - Weather dependent covariance structures from NWP ensembles
 
-Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose.
+Gridpp's OI method does not perform any quality control (QC) on the observations. Check out [[Titanlib|https://github.com/metno/titanlib]], which contains suitable QC functions for this purpose. For a complete step-by-step guide, checkout https://tnipen.github.io/2020/06/15/titanlib-gridpp.html.
 
 So far, OI in gridpp has  been applied to **temperature** (operational temperature forecasts on Yr), **precipitation** (operational gridded analyses at MET Norway), and **cloud ceiling**.
 
