@@ -5,7 +5,7 @@ The functions in gridpp look like this:
 values = gridpp.neighbourhood(input_2d, radius, statistic)
 values = gridpp.neighbourhood_ens(input_3d, radius, statistic)
 ```
-where `input` is a 2D or 3D field, radius is the half-width of the neighbourhood, and statistic is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
+where the first is used for processing a single 2D field, and the second is for processing an ensemble of 2D fields. Both return 2D fields. `radius` is the half-width of the neighbourhood, and `statistic` is one of `gridpp.Mean`, `gridpp.Min`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, or `gridpp.Sum`.
 
 These methods can be computationally expensive. A naiive method has  computational complexity of O(GR^2), where G is the number of gridpoints and R is the full-width of the neighbourhood. Gridpp uses several tricks and approximations to improve the computational speed. To improve speed, the main strategy is to find ways that reuse calculations that have been done for one neighbourhood when processing another neighbourhood.
 
