@@ -36,18 +36,3 @@ values = gridpp.neighbourhood_quantile_fast(input, quantile, radius, thresholds)
 values = gridpp.neighbourhood_quantile_ens_fast(input, quantile, radius, thresholds)
 ```
 where `thresholds` is a vector of approximation thresholds. Gridpp computes for each threshold, the fraction of the neighbourhood that exceeds each threshold, and computes the quantile from these fractions using piecewise-linear interpolation.
-
-
-```python
-radius = 7
-quantile = 0.9
-num_thresholds = 20
-ovalues = gridpp.neighbourhood_quantile(ivalues, quantile, radius, num_thresholds)
-```
-
-To calculate ensemble neighbourhoods, use the `_ens` functions:
-```python
-ivalues_ens = np.random.rand([100, 80, 10]) # 10 member ensemble
-radius = 7
-ovalues = gridpp.neighbourhood_ens(ivalues_ens, radius, gridpp.Mean)
-```
