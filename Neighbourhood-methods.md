@@ -1,6 +1,6 @@
-Neighbourhood methods compute for each gridpoint a statistic based on values within a neighbourhood surrounding this gridpoint.
+Gridpp supports methods that for each gridpoint computes a statistic based on values within a square neighbourhood surrounding the gridpoint.
 
-The functions in gridpp look like this:
+The function in gridpp look like this:
 ```python
 values = gridpp.neighbourhood(input, radius, statistic)
 ```
