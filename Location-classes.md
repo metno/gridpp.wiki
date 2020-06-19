@@ -36,6 +36,6 @@ These functions return a vector of indices, one for each neighbour.
 To get the `num` nearest locations, use:
 
 ```python
-indice = grid.get_closest_neighbour(lat, lon, num)
-indice = points.get_closest_neighbour(lat, lon, num)
+indices = grid.get_closest_neighbour(lat, lon, num)
+indices = points.get_closest_neighbour(lat, lon, num)
 ```
