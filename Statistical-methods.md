@@ -14,5 +14,5 @@ Here is an example:
 input = 275
 fcst = [250, 270, 290, 310]
 ref = [240, 275, 290, 305]
-gridpp.quantile_mapping(input, fcst, ref, gridpp.ExtrapolationOneToOne)
+gridpp.quantile_mapping(input, fcst, ref, gridpp.OneToOne)
 ```
