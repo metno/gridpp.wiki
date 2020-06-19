@@ -11,9 +11,8 @@ where `input` is either a scalar, a 1D vector, or a 2D vector, `fcst` is a 1D ve
 
 Here is an example: 
 ```python
->>> input = 275
->>> fcst = [250, 270, 290, 310]
->>> ref = [240, 275, 290, 305]
->>> gridpp.quantile_mapping(input, fcst, ref, gridpp.OneToOne)
-278.75
+input = 275
+fcst = [250, 270, 290, 310]
+ref = [240, 275, 290, 305]
+gridpp.quantile_mapping(input, fcst, ref, gridpp.OneToOne)
 ```
