@@ -13,6 +13,6 @@ Here is an example:
 ```python
 input = 275
 fcst = [250, 270, 290, 310]
-obs = [240, 275, 290, 305]
+ref = [240, 275, 290, 305]
 gridpp.quantile_mapping(input, fcst, ref, gridpp.ExtrapolationOneToOne)
 ```
