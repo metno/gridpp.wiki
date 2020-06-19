@@ -56,5 +56,28 @@ analysis = gridpp.optimal_interpolation(igrid, temp_analysis[:, :, 0], points,
         temp_obs, pratios, pbackground, structure, max_points)
 ```
 
+## Transformation (experimental)
+
+OI can also be applied to transformed variables, by using the `gridpp.optimal_interpolation_transform` function. This requires a transform object as well as the specification of the background and observation standard errors (i.e., instead of the error variance ratio as in the untransformed OI). Currently a Box-Cox and logarithmic transformations are available:
+
+```python
+transform = gridpp.BoxCox(0.1)
+transform = gridpp.Log()
+```
+
+The Box-Cox transformation takes an input argument that specifies the exponent in the transformation.
+
+
+Here is an example:
+
+```python
+threshold = 0.1
+transform = gridpp.BoxCox(threshold)
+bsigma = 2
+psigma = np.full(points.size(), 0.5)
+analysis = gridpp.optimal_interpolation_transform(igrid, temp_analysis[:, :, 0], bsigma, points,
+        temp_obs, psigma, pbackground, structure, max_points, transform)
+```
+
 ## Ensemble mode
 Gridpp also supports an Ensemble-based Statistical Interpolation (EnSI; Lussana et al. 2019) scheme that uses spatial structure information from an ensemble of NWP model runs.
