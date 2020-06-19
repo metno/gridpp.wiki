@@ -86,7 +86,7 @@ Gridpp also supports an Ensemble-based Statistical Interpolation (EnSI; Lussana 
 ```python
 pbackground = np.zeros(temp_analysis.shape)
 for e in range(temp_analysis.shape[2]):
-   pbackground[:, :, e] = gridpp.bilinear(igrid, points, temp_analysis[:, :, e])
+      pbackground[:, :, e] = gridpp.bilinear(igrid, points, temp_analysis[:, :, e])
 psigma = np.full(points.size(), 0.5)
 analysis = gridpp.optimal_interpolation_ensi(igrid, temp_analysis, points,
         temp_obs, psigma, pbackground, structure, max_points)
