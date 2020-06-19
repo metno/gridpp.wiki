@@ -81,12 +81,13 @@ analysis = gridpp.optimal_interpolation_transform(igrid, temp_analysis[:, :, 0],
 
 ## Ensemble mode (experimental)
 
-Gridpp also supports an Ensemble-based Statistical Interpolation (EnSI; Lussana et al. 2019) scheme that uses spatial structure information from an ensemble of NWP model runs. The `gridpp.optimal_interpolation_ensi` function can be used for this. It takes a 3D input field (with the ensemble dimension being last)
+Gridpp also supports an Ensemble-based Statistical Interpolation (EnSI; Lussana et al. 2019) scheme that uses spatial structure information from an ensemble of NWP model runs. The `gridpp.optimal_interpolation_ensi` function can be used for this. It takes a 3D input field (with the ensemble dimension being last) and produces a 3D analysis field. Here, only the observation standard error is needed, since the error variance of the background is deduced from the spread of the ensemble.
 
 ```python
 pbackground = np.zeros(temp_analysis.shape)
 for e in range(temp_analysis.shape[2]):
    pbackground[:, :, e] = gridpp.bilinear(grid, points, temp_analysis[:, :, e])
+psigma = np.full(points.size(), 0.5)
 analysis = gridpp.optimal_interpolation_ensi(igrid, temp_analysis, points,
         temp_obs, psigma, pbackground, structure, max_points)
 ```
