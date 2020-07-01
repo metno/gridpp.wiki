@@ -26,6 +26,6 @@
     - [[Neighbourhoods|Neighbourhood client]]
     - [[Optimal interpolation|Optimal interpolation client]]
     - [[Diagnosing variables|Diagnosing variables client]]
-* [[Planed new features]]
+* [[Planned new features]]
 * [[Developer notes]]
 * [[References and links]]
