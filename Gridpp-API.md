@@ -6,8 +6,6 @@ The **documentation** for the functions in the API is found [[here|https://tnipe
 
 The library consists mostly of functions that take scalars (`float`, `int`) and vectors (1D, 2D, 3D `std::vector`) as inputs. 
 
-Note: The command-line version of gridpp was built first, and we are in the process of exposing these methods through the gridpp API. Most are available, but not all. The remaining will be added in the future.
-
 ## Parallelization
 
 Many gridpp functions are configured to run on multiple processors. To enable this, either set the `OMP_NUM_THREADS=` environment variable to the number of parallel threads to use, or call the following function, before calling any other functions:
