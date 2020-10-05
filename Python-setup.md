@@ -73,8 +73,8 @@ with netCDF4.Dataset('obs.nc', 'r') as file:
 
 ## Exceptions
 
-Gridpp returns the following exceptions:
-- `ValueError`: 
+Gridpp can throw the the following exceptions:
+
 Exception  | Causes |
 :-----|:------ |
 `ValueError` | The argument has an invalid value (for example a negative radius) |
