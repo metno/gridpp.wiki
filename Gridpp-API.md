@@ -22,4 +22,4 @@ C++ | Python   | Causes |
 :-----|:-----|:------ |
 `std::invalid_argument` |`ValueError` | Invalid argument value (for example a negative radius, or dimension mismatch among arguments) |
 N/A|`TypeError` | Argument has wrong type (for example passing an array when a scalar is expected) |
-std::runtime_error |`RuntimeError` | Error during processing |
+`std::runtime_error` |`RuntimeError` | Error during processing |
