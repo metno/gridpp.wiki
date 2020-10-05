@@ -70,3 +70,13 @@ with netCDF4.Dataset('obs.nc', 'r') as file:
     temp_obs = file.variables['air_temperature_2m'][:, 0]
     precip_obs = file.variables['precipitation_amount'][:, 0]
 ```
+
+## Exceptions
+
+Gridpp returns the following exceptions:
+- `ValueError`: 
+Exception  | Causes |
+:-----|:------ |
+`ValueError` | The argument has an invalid value (for example a negative radius) |
+`TypeError` | The argument is of the wrong type (for example passing an array when a scalar is expected) |
+`RuntimeError` | Error during processing |
