@@ -17,3 +17,9 @@ If `OMP_NUM_THREADS=` is not set and `gridpp::set_omp_threads` is never called, 
 ## Exceptions
 
 Functions will throw `std::invalid_argument` exceptions when input arguments are invalid (e.g. dimension mismatch between arguments) and `std::runtime_error` for other errors. These exceptions are passed through the SWIG layer and trapped by the language bindings.
+
+C++ | Python   | Causes |
+:-----|:-----|:------ |
+`std::invalid_argument` |`ValueError` | The argument has an invalid value (for example a negative radius) |
+N/A|`TypeError` | The argument is of the wrong type (for example passing an array when a scalar is expected) |
+std::runtime_error |`RuntimeError` | Error during processing |
