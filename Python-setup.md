@@ -73,7 +73,7 @@ with netCDF4.Dataset('obs.nc', 'r') as file:
 
 ## Exceptions
 
-Gridpp can throw the the following exceptions:
+Gridpp can throw the following exceptions:
 
 Exception  | Causes |
 :-----|:------ |
