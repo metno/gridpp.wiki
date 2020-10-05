@@ -4,7 +4,7 @@ The gridpp library contains functions for the core algorithms in gridpp. Gridpp 
 
 The **documentation** for the functions in the API is found [[here|https://tnipen.github.io/gridpp_docs/]]. This wiki describes the features of the latest released version of gridpp, however the API reference contains lists of functions for all versions of the API.
 
-## Parallelization
+## Running on multiple cores
 
 Many gridpp functions are configured to run on multiple processors. To enable this, either set the `OMP_NUM_THREADS=` environment variable to the number of parallel threads to use, or call the following function, before calling any other functions:
 
