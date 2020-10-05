@@ -20,6 +20,6 @@ Functions will throw `std::invalid_argument` exceptions when input arguments are
 
 C++ | Python   | Causes |
 :-----|:-----|:------ |
-`std::invalid_argument` |`ValueError` | The argument has an invalid value (for example a negative radius) |
-N/A|`TypeError` | The argument is of the wrong type (for example passing an array when a scalar is expected) |
+`std::invalid_argument` |`ValueError` | Invalid argument value (for example a negative radius, or dimension mismatch among arguments) |
+N/A|`TypeError` | Argument has wrong type (for example passing an array when a scalar is expected) |
 std::runtime_error |`RuntimeError` | Error during processing |
