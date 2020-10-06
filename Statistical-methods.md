@@ -16,7 +16,7 @@ curve = gridpp.quantile_mapping_curve(ref, fcst)
 ```
 where `fcst` is a 1D vector of forecast samples and `ref` is a 1D vector of reference samples
 
-Here is an example: 
+Here is an example where a curve is computed and applied to an input:
 ```python
 input = 275
 fcst = [250, 270, 290, 310]
