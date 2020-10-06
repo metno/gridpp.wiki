@@ -1,4 +1,6 @@
-Gridpp supports a number of basic statistical methods for gridded forecasts.
+Gridpp supports a number of basic statistical methods for gridded forecasts. Many of these methods can be represented by a calibration curve.
+
+The function `apply_curve` performs this adjustment. The curve itself can be constructed by using various methods.
 
 ## Quantile mapping
 
