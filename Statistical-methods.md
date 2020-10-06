@@ -1,15 +1,20 @@
 Gridpp supports a number of basic statistical methods for gridded forecasts. Many of these methods can be represented by a calibration curve.
 
 The function `apply_curve` performs this adjustment. The curve itself can be constructed by using various methods.
+```python
+adjusted_fcst = gridpp.apply_curve(fcst, curve, gridpp.OneToOne, gridpp.OneToOne)
+```
+
+`input` is either a scalar, a 1D vector, or a 2D vector,
 
 ## Quantile mapping
 
 Quantile mapping uses the relationship between historical forecasts and a reference dataset. A curve is created by sorting the forecast and reference points.
 
 ```python
-gridpp.quantile_mapping(input, fcst, ref, policy)
+curve = gridpp.quantile_mapping_curve(ref, fcst)
 ```
-where `input` is either a scalar, a 1D vector, or a 2D vector, `fcst` is a 1D vector of forecast samples, `ref` is a 1D vector of reference samples, and `policy` is an extrapolation policcy specifying how values are extrapolated outside the domain of `fcst`. The following extrapolation policies are supported: `gridpp.OneToOne`, a one-to-one line is used outside the domain); `gridpp.MeanSlope`, the slope between the two extreme points on the curve is used to extrapolate; `gridpp.NearstSlope`, the slope between the two lowest points is used below the curve (similarly for the two highest points); and `gridpp.Zero`, a slope of 0 outside the curve.
+where `fcst` is a 1D vector of forecast samples, `ref` is a 1D vector of reference samples, and `policy` is an extrapolation policcy specifying how values are extrapolated outside the domain of `fcst`. The following extrapolation policies are supported: `gridpp.OneToOne`, a one-to-one line is used outside the domain); `gridpp.MeanSlope`, the slope between the two extreme points on the curve is used to extrapolate; `gridpp.NearstSlope`, the slope between the two lowest points is used below the curve (similarly for the two highest points); and `gridpp.Zero`, a slope of 0 outside the curve.
 
 Here is an example: 
 ```python
