@@ -28,8 +28,8 @@ This returns an index into the `lats`,`lons` arrays that the objects were initia
 To get all locations within a radius [m], use:
 
 ```python
-indices = grid.get_neighbour(lat, lon, radius)
-indices = points.get_neighbour(lat, lon, radius)
+indices = grid.get_neighbours(lat, lon, radius)
+indices = points.get_neighbours(lat, lon, radius)
 ```
 
 These functions return a vector of indices, one for each neighbour.
