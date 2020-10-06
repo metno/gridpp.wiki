@@ -23,3 +23,5 @@ fcst = [250, 270, 290, 310]
 ref = [240, 275, 290, 305]
 gridpp.quantile_mapping(input, fcst, ref, gridpp.OneToOne)
 ```
+
+## Extrapolation policy
