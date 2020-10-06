@@ -14,7 +14,7 @@ Quantile mapping uses the relationship between historical forecasts and a refere
 ```python
 curve = gridpp.quantile_mapping_curve(ref, fcst)
 ```
-where `fcst` is a 1D vector of forecast samples, `ref` is a 1D vector of reference samples, and `policy` is an extrapolation policcy specifying how values are extrapolated outside the domain of `fcst`. The following extrapolation policies are supported: `gridpp.OneToOne`, a one-to-one line is used outside the domain); `gridpp.MeanSlope`, the slope between the two extreme points on the curve is used to extrapolate; `gridpp.NearstSlope`, the slope between the two lowest points is used below the curve (similarly for the two highest points); and `gridpp.Zero`, a slope of 0 outside the curve.
+where `fcst` is a 1D vector of forecast samples and `ref` is a 1D vector of reference samples
 
 Here is an example: 
 ```python
@@ -26,3 +26,12 @@ adjusted = gridpp.apply_curve(input, curve, gridpp.OneToOne, gridpp.OneToOne)
 ```
 
 ## Extrapolation policy
+
+The extrapolation policy specifies how values are extrapolated outside the domain of the curve. The following extrapolation policies are supported:
+
+Policy  | Description |
+:-----|:------ |
+`gridpp.OneToOne` | A one-to-one line is used outside the domain |
+`gridpp.MeanSlope` | The slope between the two extreme points on the curve is used to extrapolate |
+`gridpp.NearstSlope` | The slope between the two lowest points is used below the curve (similarly for the two highest points) |
+`gridpp.Zero` | A slope of 0 outside the curve |
