@@ -2,10 +2,10 @@ Gridpp supports a number of basic statistical methods for gridded forecasts. Man
 
 The function `apply_curve` performs this adjustment. The curve itself can be constructed by using various methods.
 ```python
-adjusted_fcst = gridpp.apply_curve(fcst, curve, gridpp.OneToOne, gridpp.OneToOne)
+adjusted_fcst = gridpp.apply_curve(input, curve, policy_below, policy_above)
 ```
 
-`input` is either a scalar, a 1D vector, or a 2D vector,
+where `input` is either a scalar, a 1D vector, or a 2D vector, curve is a calibration curve, and policy_below and policy_above define how to treat inputs that are outside the domain of the calibration curve (see Extrapolation curve below).
 
 ## Quantile mapping
 
