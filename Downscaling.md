@@ -16,7 +16,6 @@ ovalues = gridpp.nearest(igrid, ogrid, temp_analysis[:, :, 0])
 Uses the four nearest neighbours and interpolates bilinearly between those.
 
 ```python
-import gridpp
 ovalues = gridpp.bilinear(igrid, ogrid, temp_analysis[:, :, 0])
 ```
 
