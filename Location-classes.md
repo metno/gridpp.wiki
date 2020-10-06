@@ -9,11 +9,10 @@ The `Points` class encapsulates a 1 dimensional vector of locations. Objects can
 points = gridpp.Points(lats, lons)
 ```
 
-These objects can cost a few seconds to initialize for large datasets (millions of points), however, once they are created they can be reused many times for different purposes.
-
 The library operates exclusively with latitude,longitude coordinates, instead of x,y coordinates on projected grids. This means grids do not need to be on a specific projection. The latitude/longitude coordinates are converted to 3D spherical coordinates and distances between points are calculated in 3D space. Thus distances do not follow the curvature of the earth but are straight-line distance through the earth.
 
-`Grid` and `Points` are used extensively in gridpp, to represent metadata about gridded fields and (typically) observations, respectively.
+`Grid` and `Points` are used extensively in gridpp, to represent metadata about gridded fields and (typically) observations, respectively. 
+These objects can cost a few seconds to initialize for large datasets (millions of points), however, once they are created they can be reused many times for different purposes.
 
 ## Getting nearest neighbours
 
