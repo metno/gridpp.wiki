@@ -66,6 +66,13 @@ make install-python-user
 This installs the python bindings in
 `~/local/lib/python3.6/site-packages/gridpp.py`. To install the python bindings system-wide, use `sudo make install-python` instead.
 
+If you only want to build the package, and want to install it in a custom location instead, run:
+```bash
+make build-python
+```
+
+and copy `extras/SWIG/python/gridpp.py` and `extras/SWIG/python/_gridpp.so` to the desired location.
+
 ### 6) Install the R bindings
 
 ```bash
