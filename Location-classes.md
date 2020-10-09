@@ -26,6 +26,8 @@ grid = gridpp.Grid(y, x, altitudes, land_area_fractions, gridpp.Cartesian)
 ```
 where `y` and `x` are gridded projection coordinates in meters.
 
+Note that it is not possible to pass `Grid` or `Points` objects with different coordinate type in the same function call.
+
 ## Getting nearest neighbours
 
 Both classes have efficient methods for retrieving the nearest point, the nearest N points, and all points within a specified radius. `Grid` and `Points` use the helper class `KDTree`, which uses the [[rtree implementation in boost|https://www.boost.org/doc/libs/1_65_1/libs/geometry/doc/html/geometry/reference/spatial_indexes/boost__geometry__index__rtree.html]].
