@@ -1,3 +1,16 @@
+## Installing the python bindings from pip on Linux
+
+The easiest is to install the latest release of the package using pip, which comes with precompiled binaries so no non-python dependencies are required:
+```bash
+pip3 install gridpp --user
+```
+
+To check that the installation worked, run the following in python3:
+```python
+import gridpp
+print(gridpp.version())
+```
+
 ## Required dependencies
 - [Boost](https://www.boost.org/) >= 1.59
 - [Armadillo](http://arma.sourceforge.net/) >= 6.6
@@ -14,19 +27,6 @@ sudo apt-get install libarmadillo6 libarmadillo-dev
 ```
 
 Note that Ubuntu Xenial only has Armadillo 6.5 in its apt repository. In that case you need to install  [Armadillo 6.6](http://arma.sourceforge.net/) or later manually.
-
-## Installing the python bindings from pip
-
-The easiest is to install the latest release of the package using pip. Provided you have installed the dependencies listed above, you can install the most recent release of the python package as follows:
-```bash
-pip3 install gridpp --user
-```
-
-To check that the installation worked, run the following in python3:
-```python
-import gridpp
-print(gridpp.version())
-```
 
 ## Full gridpp installation from source
 
