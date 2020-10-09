@@ -27,6 +27,8 @@ C++ type  | Python types |
 `ivec` | 1D `np.array`, list, tuple |
 `Statistic` | One of `gridpp.Min`, `gridpp.Mean`, `gridpp.Median`, `gridpp.Max`, `gridpp.Std`, `gridpp.Variance`, `gridpp.Sum` 
 `Extrapolaton` | One of `gridpp.OneToOne`, `gridpp.MeanSlope`, `gridpp.NearestSlope`, `gridpp.Zero`
+`CoordinateType` | One of `gridpp.Geodetic`, `gridpp.Cartesian`
+
 
 **For best performance, use numpy arrays** since these already store their data sequentially in C. Using tuples or lists incurr decent a conversion penality. Also, numpy arrays with dtypes of float32 and int32 are ideal, since then no conversion from (for example) double is made.
 
