@@ -24,7 +24,7 @@ In its default mode, `Grid` and `Points` operate with latitude,longitude coordin
 ```python
 grid = gridpp.Grid(y, x, altitudes, land_area_fractions, gridpp.Cartesian)
 ```
-where `y` and `x` are gridded projection coordinates in meters.
+where `y` and `x` are gridded projection coordinates in meters. All subsequent calls to these objects will then assume that the inputs are Cartesian coordinates (for example in `grid.get_nearest_neighbour()` below).
 
 For functions that expect several `Grid` or `Points` objects, all such objects must be of the same coordinate type.
 
