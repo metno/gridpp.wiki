@@ -2,10 +2,10 @@
 
 The easiest is to install the latest release of the package using pip, which comes with precompiled binaries so no non-python dependencies are required:
 ```bash
-pip3 install gridpp --user
+pip install gridpp --user
 ```
 
-To check that the installation worked, run the following in python3:
+To check that the installation worked, run the following in python:
 ```python
 import gridpp
 print(gridpp.version())
