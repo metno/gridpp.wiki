@@ -12,6 +12,10 @@ Gridpp is written in C++ but offers python bindings to the functions in the libr
 
 This wiki includes documentation and examples of how to use the python interface to the gridpp library and the gridpp command-line tool.
 
+## API reference
+
+The reference for available functions in the gridpp API is found [[here|https://tnipen.github.io/gridpp_docs/]].
+
 ## News
 
 Date  | News |
