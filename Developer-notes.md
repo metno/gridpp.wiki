@@ -1,6 +1,6 @@
 ## Overview
 
-The header file for the API is located in ./include/gridpp.h and the source code is located in ./src/api/. Unit tests are written in python and are located in ./tests/.
+The header file for the API is located in `./include/gridpp.h` and the source code is located in `./src/api/`. Unit tests are written in python and are located in `./tests/`.
 
 ## Workflow
 
