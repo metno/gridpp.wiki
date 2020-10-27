@@ -91,3 +91,21 @@ psigma = np.full(points.size(), 0.5)
 analysis = gridpp.optimal_interpolation_ensi(igrid, temp_analysis, points,
         temp_obs, psigma, pbackground, structure, max_points)
 ```
+
+## Cross validation experiments (experimental)
+
+In verification experiements, it is unecessary to run the OI on a full high resolution grid. INstead one wishes to only output the analysis at points where the analysis will be evaluated at. Gridpp provides OI functions that perform OI only for a set of output points.
+
+```python
+analysis = gridpp.optimal_interpolation(points, pbackground, points,
+        temp_obs, pratios, pbackground, structure, max_points)
+```
+
+Such a setup will generally produce very accurate analyses at the observation points since the same observations have been used as input. Gridpp can compute the analysis in a "leave-one-out" cross-validation fashion. For each output point, the observation at that point is left out of the interpolation. This can be done by defining a cross-validation structure function as follows:
+
+```python
+structure = gridpp.Barnes
+structure_cv = gridpp.CrossValidation(structure, 2000)
+```
+
+The `structure_cv` object can then be passed into the OI as before. This will force the correlation of all observations within a `2000` m radius of an output point to be 0, effectively discarding the observation.
