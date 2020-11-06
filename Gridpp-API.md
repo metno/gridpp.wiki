@@ -2,7 +2,7 @@ The gridpp library contains functions for the core algorithms in gridpp. Gridpp 
 
 ## API reference
 
-The **documentation** for the functions in the API is found [[here|https://tnipen.github.io/gridpp_docs/]]. This wiki describes the features of the latest released version of gridpp, however the API reference contains lists of functions for all versions of the API.
+The **documentation** for the functions in the API is found [[here|https://metno.github.io/gridpp/]]. This wiki describes the features of the latest released version of gridpp, however the API reference contains lists of functions for all versions of the API.
 
 ## Running on multiple cores
 
