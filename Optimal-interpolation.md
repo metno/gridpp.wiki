@@ -92,7 +92,7 @@ analysis = gridpp.optimal_interpolation_ensi(igrid, temp_analysis, points,
         temp_obs, psigma, pbackground, structure, max_points)
 ```
 
-## Cross validation experiments (experimental)
+## Cross validation experiments
 
 In verification experiements, it is unecessary to run the OI on a full high resolution grid. INstead one wishes to only output the analysis at points where the analysis will be evaluated at. Gridpp provides OI functions that perform OI only for a set of output points.
 
