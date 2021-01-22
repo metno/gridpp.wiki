@@ -14,7 +14,7 @@ This wiki includes documentation and examples of how to use the python interface
 
 ## API reference
 
-The reference for available functions in the gridpp API is found [[here|https://tnipen.github.io/gridpp_docs/]].
+The reference for available functions in the gridpp API is found [[here|https://metno.github.io/gridpp/]].
 
 ## News
 
