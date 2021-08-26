@@ -36,6 +36,12 @@ structure = gridpp.BarnesStructure(grid, h, v, w)
 ```
 where points are a Points object with the observations, and grid is the desired grid to compute the decorrelation lengths for. In this case, h is the distance to the 5th nearest observation point.
 
+Using a spatially varying structure function is tricky, because it often creates artifacts in the final OI analysis. This is especially true if the decorrelation lengths vary quickly in space. Consider to smooth the field, for example using a neighbourhood filter:
+
+```python3
+h = gridpp.neighbourhood(h, 5, gridpp.Mean)
+```
+
 ## Observation operator
 
 Applying the observation operator to the background field results in a vector of values at the observation points. There are several methods to do this, but a typical one is nearest neighbour.
