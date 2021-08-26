@@ -24,6 +24,18 @@ A Cressman structure function is also available, where correlations decrease lin
 structure = gridpp.CressmanStructure(100000, 200)
 ```
 
+## Spatially varying structure function (coming in v0.6.0)
+
+The length scales in the Barnes structure function defined above is static. HOwever in some cases it can be useful to allow the decorrelation lengths to vary with the station density. The BarnesStructure class can also be initialized with a 2D field of decorrelation lengths. The grid you chose to compute the lengths for does not have to be the same grid you will use in the OI. The OI function will use the nearest neighbour in the decorrelation length grid when determining what decorrelation length to use.
+
+```python3
+h = gridpp.distance(points, grid, 5)
+v = 200 * np.ones(h.shape)
+w = np.zeros(h.shape)
+structure = gridpp.BarnesStructure(grid, h, v, w)
+```
+where points are a Points object with the observations, and grid is the desired grid to compute the decorrelation lengths for. In this case, h is the distance to the 5th nearest observation point.
+
 ## Observation operator
 
 Applying the observation operator to the background field results in a vector of values at the observation points. There are several methods to do this, but a typical one is nearest neighbour.
