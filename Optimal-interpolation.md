@@ -24,7 +24,7 @@ A Cressman structure function is also available, where correlations decrease lin
 structure = gridpp.CressmanStructure(100000, 200)
 ```
 
-## Spatially varying structure function (coming in v0.6.0)
+## Spatially varying structure function
 
 The length scales in the Barnes structure function defined above is static. HOwever in some cases it can be useful to allow the decorrelation lengths to vary with the station density. The BarnesStructure class can also be initialized with a 2D field of decorrelation lengths. The grid you chose to compute the lengths for does not have to be the same grid you will use in the OI. The OI function will use the nearest neighbour in the decorrelation length grid when determining what decorrelation length to use.
 
