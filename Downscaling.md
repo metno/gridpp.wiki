@@ -46,3 +46,5 @@ This creates a vertical gradient for each gridpoint. This can then be applied to
 ```python
 ovalues = gridpp.full_gradient(igrid, ogrid, temp_analysis[:, :, 0], gradient)
 ```
+
+The `full_gradient` function also supports downscaling using gradients with respect to the land_area_fraction.
