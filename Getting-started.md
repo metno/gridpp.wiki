@@ -13,8 +13,6 @@ The analysis and forecast files contains NWP output at 2.5 km resolution from th
 
 Only one of the two output files are needed. The small output file contains a small domain covering south eastern Norway and is suitable for quick testing. The large output grid covers the whole Scandinavian peninsula, but the examples will take longer to compute. Both output files are at 1.0 km resolution.
 
-[[images/t2m.jpg]]
-
 To get ready for the examples in the next sections, run the code below to set up necessary variables. This retrieves air temperature and precipitation from the observation, analysis, and forecast files as well as metadata about the grids.
 
 ```python
@@ -48,3 +46,5 @@ with netCDF4.Dataset('obs.nc', 'r') as file:
     temp_obs = file.variables['air_temperature_2m'][:, 0]
     precip_obs = file.variables['precipitation_amount'][:, 0]
 ```
+
+[[images/t2m.jpg]]
