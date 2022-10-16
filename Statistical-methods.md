@@ -12,7 +12,7 @@ where `input` is either a scalar, a 1D vector, or a 2D vector; `curve` is a cali
 Quantile mapping uses the relationship between historical forecasts and a reference dataset. A curve is created by sorting the forecast and reference points.
 
 ```python
-curve = gridpp.quantile_mapping_curve(ref, fcst)
+ref_curve, fcst_curve = gridpp.quantile_mapping_curve(ref, fcst)
 ```
 where `fcst` is a 1D vector of forecast samples and `ref` is a 1D vector of reference samples
 
@@ -21,8 +21,8 @@ Here is an example where a curve is computed and applied to an input:
 input = 275
 fcst = [250, 270, 290, 310]
 ref = [240, 275, 290, 305]
-curve gridpp.quantile_mapping_curve(ref, fcst)
-adjusted = gridpp.apply_curve(input, curve, gridpp.OneToOne, gridpp.OneToOne)
+ref_curve, fcst_curve = gridpp.quantile_mapping_curve(ref, fcst)
+adjusted = gridpp.apply_curve(input, ref_curve, fcst_curve, gridpp.OneToOne, gridpp.OneToOne)
 ```
 
 ## Extrapolation policy
