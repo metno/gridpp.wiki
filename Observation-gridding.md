@@ -1,5 +1,6 @@
 Gridpp includes functions to take observations at points and interpolate them onto a grid, also called gridding.
 
+## Gridding functions
 The `gridding` function takes all observations within a radius of a gridpoint, and aggregates the using a statistic (e.g. mean):
 
 ```python
@@ -20,3 +21,17 @@ gridpp.gridding(igrid, points, temp_analysis[:, :, 0], min_num, statistic)
 ```
 
  This differs from `gridding` in that each observation is only used once. The `gridding` will in general let you create a smoother field, by increasing the `radius` argument.
+
+## Counting function
+
+Gridpp also has functions for count the number of observations within a radius. The following counts, for each gridpoint, how many points are within the radius:
+
+```python
+radius = 30000 # m
+gridpp.count(points, igrid, radius)
+```
+Reversing the first two arguments computes the number of gridpoints that are close to each point:
+
+```python
+gridpp.count(igrid, points, radius)
+```
