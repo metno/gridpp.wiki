@@ -1,7 +1,7 @@
 * [[Introduction|https://github.com/metno/gridpp/wiki]]
 * [[Installation]]
-* [[Dataset for testing]]
 * [[Gridpp API]]
+  - [[Dataset for testing]]
   - [[Getting started]]
   - [[Location classes]]
   - [[Diagnosing variables]]
