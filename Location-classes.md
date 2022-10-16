@@ -8,7 +8,7 @@ The `Points` class encapsulates a 1 dimensional vector of locations. Objects can
 ```python
 points = gridpp.Points(lats, lons)
 ```
-`Grid` and `Points` are used extensively in gridpp, to represent metadata about gridded fields and (typically) observations, respectively. 
+`Grid` and `Points` are used extensively in gridpp, to represent metadata about gridded fields and observations, respectively. 
 These objects can cost a few seconds to initialize for large datasets (millions of points), however, once they are created they can be reused many times in different function calls.
 
 Auxillary metadata fields such as altitude [m] and land area fraction [between 0 and 1] can be added as follows:
