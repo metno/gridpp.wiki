@@ -19,7 +19,7 @@ Uses the four nearest neighbours and interpolates bilinearly between those.
 ovalues = gridpp.bilinear(igrid, ogrid, temp_analysis[:, :, 0])
 ```
 
-## Gradient-based
+## Gradient-based downscaling
 
 Some meteorological variables such as temperature change predictably with elevation. When a high resolution topography is available, coarse resolution models can be downscaled by fitting the variable to the new topography. Currently, the API supports a constant elevation gradient:
 
@@ -29,4 +29,18 @@ ovalues = gridpp.simple_gradient(igrid, ogrid,
              temp_analysis[:, :, 0], gradient)
 ```
 
-More advanced methods, where the gradient is allowed to vary dynamically will be added in the future.
+A more advanced methods can be used, where the gradient is allowed to vary dynamically in space. First, compute a local gradient:
+```python
+gradient_type = gridpp.LinearRegression
+half_width = 5
+min_num = 10
+min_range = 100            # m
+default_gradient = -0.0065 # C/m
+gradient = gridpp.calc_gradient(igrid.get_elevs(), temp_analysis[:, :, 0], gradient_type, half_width, min_num, min_range, default_gradient)
+```
+
+This creates a vertical gradient for each gridpoint. This can then be applied to the downscaled grid:
+
+```python
+ovalues = gridpp.full_gradient(igrid, ogrid, temp_analysis[:, :, 0], gradient)
+```
