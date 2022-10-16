@@ -1,3 +1,4 @@
+## Download example dataset
 We have created a dataset that can be used for testing both the gridpp library and the command-line tool.
 The set includes five files that  can be downloaded here:
 
@@ -12,6 +13,8 @@ Large output grid | [output_large.nc](https://thredds.met.no//thredds/fileServer
 The analysis and forecast files contains NWP output at 2.5 km resolution from the Metcoop Ensemble Prediction System (MEPS) model used operationally by the Norwegian Meteorological Institute, Swedish Meteorological and Hydrological Institute, and the Finnish Meteorological Institute. Temperature and precipitation is included. This will allow you to test most of the features of gridpp.
 
 Only one of the two output files are needed. The small output file contains a small domain covering south eastern Norway and is suitable for quick testing. The large output grid covers the whole Scandinavian peninsula, but the examples will take longer to compute. Both output files are at 1.0 km resolution.
+
+## Code setup
 
 To get ready for the examples in the next sections, run the code below to set up necessary variables. This retrieves air temperature and precipitation from the observation, analysis, and forecast files as well as metadata about the grids.
 
