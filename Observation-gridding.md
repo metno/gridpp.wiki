@@ -22,7 +22,7 @@ gridpp.gridding(igrid, points, temp_analysis[:, :, 0], min_num, statistic)
 
  This differs from `gridding` in that each observation is only used once. The `gridding` will in general let you create a smoother field, by increasing the `radius` argument.
 
-## Counting function
+## Counting functions
 
 Gridpp also has functions for count the number of observations within a radius. The following counts, for each gridpoint, how many points are within the radius:
 
@@ -34,4 +34,12 @@ Reversing the first two arguments computes the number of gridpoints that are clo
 
 ```python
 gridpp.count(igrid, points, radius)
+```
+
+## Distance functions
+
+You can also compute the distance to the nearest points:
+```python
+radius = 30000 # m
+gridpp.distance(points, igrid, radius)
 ```
