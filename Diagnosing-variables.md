@@ -21,6 +21,18 @@ y = 5
 wind_speed = gridpp.wind_speed(x, y)
 ```
 
+## Pressure
+
+To estimate sea level pressure from pressure at an altitude, use:
+
+```python
+pressure = 90000  # pa
+altitude = 1000   # m
+temperature = 273 # K
+rh = 0.7          # 1
+sea_level_pressure = gridpp.sea_level_pressure(pressure, altitude, temperature, rh)
+```
+
 ## Aviation
 
 To compute QNH from surface pressure and altitude:
