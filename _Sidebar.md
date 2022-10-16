@@ -2,7 +2,7 @@
 * [[Installation]]
 * [[Dataset for testing]]
 * [[Gridpp API]]
-  - [[Python setup]]
+  - [[Getting started]]
   - [[Location classes]]
   - [[Diagnosing variables]]
   - [[Downscaling]]
