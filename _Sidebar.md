@@ -10,6 +10,7 @@
   - [[Diagnosing variables]]
   - [[Neighbourhood methods]]
   - [[Optimal interpolation]]
+  - [[Benchmarking your system]]
 * [[Gridpp command-line client]]
   - [[Input/output files]]
   - [[Variables]]
