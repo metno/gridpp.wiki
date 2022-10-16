@@ -5,7 +5,7 @@ Run the script as follows:
 python benchmark.py
 ```
 
-The script runs a set of gridpp functions, computes the time required, and compares this to what is expected.
+The script runs a set of gridpp functions, computes the time required, and compares this to what is expected. Here is an example output:
 
 ```
 Gridpp benchmark (gridpp version 0.6.0)
@@ -37,3 +37,5 @@ apply_curve                              0.06     0.05   -15.04 %
 apply_curve gridded                      0.87     1.02    16.67 %
 test_vec3_input                          0.35     0.34    -3.89 %
 ```
+
+The expected times are based on a 3.4GHz Intel i7 processor. Most likely, your results will either be consistently faster or slower than the benchmark. You can also test the parallelization performance of the code. Just invoke the `-j2` argument (which will compare running on 1 and 2 cores). Note that not all functions have good scaling.
