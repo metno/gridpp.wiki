@@ -38,8 +38,10 @@ gridpp.count(igrid, points, radius)
 
 ## Distance functions
 
-You can also compute the distance to the nearest points:
+You can also compute the distance to the nearest point, for each gridpoint:
 ```python
 radius = 30000 # m
 gridpp.distance(points, igrid, radius)
 ```
+
+The first two arguments can also be reversed to compute the distance to the nearest gridpoint, for each point.
