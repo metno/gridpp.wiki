@@ -1,6 +1,6 @@
 ## Links
 
-- [[https://tnipen.github.io/2020/06/15/titanlib-gridpp.html|Example]] of creating gridded analyses using gridpp 
+- [[Example|https://tnipen.github.io/2020/06/15/titanlib-gridpp.html]] of creating gridded analyses using gridpp 
 
 ## Other relevant software
 
