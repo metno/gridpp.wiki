@@ -1,4 +1,4 @@
-Gridpp has convenience functions for converting between related weather variables. As of v0.4.2, functions taking scalar inputs are supported, but this will be expanded to vectorized versions in the future.
+Gridpp has convenience functions for converting between related weather variables. The functions have both scalar and vector versions.
 
 ## Humidity
 There are several humidity variables: dewpoint temperature, relative humidity, and wetbulb temperature. These can be diagnosed from each other in combination with temperature (and pressure for wetbulb):
