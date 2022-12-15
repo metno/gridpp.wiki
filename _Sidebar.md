@@ -11,6 +11,7 @@
   - [[Statistical methods]]
   - [[Benchmarking your system]]
   - [[Gridpp in R]]
+  - [[Gridpp in C++|Gridpp in C plus plus]]
 * [[Gridpp command-line client]]
   - [[Input/output files]]
   - [[Variables]]
