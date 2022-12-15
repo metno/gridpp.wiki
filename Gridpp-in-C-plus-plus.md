@@ -6,7 +6,7 @@ include <gridpp.h>
 
 int main(void) {
 
-    // Create some fake data
+    // Define a coarse-scale grid and create some fake temperature data on this grid
     coarse_lats = gridpp::init_vec2(6, 5);
     coarse_lons = gridpp::init_vec2(6, 5);
     coarse_temperature = gridpp::init_vec2(6, 5);
@@ -19,6 +19,7 @@ int main(void) {
     }
     coarse_grid = gridpp::Grid(lats, lons)
 
+    // Define the desired-fine scale grid
     fine_lats = gridpp::init_vec2(61, 51);
     fine_lons = gridpp::init_vec2(61, 51);
     for(int y = 0; y < 61; y++) {
@@ -29,7 +30,7 @@ int main(void) {
     }
     fine_grid = gridpp::Grid(lats, lons)
 
-    // Perform interpolation
+    // Perform interpolation from the coarse grid to the fine grid
     fine_temperature = gridpp::bilinear(coarse_grid, fine_grid, coarse_temperature)
 }
 ```
