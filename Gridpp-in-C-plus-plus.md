@@ -1,6 +1,6 @@
 ## Example code
 
-To use gridpp in C++, include the header file and read the API documentation for available functions.
+To use gridpp in C++, include the header file. Have a look at the API documentation ([[https://metno.github.io/gridpp/]]) for available functions.
 
 ```c++
 #include <gridpp.h>
