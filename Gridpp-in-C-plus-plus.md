@@ -34,6 +34,7 @@ int main(void) {
 }
 ```
 
+## Compilation
 Here is how this can be compiled:
 ```bash
 g++ example.cpp -l gridpp
