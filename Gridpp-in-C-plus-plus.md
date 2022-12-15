@@ -5,7 +5,7 @@ To use gridpp in C++, include the header file and read the API documentation for
 ```c++
 
 #include <gridpp.h>
-using gridpp
+using namespace gridpp
 
 int main(void) {
 
