@@ -1,6 +1,6 @@
 The gridpp library contains functions for the core algorithms in gridpp. Gridpp is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. *This wiki focuses on examples using the python interface*. See the sections on [[Gridpp in C++|Gridpp-in-C-plus-plus]] and [[Gridpp-in-R]] in the sidebar for specialized info for those languages.
 
-The **documentation** for the functions in the API is found at [[https://metno.github.io/gridpp/|https://metno.github.io/gridpp/]]. This wiki describes the features of the latest released version of gridpp, however the API reference contains lists of functions for all versions of the API
+The **documentation** for the functions in the API is found at [[https://metno.github.io/gridpp/|https://metno.github.io/gridpp/]]. This wiki describes the features of the latest released version of gridpp, however the API reference contains lists of functions for all versions of the API.
 
 After installing the package, gridpp can be loaded with `import gridpp`. There are no submodules in gridpp, so all functions are accessed with `gridpp.<function>`. Read the [[header file documentation|https://metno.github.io/gridpp/namespacegridpp.html]] to see available functions. All functions available in the C++ library are also made available in python, with the same function signature. For example, the C++ function:
 ```c++
