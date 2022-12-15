@@ -48,3 +48,15 @@ ovalues = gridpp.full_gradient(igrid, ogrid, temp_analysis[:, :, 0], gradient)
 ```
 
 The `full_gradient` function also supports downscaling using gradients with respect to the land_area_fraction.
+
+## Smart-neighbour downscaling
+The smart neighbour approach picks a nearby gridpoint from the coarse grid that has similar characteristics to the lookup point. The nearest neighbour may for example not be at the same elevation as the lookup point.
+
+This method requires you to specify how two points are considered to be similar. We use a structure function to define this. For more information, see the section on [[structure function|Optimal-interpolation#structure-function]] under the optimal interpolation description. The structure function defines the correlation between two points, and the smart downscaling method will pick the nearby points with the highest correlation. 
+
+It is important to fine-tune the horizontal and vertical scales. Longer horizontal scales will allow the method to find points further away. However, picking a far away point can be problematic if there are horizontal gradients in the field. Another parameter is the number of neighbours to average. If this is set to 5, then the 5 best neighbours will be averaged. This will generally be more robust.
+
+```python
+structure = gridpp.BarnesStructure(10000, 100)
+ovalues = gridpp.smart(igrid, ogrid, temp_analysis[:, :, 0], structure)
+```
