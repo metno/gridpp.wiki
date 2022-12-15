@@ -55,9 +55,13 @@ int main(void) {
 ```
 
 ## Compiling and running
-Here is how this program (save it as example.cpp) can be compiled and run:
+Save the code as example.cpp and compile the program by linking with the gridpp library:
 ```bash
 g++ example.cpp -l gridpp -fopenmp -o example
+```
+
+Run the example program like this:
+```
 ./example
 
 Coarse scale temperature
