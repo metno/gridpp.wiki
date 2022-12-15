@@ -54,7 +54,7 @@ int main(void) {
 }
 ```
 
-## Compilation
+## Compiling and running
 Here is how this program (save it as example.cpp) can be compiled and run:
 ```bash
 g++ example.cpp -l gridpp -fopenmp -o example
