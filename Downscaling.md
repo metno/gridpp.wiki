@@ -56,6 +56,8 @@ This method requires you to specify how two points are considered to be similar.
 
 It is important to fine-tune the horizontal and vertical scales. Longer horizontal scales will allow the method to find points further away. However, picking a far away point can be problematic if there are horizontal gradients in the field. Another parameter is the number of neighbours to average. If this is set to 5, then the 5 best neighbours will be averaged. This will generally be more robust.
 
+Here is an example of a downscaling method that looks for smart neighbours where the horizontal scale of 10km and vertical scale of 100m:
+
 ```python
 structure = gridpp.BarnesStructure(10000, 100)
 ovalues = gridpp.smart(igrid, ogrid, temp_analysis[:, :, 0], structure)
