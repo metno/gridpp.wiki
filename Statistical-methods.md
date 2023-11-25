@@ -7,7 +7,7 @@ adjusted_fcst = gridpp.apply_curve(input, ref_curve, fcst_curve, policy_below, p
 
 where `input` is either a scalar, a 1D vector, or a 2D vector; `curve` is a calibration curve; and `policy_below` and `policy_above` define how to treat inputs that are outside the domain of the calibration curve (see Extrapolation curve below).
 
-## Curve-based calibration (e.g. quantile mapping)
+## Quantile mapping
 
 Quantile mapping uses the relationship between historical forecasts and a reference dataset. A curve is created by sorting the forecast and reference points.
 
