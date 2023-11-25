@@ -7,6 +7,8 @@ adjusted_fcst = gridpp.apply_curve(input, ref_curve, fcst_curve, policy_below, p
 
 where `input` is either a scalar, a 1D vector, or a 2D vector; `curve` is a calibration curve; and `policy_below` and `policy_above` define how to treat inputs that are outside the domain of the calibration curve (see Extrapolation curve below).
 
+When the input is 2D (i.e. a gridded forecasts), the calibration curve can either be 1D (same correction on every grid point) or 3D (different curve for each grid point). In the 3D case, the last dimension is the curve dimension.
+
 ## Quantile mapping
 
 Quantile mapping uses the relationship between historical forecasts and a reference dataset. A curve is created by sorting the forecast and reference points.
@@ -24,8 +26,6 @@ ref = [240, 275, 290, 305]
 ref_curve, fcst_curve = gridpp.quantile_mapping_curve(ref, fcst)
 adjusted = gridpp.apply_curve(input, ref_curve, fcst_curve, gridpp.OneToOne, gridpp.OneToOne)
 ```
-
-Gridded forecasts can be corrected using a gridded correction curve. In this case, the input is 2D, and ref_curve and fcst_curve are 3D fields, where the last dimension is the curve dimension.
 
 ## Extrapolation policy
 
