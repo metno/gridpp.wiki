@@ -8,6 +8,6 @@ This section considers case b). Gridpp contains several methods that can compute
 
 ## Threshold exceedance probability
 
-One example is to extract the fraction of members exceeding a threshold. This can be useful when computing the fraction of members with freezing temperatures and where a quantile mapping is needed in the downscaling from coarse to fine.
+One example is to extract the fraction of members exceeding a threshold that a varies  across the fine scale grid. This can be useful when computing the fraction of members with freezing temperatures and where a quantile mapping is needed in the downscaling from coarse to fine.
 
 In this case we can compute a threshold on each fine scale gridpoints that will give us the freezing point if the nearest neighbour from the coarse field is used.
