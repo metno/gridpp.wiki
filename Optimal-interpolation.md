@@ -126,4 +126,6 @@ structure = gridpp.Barnes
 structure_cv = gridpp.CrossValidation(structure, 2000)
 ```
 
-The `structure_cv` object can then be passed into the OI as before. This will force the correlation of all observations within a `2000` m radius of an output point to be 0, effectively discarding the observation. This approach is highly efficient for finding the optimal parameters in the OI since the computational cost is very low.
+The `structure_cv` object can then be passed into the OI as before. This will force the correlation of all observations within a `2000` m radius of an output point to be 0, effectively discarding the observation. This approach `is highly efficient for finding the optimal parameters in the OI since the computational cost is very low.
+
+For an in-depth discussion of using cross validation with gridpp, check out [[SMHI Gridded climatology|https://www.smhi.se/polopoly_fs/1.177515!/RMK_118%20%20SMHI%20Gridded%20Climatology.pdf]], where the authors have done extensive work on optimized OI parameters.
