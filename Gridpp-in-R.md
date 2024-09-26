@@ -8,7 +8,7 @@ source("gridpp.R")
 cacheMetaData(1)
 ```
 
-NOTE: there is a bug in SWIG Version 4.0.2 (we have not tested other versions), it creates a build/swig/R/gridpp.R that is not correct. A quick fix is:
+NOTE: there is a bug in SWIG Versions 4.0.2 and 4.2.1 (we have not tested other versions), it creates a build/swig/R/gridpp.R that is not correct. A quick fix is:
 ```console
 cd build/swig/R
 for i in {1..50}; do sed -i "s/all(sapply(argv\[\[$i\]\] , is.integer) || sapply(argv\[\[$i\]\], is.numeric))/all(sapply(argv\[\[$i\]\] , is.integer) | sapply(argv\[\[$i\]\], is.numeric))/g" gridpp.R; done
@@ -76,6 +76,9 @@ nc_close(nc)
 ```
 
 ## Optimal interpolation example
+
+We have verified that the following example works with swig version 4.2.1 while it does not work with version 4.0.2 (our best guess: there is a problem with the way cpp shared pointers are handled in 4.0.2, which has been fixed after version 4.1.1).
+
 ```R
 structure = BarnesStructure(10000, 0)
 pbackground = nearest(igrid, points, array2list(temp_analysis[,,1]))
