@@ -1,6 +1,6 @@
 **[Under development]**
 
-The package can be loaded as follows (from the build/extras/SWIG/R folder):
+The package can be loaded as follows (from the build/swig/R folder):
 
 ```R
 dyn.load("gridpp.so")
@@ -8,13 +8,30 @@ source("gridpp.R")
 cacheMetaData(1)
 ```
 
+NOTE: there is a bug in SWIG Version 4.0.2 (we have not tested other versions), it creates a build/swig/R/gridpp.R that is not correct. A quick fix is:
+```console
+cd build/swig/R
+for i in {1..50}; do sed -i "s/all(sapply(argv\[\[$i\]\] , is.integer) || sapply(argv\[\[$i\]\], is.numeric))/all(sapply(argv\[\[$i\]\] , is.integer) | sapply(argv\[\[$i\]\], is.numeric))/g" gridpp.R; done
+```
+
 Functions can be called in the same way as in python. Objects can also be created in the same way. However, class  member functions are called in a different way.
 
 ```R
-structure = BarnesStructure(10000, 0)
-p1 = Point(0, 0)
-p2 = Point(0, 0.1)
-Structure_corr(structure, p1, p2)
+structure <- BarnesStructure(10000, 0)
+p1 <- Point(0, 0)
+p2 <- Point(0, 0.1)
+correlation <- structure$corr(p1, p2)
+print(correlation) 
+```
+
+Alternatively, for Cartesian coordinates:
+
+```R
+structure <- BarnesStructure(10000, 0)
+p1 <- Point(0, 0, 0, 0, "Cartesian")
+p2 <- Point(30000, 0, 0, 0, "Cartesian")
+correlation <- structure$corr(p1, p2)
+print(correlation) 
 ```
 
 ### Required setup for examples
