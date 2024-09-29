@@ -34,6 +34,58 @@ correlation <- structure$corr(p1, p2)
 print(correlation) 
 ```
 
+### Structure Functions Overview
+
+There are five main analytical forms for defining structure functions in gridpp, all of which depend on the distance between two points ($d$) and a scaling length parameter ($L$): Barnes, SOAR, TOAR, Powerlaw, and Cressman.
+
+- Barnes (Barnes, 1973): This function is of the form $e^{-x^2}$, where $x = d / L$. It resembles a Gaussian function. For $L = 1$, a correlation value of 0.0013 is reached at $d = 3.65$.
+- SOAR (Second-order autoregressive function, Gasparri and Cohn, 1999): Defined as $(1 + x)⋅e^{-x}$, with $x = d / L$. For $L = 1$, a correlation value of 0.0013 is reached at $d = 8.54$.
+- TOAR (Third-order autoregressive function, Gasparri and Cohn, 1999): Has the form $(1 + x + 1/3 ⋅ x^2)⋅e^{-x}$, with $x = d / L$. For $L = 1$, a correlation value of 0.0013 is reached at $d = 9.49$.
+- Powerlaw (Gasparri and Cohn, 1999): This function is defined as $(1 + 1/2 ⋅ x^2)^{-1}$, with $x = d / L$. For $L = 1$, a correlation value of 0.0013 is reached at $d = 39.20$.
+- Cressman: The function takes the form $(L^2 - d^2) / (L^2 + d^2)$. For $L = 1$, a correlation value of 0.0013 is reached at $d = 1.002$.
+
+<img src="https://github.com/user-attachments/assets/5eda26dd-f29b-4ea7-8eb6-5c8b91c1043b" alt="Examples of structure correlation functions for $L=1$ and using a 1D distance between two points." width="600"/>
+
+The sixth structure function in GridPP is a special linear function, designed for variables with values strictly between 0 and 1, inclusive. A common use case is for variables like land area fraction, which represents the fraction of land surrounding a point. Unlike typical correlation functions, this function returns a damping factor (a value smaller or equal to 1) rather than a correlation, allowing the correlation between two points to be adjusted based on differences in their land area fractions, for example. In this context, $d$ represents the difference in land area fraction between two points, and the function is defined as: $1 − (1−min)⋅∣d∣$ where $min$ is the minimum value of the damping coefficient. If two points have identical land area fractions, the damping coefficient is 1. If the difference is maximal (e.g., one point has a fraction of 0 and the other 1), the damping coefficient is set to $min$. This structure function allows users to reduce the correlation between points with differing land area fractions while maintaining some level of correlation, particularly if the points are spatially close.
+
+The R-code used to obtain the figure above is reported in the following:
+```R
+coord  <- seq(0,10,by=0.1)
+ncoord <- length(coord)
+structure_Barnes   <- BarnesStructure(1, 0, 0)  # Example: horizontal structure
+structure_Soar     <- SoarStructure(1, 0, 0)  # Example: horizontal structure
+structure_Toar     <- ToarStructure(1, 0, 0)  # Example: horizontal structure
+structure_Powerlaw <- PowerlawStructure(1, 0, 0)  # Example: horizontal structure
+structure_Cressman <- CressmanStructure(1, 0, 0)  # Example: horizontal structure
+correlation_Barnes   <- vector( mode="numeric", length=ncoord)
+correlation_Soar     <- vector( mode="numeric", length=ncoord)
+correlation_Toar     <- vector( mode="numeric", length=ncoord)
+correlation_Powerlaw <- vector( mode="numeric", length=ncoord)
+correlation_Cressman <- vector( mode="numeric", length=ncoord)
+p1 <- Point(0, 0, 0, 0, "Cartesian")
+for (i in 1:ncoord) {
+  x <- coord[i]
+  p2 <- Point(x, 0, 0, 0, "Cartesian")
+  correlation_Barnes[i]   <- structure_Barnes$corr(p1, p2)
+  correlation_Soar[i]     <- structure_Soar$corr(p1, p2)
+  correlation_Toar[i]     <- structure_Toar$corr(p1, p2)
+  correlation_Powerlaw[i] <- structure_Powerlaw$corr(p1, p2)
+  correlation_Cressman[i] <- structure_Cressman$corr(p1, p2)
+}
+png(file="correlations.png",width=800,height=600)
+par(mar=c(5,5,1,1))
+plot(coord,correlation_Barnes, ylim=c(0,1),xlim=c(0,10),col="white",cex.axis=2,xlab="Spatial 1D Coordinate", ylab="Correlation", cex.lab=2)
+abline(v=0:100,h=seq(0,1,by=0.1),lty=2,col="gray")
+abline(v=0,h=c(0,1),lty=1,col="darkgray")
+lines(coord,correlation_Barnes,lwd=15,col="Blue")
+lines(coord,correlation_Soar,lwd=12,col="Sienna")
+lines(coord,correlation_Toar,lwd=10,col="Tan")
+lines(coord,correlation_Powerlaw,lwd=10,col="Plum2")
+lines(coord,correlation_Cressman,lwd=10,col="Chartreuse4")
+legend(x="topright",col=c("Blue","Sienna","Tan","Plum2","Chartreuse4"),lwd=15,legend=c("Barnes","SOAR","TOAR","Powerlaw","Cressman"),cex=2)
+dev.off()
+```
+
 ### Required setup for examples
 
 To get ready for the examples in the next sections, run the code below to set up necessary variables (you will also need the [[test datasets|Data-for-testing]]). This retrieves air temperature and precipitation from the observation, analysis, and forecast files as well as metadata about the grids.
