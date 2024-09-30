@@ -1,5 +1,11 @@
 **[Under development]**
 
+[Overview](#overview)<br>
+[Structure Functions Overview](#structure-functions-overview)
+[Setup for OI examples](#setup-for-OI-examples)
+
+## Overview
+
 The package can be loaded as follows (from the build/swig/R folder):
 
 ```R
@@ -34,7 +40,7 @@ correlation <- structure$corr(p1, p2)
 print(correlation) 
 ```
 
-### Structure Functions Overview
+## Structure Functions Overview
 
 There are five main analytical forms for defining structure functions in gridpp, all of which depend on the distance between two points ($d$) and a scaling length parameter ($L$): Barnes, SOAR, TOAR, Powerlaw, and Cressman.
 
@@ -85,6 +91,65 @@ lines(coord,correlation_Cressman,lwd=10,col="Chartreuse4")
 legend(x="topright",col=c("Blue","Sienna","Tan","Plum2","Chartreuse4"),lwd=15,legend=c("Barnes","SOAR","TOAR","Powerlaw","Cressman"),cex=2)
 dev.off()
 ```
+
+## Setup for OI examples
+
+To prepare for the following examples, run the code below to set up the necessary variables. This code generates a grid with Easting and Northing coordinates, where elevation increases with the Easting coordinate. The grid is split into land and sea: points where $x>y$ are classified as land, and all others as sea. Additionally, 30 observations are generated at random locations on the grid. The background values at grid points are set to 0, and the observations are all set to 1. In this setup, the analysis corresponds to the Integral Data Influence (IDI, Uboldi et al. 2008).
+
+```R
+dyn.load("/home/cristianl/projects/gridpp/build/swig/R/gridpp.so")
+source("/home/cristianl/projects/gridpp/build/swig/R/gridpp.R")
+cacheMetaData(1)
+# set grid parameters
+min_x <- 1
+max_x <- 10
+min_y <- 1
+max_y <- 10
+min_elev <- 0
+max_elev <- 20
+by_x <- .1
+by_y <- .1
+# elevation is assumed to be a function of x coord
+m <- (max_elev - min_elev) / (max_x - min_x)
+q <- min_elev - m * min_x
+# generate the regular 2D grid
+grid_x_coord <- seq( min_x, max_x, by=by_x)
+grid_y_coord <- seq( min_y, max_y, by=by_y)
+ngrid_x <- length(grid_x_coord)
+ngrid_y <- length(grid_y_coord)
+grid_points <- expand.grid( grid_x_coord, grid_y_coord)
+grid_x <- as.numeric(grid_points[,1])
+grid_y <- as.numeric(grid_points[,2])
+ngrid <- length( grid_x)
+grid_z <- m * grid_x + q
+grid_laf <- rep(0, ngrid)
+grid_laf[which(grid_x>grid_y)] <- 1
+pgrid  <- Points( grid_x, grid_y, grid_z, grid_laf, "Cartesian")
+# generate observations
+nobs <- 30
+set.seed(1)
+obs_x <- runif( nobs, min=min_x, max=max_y)
+set.seed(2)
+obs_y <- runif( nobs, min=min_y, max=max_y)
+set.seed(3)
+obs_z <- m * obs_x + q + runif( nobs, min=-3, max=3)
+obs_laf <- rep(0, nobs)
+obs_laf[which(obs_x>obs_y)] <- 1
+points <- Points( obs_x, obs_y, obs_z, obs_laf, "Cartesian")
+# set background to 0 everywhere
+background <- rep(0, ngrid)
+pbackground <- rep(0, nobs)
+# set all observations to 1 
+obs <- rep(1, nobs)
+# OI parameters
+ratios <- rep( 0.1, nobs)
+max_points <- 5
+```
+
+## Optimal Interpolation
+
+
+
 
 ### Required setup for examples
 
