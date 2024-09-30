@@ -1,8 +1,9 @@
 **[Under development]**
 
 [Overview](#overview)<br>
-[Structure Functions Overview](#structure-functions-overview)
-[Setup for OI examples](#setup-for-OI-examples)
+[Structure Functions Overview](#structure-functions-overview)<br>
+[Setup for OI examples](#setup-for-OI-examples)<br>
+[OI example: Combining Multiple Structure Functions](#OI-example-Combining-Multiple-Structure-Functions)<br>
 
 ## Overview
 
@@ -146,8 +147,90 @@ ratios <- rep( 0.1, nobs)
 max_points <- 5
 ```
 
-## Optimal Interpolation
+## OI example: Combining Multiple Structure Functions
 
+### Objective Interpolation (OI) Example: Combining Multiple Structure Functions
+
+In this example, we illustrate how to use the `optimal_interpolation()` function and define a multiple structure function that allows the user to combine three different structure functions into a single one.
+
+To define a multiple structure function, you can use one of the following approaches. Typically, a **Barnes structure function** is a good choice for describing correlations based on vertical distances (elevation differences) between points. The **linear structure function** can be used to adjust correlations between points in different surroundings, such as between inland and island locations. Finally, different structure functions (e.g., Barnes, TOAR, Cressman) can be applied to describe correlations based on the radial or horizontal distance between two points.
+
+```R
+# Create multiple structure functions
+multiple_structure_Barnes <- MultipleStructure( BarnesStructure(0.2, 0, 0), BarnesStructure(0, 1, 0), LinearStructure(0, 0, 0.5))
+multiple_structure_Soar <- MultipleStructure( SoarStructure(0.2, 0, 0), BarnesStructure(0, 1, 0), LinearStructure(0, 0, 0.5))
+multiple_structure_Toar <- MultipleStructure( ToarStructure(0.2, 0, 0), BarnesStructure(0, 1, 0), LinearStructure(0, 0, 0.5))
+multiple_structure_Powerlaw <- MultipleStructure( PowerlawStructure(0.2, 0, 0), BarnesStructure(0, 1, 0), LinearStructure(0, 0, 0.5))
+multiple_structure_Cressman <- MultipleStructure( CressmanStructure(0.2, 0, 0), BarnesStructure(0, 1, 0), LinearStructure(0, 0, 0.5))
+```
+
+
+Gridpp allows you to perform OI by calling the `optimal_interpolation()` function.
+
+```R
+# analysis, in this case is equal to the Integral Data Influence IDI 
+analysis_Barnes <- optimal_interpolation(pgrid, background, points, obs, ratios, pbackground, multiple_structure_Barnes, max_points)
+analysis_Soar <- optimal_interpolation(pgrid, background, points, obs, ratios, pbackground, multiple_structure_Soar, max_points)
+analysis_Toar <- optimal_interpolation(pgrid, background, points, obs, ratios, pbackground, multiple_structure_Toar, max_points)
+analysis_Powerlaw <- optimal_interpolation(pgrid, background, points, obs, ratios, pbackground, multiple_structure_Powerlaw, max_points)
+analysis_Cressman <- optimal_interpolation(pgrid, background, points, obs, ratios, pbackground, multiple_structure_Cressman, max_points)
+```
+
+Once defined, you can plot the analysis fields obtained from the interpolation. In the analysis, values will be close to 1 near observation locations (indicated by warm colors in the figures) and approach 0 further from the observations (shown by yellow-ish colors, with beige indicating values smaller than 0.1).
+
+The analysis fields effectively show the correlation between grid points near observations and their surrounding grid points. The spatial patterns of different horizontal correlations are clearly marked in the figures. Given the same value of $L$, **Cressman** provides the smallest neighborhoods influenced by observations, while **TOAR** or **Powerlaw** extend the influence over larger areas. The right panels of the figures show how elevation differences affect the correlations. The dashed line in the left panels marks the sharp boundary between land and sea, and you can see how correlations diminish after crossing this boundary.
+
+```R
+idi_Barnes <- array(data=analysis_Barnes, dim=c(ngrid_x,ngrid_y))
+idi_Soar <- array(data=analysis_Soar, dim=c(ngrid_x,ngrid_y))
+idi_Toar <- array(data=analysis_Toar, dim=c(ngrid_x,ngrid_y))
+idi_Powerlaw <- array(data=analysis_Powerlaw, dim=c(ngrid_x,ngrid_y))
+idi_Cressman <- array(data=analysis_Cressman, dim=c(ngrid_x,ngrid_y))
+# Figures
+breaks <- c( -1, seq( 0,1, by=0.1), 2)
+col <- c( "beige", rev( heat.colors(length(breaks)-2)))
+for (i in 1:5) {
+  if (i == 1) { str <- "Barnes"; idi <- idi_Barnes; analysis <- analysis_Barnes } else 
+  if (i == 2) { str <- "SOAR"; idi <- idi_Soar; analysis <- analysis_Soar } else 
+  if (i == 3) { str <- "TOAR"; idi <- idi_Toar; analysis <- analysis_Toar } else 
+  if (i == 4) { str <- "Powerlaw"; idi <- idi_Powerlaw; analysis <- analysis_Powerlaw } else 
+  if (i == 5) { str <- "Cressman"; idi <- idi_Cressman; analysis <- analysis_Cressman }
+  png( file=paste0("fa_",str,".png"), width=800, height=800)
+  par( mar = c( 5, 5, 1, 1))
+  image( z=idi, x=grid_x_coord, y=grid_y_coord, breaks=breaks, col=col,
+         xlab="Easting Coordinate", ylab="Northing Coordinate", cex.lab=2, cex.axis=2)
+  points( obs_x, obs_y, pch=21, bg="cornflowerblue", cex=2)
+  lines(-1000:1000,-1000:1000,lty=2)
+  text(x=8.8,y=8,labels="Land",cex=2.5)
+  text(x=8,y=8.7,labels="Sea",cex=2.5)
+  dev.off()
+  #
+  png( file=paste0("fb_",str,".png"), width=800, height=800)
+  par( mar = c( 5, 5, 1, 1))
+  plot( grid_x, grid_z,
+        xlab="Easting Coordinate", ylab="Elevation", cex.lab=2, cex.axis=2)
+  for (i in 1:length(col)) {
+    if (length(ix <- which(analysis >= breaks[i] & analysis < breaks[i+1]))>0) {
+      points( grid_x[ix], grid_z[ix], col=col[i], bg=col[i], pch=21, cex=4)
+    }
+  }
+  text(x=3,y=18,labels=str,cex=4.5)
+  points(obs_x,obs_z,pch=21, bg="cornflowerblue", cex=3)
+  dev.off()
+  system( paste0("convert +append fa_",str,".png fb_",str,".png fig_",str,".png"))
+  system( paste0("rm fa_",str,".png fb_",str,".png"))
+}
+```
+
+<img src="https://github.com/user-attachments/assets/9813108f-a36d-402d-9182-950af97a1e77" alt="Example of OI using multiple structure functions: Barnes as the radial structure function (to handle spatial correlations); Barnes as the vertical structure function (to handle vertical correlations); Linear damping to adjust the correlation based on the land area fraction." width="400"/>
+
+<img src="https://github.com/user-attachments/assets/4e7e9cfd-842b-4636-9dad-09769478b542" alt="Example of OI using multiple structure functions: SOAR as the radial structure function (to handle spatial correlations); Barnes as the vertical structure function (to handle vertical correlations); Linear damping to adjust the correlation based on the land area fraction." width="400"/>
+
+<img src="https://github.com/user-attachments/assets/e07a5291-0716-47a0-b9c2-c920838b9bdf" alt="Example of OI using multiple structure functions: TOAR as the radial structure function (to handle spatial correlations); Barnes as the vertical structure function (to handle vertical correlations); Linear damping to adjust the correlation based on the land area fraction." width="400"/>
+
+<img src="https://github.com/user-attachments/assets/0c980e83-ede4-4e0d-b857-b0f84919cfbe" alt="Example of OI using multiple structure functions: Powerlaw as the radial structure function (to handle spatial correlations); Barnes as the vertical structure function (to handle vertical correlations); Linear damping to adjust the correlation based on the land area fraction." width="400"/>
+
+<img src="https://github.com/user-attachments/assets/b1cf5d45-c702-4a38-81f3-0e5025bd507b" alt="Example of OI using multiple structure functions: Powerlaw as the radial structure function (to handle spatial correlations); Barnes as the vertical structure function (to handle vertical correlations); Linear damping to adjust the correlation based on the land area fraction." width="400"/>
 
 
 
