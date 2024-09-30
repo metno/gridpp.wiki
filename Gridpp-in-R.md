@@ -149,8 +149,6 @@ max_points <- 5
 
 ## OI example: Combining Multiple Structure Functions
 
-### Objective Interpolation (OI) Example: Combining Multiple Structure Functions
-
 In this example, we illustrate how to use the `optimal_interpolation()` function and define a multiple structure function that allows the user to combine three different structure functions into a single one.
 
 To define a multiple structure function, you can use one of the following approaches. Typically, a **Barnes structure function** is a good choice for describing correlations based on vertical distances (elevation differences) between points. The **linear structure function** can be used to adjust correlations between points in different surroundings, such as between inland and island locations. Finally, different structure functions (e.g., Barnes, TOAR, Cressman) can be applied to describe correlations based on the radial or horizontal distance between two points.
