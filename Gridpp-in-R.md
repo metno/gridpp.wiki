@@ -6,6 +6,7 @@
 - [OI example: Combining Multiple Structure Functions](#OI-example-Combining-Multiple-Structure-Functions)<br>
 - [EnSI example: Ensemble-based Statistical Interpolation](#EnSI-example-Ensemble-based-Statistical-Interpolation)<br>
   - [Setup for EnSI examples](#Setup-for-EnSI-examples)<br>
+  - [EnSI examples](#ensi-examples)<br>
 
 ## Overview
 
@@ -236,11 +237,17 @@ for (i in 1:5) {
 ### Setup for EnSI examples
 
 To prepare for the following examples, run the code below to set up the necessary variables. This code generates a **grid** with Easting and Northing coordinates, where elevation increases with the Easting coordinate. The grid is split into land and sea: points where $x<2$ are classified as sea, and all others as land. Sea points have elevation equal to 0 m. 
-A true field for the variable used (i.e. **truth**) is generated on the regular grid. This truth will serve as the basis for generating observed and background values and is modeled as a multi-variate normal 2D field, as described by Wilks (2019), cap 12.4.1 "Simulating independent MVN Variates" (Eq.(12.19)).
+A true field for the variable used (i.e. **truth**) is generated on the regular grid. This truth will serve as the basis for generating observed and background values and is modeled as a multi-variate normal 2D field, as described by Wilks (2019), cap 12.4.1 "Simulating independent MVN Variates" (Eq.(12.19)). Note that we are using two different de-correlation length for Easting and Northing distances.
 Thirty **observations** are generated at random locations on the grid, with their values extracted from the true field at those locations. The observation errors are spatially independent, following a normal distribution with mean 0 and standard deviation 0.1 units.
 The **ensemble background** consists of 30 members. We assume the background has a location-dependent bias, modeled as a linear function of the Easting coordinate. Additionally, the background members include spatially coherent noise and differ from the truth by random values drawn from a normal distribution with mean 0 and standard deviation 2 units.
 
 ```R
+# functions
+vec2listXY <- function(vec, nx, ny) {
+    ar <- array( data=vec, dim=c(nx,ny))
+    q <- lapply(seq(dim(ar)[2]), function(x) ar[ , x])
+    return(q)
+}
 # set fixed parameters
 min_x <- 1
 max_x <- 10
@@ -338,6 +345,93 @@ obs[,1] <- bilinear(bgrid, points, vec2listXY(truth, ngrid_x, ngrid_y)) + rnorm(
 for (e in 2:nens) obs[,e] <- obs[,1]
 ```
 
+The following figures display the truth and the background ensemble mean field. The left panels show the fields on the regular 2D grid, while the right panels depict the vertical profile. Dots indicate observation locations. The colors represent the values of the variable. The x-axis in the right panels also serves as a legend.
+
+<img src="https://github.com/user-attachments/assets/f7a41f16-b45d-451c-a468-801ba3e29ea6" alt="Truth" width="600"/>
+<img src="https://github.com/user-attachments/assets/285a0c07-9258-451e-9a51-aa47c5fc70fd" alt="Background ensemble mean" width="600"/>
+
+### EnSI examples
+
+Define the multiple structure function as it follows:
+
+```R
+dh_multi <- 4
+dz_multi <- 3
+lafmin_multi <- 0.8
+multiple_structure_Soar <- MultipleStructure( SoarStructure(dh_multi, 0, 0), BarnesStructure(0, dz_multi, 0), LinearStructure(0, 0, lafmin_multi))
+```
+Run **EnSI** using the function `optimal_interpolation_ensi()`. The spatial analysis method is described by Lussana et al. (2019, DOI: 10.1002/qj.3646), and it combines the background ensemble with the observations, utilizing covariances derived from the background ensemble. The user must specify the standard deviation of the observation error (obs_standard_deviations), which is a vector matching the number of observations:
+
+```R
+vec2listPE <- function(vec, np, ne) {
+    ar <- array( data=vec, dim=c(np,ne))
+    q <- lapply( seq(dim(ar)[1]), function(x) ar[x,])
+    return(q)
+}
+max_points <- 30
+obs_standard_deviations <- rep( 0.1, nobs)
+res <- optimal_interpolation_ensi(pgrid, vec2listPE(background_ens, ngrid, nens), points, as.vector(obs[,1]), obs_standard_deviations, vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, max_points)
+ensi <- matrix( unlist(res), ncol=nens, byrow=T)
+```
+
+The next examples will focus on the **EnSI-multi method**. Methodologically, the main difference between EnSI and EnSI-multi is that EnSI calculates the analysis using the ensemble background covariance, while EnSI-multi relies on the ensemble background correlations. There are additional differences as well. EnSI-multi can be applied iteratively, where the output of one iteration becomes the input for the next, in a more effective way that EnSI. EnSI-multi is designed to adjust the background of a variable at a specific observation time by considering the background from different variables or observation times. To achieve this, EnSI-multi uses up to four types of background information: 1) background, the background field to be updated; 2) pbackground, the background values at observation locations, containing the new information for updating background (must correspond to the observations in units and time); 3) background_corr, the background ensemble at grid points, used to compute correlations between background errors at grid points and pbackground errors at observation points; 4) pbackground_corr, the background ensemble at observation points, used in conjunction with background_corr to compute the correlations. Note that background and pbackground can have different units or belong to different times. Therefore, background_corr and pbackground_corr are used to compute their respective correlations on the fly. An additional feature of EnSI-multi, not available in EnSI, is the use of perturbed observations. This allows the analysis to incorporate observation uncertainty through user-specified perturbations of the observed values.
+
+Run EnSI using the function `optimal_interpolation_ensi_staticcorr_multi()`. This method is nearly equivalent to applying OI independently to each ensemble member, with the key difference being that it supports the use of perturbed observations. It is part of the EnSI-multi method because it enables the use of hybrid correlation matrices (partially flow-dependent and partially static) in a straightforward way:
+
+```R
+bratios <- rep( 1, ngrid)
+bweights <- rep( 1, ngrid)
+pratios <- rep( 0.1, nobs)
+max_points <- 30
+res <- optimal_interpolation_ensi_staticcorr_multi(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, bweights, max_points)
+ensi_multista <- matrix( unlist(res), ncol=nens, byrow=T)
+```
+
+Notes on: 1) bratios, vector representing the ratio of background error standard deviation at grid points (background) to that at observation points (pbackground). This vector contains coefficients (0-1) that adjust the analysis at grid points, accounting for differences in units and variability between the innovations (observation minus background) and the background at grid points. For example, if trusting the ensemble spread, bratios can be set as the ratio between the ensemble spread of the background to be updated and that used to compute the innovations. If the ensemble spread is not trusted at specific times or grid points, the bratios can be based on a typical expected ratio of spreads from multiple ensemble background realizations; 2) bweights, vector representing user-defined weights at grid points. The analysis at each grid point is calculated as the background value plus the analysis increment, multiplied by the weight at that point. These weights are useful when iterating over multiple observation times, for instance, allowing the user to prioritize observations that match the time of the original background. For example, if running the function over three observation times (the same as the original background, one hour prior, and two hours prior), setting the weight for the original background time to 0.8 and 0.1 for the other two times ensures that most of the modification comes from the analysis at the original background time; 3) pratios, vector representing the ratio of observation to background error variance. These coefficients (0-1) indicate the relative trust in observations versus the background. A value of 1 means equal trust in both, while values close to 0 indicate greater trust in the observations. For example, a value of 0.1 means the observations are trusted 10 times more than the background.
+
+Run EnSI-multi using the function `optimal_interpolation_ensi_multi()`. In this case, the correlations used for OI are derived from the background ensemble, as described earlier. In this example, EnSI-multi is not being applied in a loop:
+
+```R
+bratios <- rep( 1, ngrid)
+bweights <- rep( 1, ngrid)
+pratios <- rep( 0.1, nobs)
+max_points <- 30
+res <- optimal_interpolation_ensi_multi(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, bweights, max_points)
+ensi_multidyn <- matrix( unlist(res), ncol=nens, byrow=T)
+```
+
+Run EnSI-multi by combining `optimal_interpolation_ensi_multi()` and `optimal_interpolation_ensi_staticcorr_multi()` to apply hybrid correlations. This approach can be advantageous when the ensemble background is overconfident, causing the analysis to stay too close to the background, while observations in the same area may suggest that the truth lies outside the ensemble envelope. Note that in this case, we increase pratios:
+
+```R
+bratios <- rep( 1, ngrid)
+bweights <- rep( 1, ngrid
+pratios <- rep( 1, nobs)
+pensi_multidyn <- array(data=NA, dim=c(nobs, nens))
+res <- optimal_interpolation_ensi_multi(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, bweights, max_points)
+ensi_multidyn <- matrix( unlist(res), ncol=nens, byrow=T)
+for (e in 1:nens) 
+  pensi_multidyn[,e] <- bilinear(bgrid, points, vec2listXY(ensi_multidyn[,e], ngrid_x, ngrid_y))
+res <- optimal_interpolation_ensi_staticcorr_multi(pgrid, bratios, vec2listPE(ensi_multidyn, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pensi_multidyn, nobs, nens), multiple_structure_Soar, bweights, max_points)
+ensi_multihyb <- matrix( unlist(res), ncol=nens, byrow=T)
+```
+
+The following figures display the fields as indicated. The left panels show the fields on the regular 2D grid, while the right panels depict the vertical profile. Dots indicate observation locations. The colors represent the values of the variable. The x-axis in the right panels also serves as a legend.
+
+<img src="https://github.com/user-attachments/assets/f7a41f16-b45d-451c-a468-801ba3e29ea6" alt="Truth" width="600"/>
+<img src="https://github.com/user-attachments/assets/285a0c07-9258-451e-9a51-aa47c5fc70fd" alt="Background ensemble mean" width="600"/>
+<img src="https://github.com/user-attachments/assets/f2ace70a-dc88-476b-85f4-e1dca7f59005" alt="EnSI ensemble mean" width="600"/>
+<img src="https://github.com/user-attachments/assets/f77d6adb-b7aa-4984-a05f-435d8f7c30d8" alt="EnSI-multi static ensemble mean" width="600"/>
+<img src="https://github.com/user-attachments/assets/f67e4e7a-18d6-4bea-8630-9fc6c86d63a2" alt="EnSI-multi dyn ensemble mean" width="600"/>
+<img src="https://github.com/user-attachments/assets/c4cea59b-c8b8-436e-bf3f-dd9fec95a237" alt="EnSI-multi hyb ensemble mean" width="600"/>
+
+The following figures are similar to the figure above but represent an individual ensemble member:
+
+<img src="https://github.com/user-attachments/assets/f7a41f16-b45d-451c-a468-801ba3e29ea6" alt="Truth" width="600"/>
+<img src="https://github.com/user-attachments/assets/44b52afb-a64f-42e3-90ba-e95380e7c6a2" alt="Bkg member 1" width="600"/>
+<img src="https://github.com/user-attachments/assets/53435424-ddbc-4217-b304-c5c496a9388e" alt="Ensi member 1" width="600"/>
+<img src="https://github.com/user-attachments/assets/93467bd1-ed1e-40c5-9381-59de4dd2b5c8" alt="Ensi-multi stat member 1" width="600"/>
+<img src="https://github.com/user-attachments/assets/a790d5fa-5b6b-4571-aa67-0b21d88ba58d" alt="Ensi-multi dyn member 1" width="600"/>
+<img src="https://github.com/user-attachments/assets/7d4c7608-388e-45f5-b4f8-f60ec4892cfc" alt="Ensi-multi hyb member 1" width="600"/>
 
 ### Required setup for examples
 
