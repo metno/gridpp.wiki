@@ -7,6 +7,7 @@
 - [EnSI example: Ensemble-based Statistical Interpolation](#EnSI-example-Ensemble-based-Statistical-Interpolation)<br>
   - [Setup for EnSI examples](#Setup-for-EnSI-examples)<br>
   - [EnSI examples](#ensi-examples)<br>
+  - [Code used for plotting](#code-used-for-plotting)<br>
 
 ## Overview
 
@@ -432,6 +433,111 @@ The following figures are similar to the figure above but represent an individua
 <img src="https://github.com/user-attachments/assets/93467bd1-ed1e-40c5-9381-59de4dd2b5c8" alt="Ensi-multi stat member 1" width="600"/>
 <img src="https://github.com/user-attachments/assets/a790d5fa-5b6b-4571-aa67-0b21d88ba58d" alt="Ensi-multi dyn member 1" width="600"/>
 <img src="https://github.com/user-attachments/assets/7d4c7608-388e-45f5-b4f8-f60ec4892cfc" alt="Ensi-multi hyb member 1" width="600"/>
+
+## Code used for plotting
+
+```R
+plot_field <- function( ffout, x, col1=NA, breaks1=NA) {
+  if (any(is.na(breaks1))) { col1 <- col; breaks1 <- breaks}
+  png( file=ffout, width=800, height=800)
+  par(mar=c(4,5,1,1))
+  image( x=grid_x_coord, y=grid_y_coord, 
+         z=array( data=x, dim=c(ngrid_x,ngrid_y)), 
+         breaks=breaks1, col=col1,
+         xlab="Easting Coordinate (elevation increases from West to East)", ylab="Northing Coordinate", cex.lab=2, cex.axis=2)
+  for (i in 1:length(col1)) {
+    if (length(ix <- which(obs[,1] >= breaks1[i] & obs[,1] < breaks1[i+1]))>0) {
+      points( obs_x[ix], obs_y[ix], bg=col1[i], pch=21, cex=3, lwd=3)
+    }
+  }
+  abline(v=land_sea_xlim, lty=2, lwd=3)
+  mtext( side=1, line=-2, at=1.5, text="Sea", cex=3)
+  mtext( side=1, line=-2, at=2.6, text="Land", cex=3)
+  devnull <- dev.off()
+  print(ffout)
+}
+
+plot_vertical <- function( ffout, x, str=NA, str1=NA) {
+  png( file=ffout, width=800, height=800)
+  par( mar = c( 5, 5, 1, 1))
+  plot( x, grid_z, xlim=xlim, ylim=ylim,
+        xlab="Variable values", ylab="Elevation", col="white", cex.lab=2, cex.axis=2)
+  for (i in 1:length(col)) {
+    if (length(ix <- which(x >= breaks[i] & x < breaks[i+1]))>0) {
+      points( x[ix], grid_z[ix], col="lightgray", bg=col[i], pch=22, cex=3)
+    }
+  }
+  for (i in 1:length(col)) {
+    if (length(ix <- which(obs[,1] >= breaks[i] & obs[,1] < breaks[i+1]))>0) {
+      points( obs[ix,1], obs_z[ix], bg=col[i], pch=21, col="black", lwd=3, cex=4)
+    }
+  }
+  if (!is.na(str)) {
+    text(x=-6, y=20, str, cex=4, adj = c(0,0))
+  }
+  if (!is.na(str1)) {
+    text(x=-6, y=18.5, str1, cex=3, adj = c(0,0))
+  }
+  devnull <- dev.off()
+  print(ffout)
+}
+```
+
+```R
+bkg_mean <- rowMeans(background_ens)
+ensi_mean <- rowMeans(ensi)
+ensi_multista_mean <- rowMeans(ensi_multista)
+ensi_multidyn_mean <- rowMeans(ensi_multidyn)
+ensi_multihyb_mean <- rowMeans(ensi_multihyb)
+
+all <- c( truth, bkg_mean, ensi_mean, ensi_multista_mean, ensi_multidyn_mean, ensi_multihyb_mean)
+xlim <- range( all, na.rm=T)
+ylim <- range( c( grid_z, obs_z), na.rm=T)
+
+breaks <- seq( floor( min( all, na.rm=T)), ceiling( max( all, na.rm=T)), by=2 )
+breaks[1] <- (-100); breaks[length(breaks)] <- 100
+col <- rev(rainbow(length(breaks)-1))
+
+fftruth <- paste0("map_01_truth.png")
+plot_field( fftruth, truth)
+fftruthv <- paste0("vert_01_truth.png")
+plot_vertical( fftruthv, truth, str="Truth")
+
+ffbkg <- paste0("map_02_bkg.png")
+plot_field( ffbkg, bkg_mean)
+ffbkgv <- paste0("vert_02_bkg.png")
+plot_vertical( ffbkgv, bkg_mean, str="Background", str1="ensemble mean")
+
+ffensi <- paste0("map_03_ensi.png")
+plot_field( ffensi, ensi_mean)
+ffensiv <- paste0("vert_03_ensi.png")
+plot_vertical( ffensiv, ensi_mean, str="EnSI", str1="ensemble mean")
+
+ffensi_multista <- paste0("map_04_ensi_multista.png")
+plot_field( ffensi_multista, ensi_multista_mean)
+ffensi_multistav <- paste0("vert_04_ensi_multista.png")
+plot_vertical( ffensi_multistav, ensi_multista_mean, str="EnSI multi Static", str1="ensemble mean")
+
+ffensi_multidyn <- paste0("map_05_ensi_multidyn.png")
+plot_field( ffensi_multidyn, ensi_multidyn_mean)
+ffensi_multidynv <- paste0("vert_05_ensi_multidyn.png")
+plot_vertical( ffensi_multidynv, ensi_multidyn_mean, str="EnSI multi Dynamic", str1="ensemble mean")
+
+ffensi_multihyb <- paste0("map_06_ensi_multihyb.png")
+plot_field( ffensi_multihyb, ensi_multihyb_mean)
+ffensi_multihybv <- paste0("vert_06_ensi_multihyb.png")
+plot_vertical( ffensi_multihybv, ensi_multihyb_mean, str="EnSI multi Hybrid", str1="ensemble mean")
+
+system( paste0("convert +append map_01_truth.png vert_01_truth.png combo_01_truth.png"))
+system( paste0("convert +append map_02_bkg.png vert_02_bkg.png combo_02_bkg.png"))
+system( paste0("convert +append map_03_ensi.png vert_03_ensi.png combo_03_ensi.png"))
+system( paste0("convert +append map_04_ensi_multista.png vert_04_ensi_multista.png combo_04_ensi_multista.png"))
+system( paste0("convert +append map_05_ensi_multidyn.png vert_05_ensi_multidyn.png combo_05_ensi_multidyn.png"))
+system( paste0("convert +append map_06_ensi_multihyb.png vert_06_ensi_multihyb.png combo_06_ensi_multihyb.png"))
+system( paste0("rm map_0*.png vert_0*.png"))
+```
+
+## From the previous Wiki
 
 ### Required setup for examples
 
