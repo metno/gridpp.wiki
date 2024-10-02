@@ -1,9 +1,11 @@
 **[Under development]**
 
-[Overview](#overview)<br>
-[Structure Functions Overview](#structure-functions-overview)<br>
-[Setup for OI examples](#setup-for-OI-examples)<br>
-[OI example: Combining Multiple Structure Functions](#OI-example-Combining-Multiple-Structure-Functions)<br>
+- [Overview](#overview)<br>
+- [Structure Functions Overview](#structure-functions-overview)<br>
+- [Setup for OI examples](#setup-for-OI-examples)<br>
+- [OI example: Combining Multiple Structure Functions](#OI-example-Combining-Multiple-Structure-Functions)<br>
+- [EnSI example: Ensemble-based Statistical Interpolation](#EnSI-example-Ensemble-based-Statistical-Interpolation)<br>
+  - [Setup for EnSI examples](#Setup-for-EnSI-examples)<br>
 
 ## Overview
 
@@ -92,7 +94,6 @@ lines(coord,correlation_Cressman,lwd=10,col="Chartreuse4")
 legend(x="topright",col=c("Blue","Sienna","Tan","Plum2","Chartreuse4"),lwd=15,legend=c("Barnes","SOAR","TOAR","Powerlaw","Cressman"),cex=2)
 dev.off()
 ```
-
 ## Setup for OI examples
 
 To prepare for the following examples, run the code below to set up the necessary variables. This code generates a grid with Easting and Northing coordinates, where elevation increases with the Easting coordinate. The grid is split into land and sea: points where $x>y$ are classified as land, and all others as sea. Additionally, 30 observations are generated at random locations on the grid. The background values at grid points are set to 0, and the observations are all set to 1. In this setup, the analysis corresponds to the Integral Data Influence (IDI, Uboldi et al. 2008).
@@ -230,6 +231,112 @@ for (i in 1:5) {
 
 <img src="https://github.com/user-attachments/assets/b1cf5d45-c702-4a38-81f3-0e5025bd507b" alt="Example of OI using multiple structure functions: Powerlaw as the radial structure function (to handle spatial correlations); Barnes as the vertical structure function (to handle vertical correlations); Linear damping to adjust the correlation based on the land area fraction." width="400"/>
 
+## EnSI example: Ensemble-based Statistical Interpolation
+
+### Setup for EnSI examples
+
+To prepare for the following examples, run the code below to set up the necessary variables. This code generates a **grid** with Easting and Northing coordinates, where elevation increases with the Easting coordinate. The grid is split into land and sea: points where $x<2$ are classified as sea, and all others as land. Sea points have elevation equal to 0 m. 
+A true field for the variable used (i.e. **truth**) is generated on the regular grid. This truth will serve as the basis for generating observed and background values and is modeled as a multi-variate normal 2D field, as described by Wilks (2019), cap 12.4.1 "Simulating independent MVN Variates" (Eq.(12.19)).
+Thirty **observations** are generated at random locations on the grid, with their values extracted from the true field at those locations. The observation errors are spatially independent, following a normal distribution with mean 0 and standard deviation 0.1 units.
+The **ensemble background** consists of 30 members. We assume the background has a location-dependent bias, modeled as a linear function of the Easting coordinate. Additionally, the background members include spatially coherent noise and differ from the truth by random values drawn from a normal distribution with mean 0 and standard deviation 2 units.
+
+```R
+# set fixed parameters
+min_x <- 1
+max_x <- 10
+min_y <- 1
+max_y <- 10
+min_elev <- 0
+max_elev <- 20
+by_x <- .25
+by_y <- .25
+land_sea_xlim <- 2
+nens <- 30
+nobs <- 30
+#==============================================================================
+# generate the regular 2D grid
+grid_x_coord <- seq( min_x, max_x, by=by_x)
+grid_y_coord <- seq( min_y, max_y, by=by_y)
+ngrid_x <- length(grid_x_coord)
+ngrid_y <- length(grid_y_coord)
+grid_points <- expand.grid( grid_x_coord, grid_y_coord)
+grid_x <- as.numeric(grid_points[,1])
+grid_y <- as.numeric(grid_points[,2])
+ngrid <- length( grid_x)
+# elevation is assumed to be a linear function of x coord
+m <- max_elev / (max_x - land_sea_xlim)
+q <- -m * land_sea_xlim
+grid_z <- m * grid_x + q
+grid_laf <- rep(1, ngrid)
+grid_laf[which(grid_x<land_sea_xlim)] <- 0
+grid_z[which(grid_laf==0)] <- 0
+pgrid  <- Points( grid_x, grid_y, grid_z, grid_laf, "Cartesian")
+bgrid  <- Grid( vec2listXY(grid_x, ngrid_x, ngrid_y), 
+                vec2listXY(grid_y, ngrid_x, ngrid_y), 
+                vec2listXY(grid_z, ngrid_x, ngrid_y), 
+                vec2listXY(grid_laf, ngrid_x, ngrid_y), "Cartesian")
+#==============================================================================
+# generate observation locations
+set.seed(1)
+obs_x <- runif( nobs, min=min_x, max=max_y)
+set.seed(2)
+obs_y <- runif( nobs, min=min_y, max=max_y)
+set.seed(3)
+obs_z <- m * obs_x + q + runif( nobs, min=-3, max=3)
+obs_laf <- rep(1, nobs)
+obs_laf[which(obs_x<land_sea_xlim)] <- 0
+obs_z[which(obs_laf==0)] <- 0
+obs_z[which(obs_z<0)] <- 0
+points <- Points( obs_x, obs_y, obs_z, obs_laf, "Cartesian")
+#==============================================================================
+# generate truth
+# see Wilks (2019) cap 12.4.1 "Simulating independen MVN Variates" (Eq.(12.19))
+dhx_truth <- 4
+dhy_truth <- 2
+var_truth <- 1
+mu <- rep(0, ngrid) 
+distx2 <- outer( grid_x, grid_x, FUN="-")**2
+disty2 <- outer( grid_y, grid_y, FUN="-")**2
+CovMat_truth <- var_truth * exp(-0.5 * distx2 / dhx_truth**2 -0.5 * disty2 / dhy_truth**2)
+CovMat_eig_truth <- eigen(CovMat_truth,symmetric=T)
+if (any(CovMat_eig_truth$values<0)) CovMat_eig_truth$values[CovMat_eig_truth$values<0]<-0
+CovMat_sqrt_truth <- tcrossprod( tcrossprod( CovMat_eig_truth$vectors, diag( sqrt(CovMat_eig_truth$values))), CovMat_eig_truth$vectors)
+set.seed(0)
+truth <- mu + as.vector( crossprod(CovMat_sqrt_truth, rnorm(ngrid))) - 0.5 * grid_z 
+#==============================================================================
+# generate background ensemble
+bkg_bias_at_min_x <- 5
+bkg_bias_at_max_x <- -2
+# background bias is assumed to be a linear function of x coord
+m_bkg_bias <- (bkg_bias_at_max_x - bkg_bias_at_min_x) / (max_x - min_x)
+q_bkg_bias <- bkg_bias_at_min_x - m_bkg_bias * min_x
+# add a MVN noise to the background
+dhx_ens <- 0.5
+dhy_ens <- 0.25
+var_ens <- 0.1
+CovMat_ens <- var_ens * exp(-0.5 * distx2 / dhx_ens**2 -0.5 * disty2 / dhy_ens**2)
+CovMat_eig_ens <- eigen(CovMat_ens,symmetric=T)
+if (any(CovMat_eig_ens$values<0)) CovMat_eig_ens$values[CovMat_eig_ens$values<0]<-0
+CovMat_sqrt_ens <- tcrossprod( tcrossprod( CovMat_eig_ens$vectors, diag( sqrt(CovMat_eig_ens$values))), CovMat_eig_ens$vectors)
+background_ens <- array(data=NA, dim=c(ngrid, nens))
+pbackground_ens <- array(data=NA, dim=c(nobs, nens))
+background_bias <- m_bkg_bias * grid_x + q_bkg_bias
+# background = truth + location dependent bias + bias + spatially coherent noise
+for (e in 1:nens) {
+  set.seed(e)
+  background_ens[,e] <- background_bias + truth + rnorm( 1, mean=0, sd=2) + as.vector( crossprod(CovMat_sqrt_ens, rnorm(ngrid))) 
+  pbackground_ens[,e] <- bilinear(bgrid, points, vec2listXY(background_ens[,e], ngrid_x, ngrid_y))
+}
+background_std <- mean( apply( background_ens, FUN=function(x){sd(x)}, MAR=1), na.rm=T)
+pbackground_std <- mean( apply( pbackground_ens, FUN=function(x){sd(x)}, MAR=1), na.rm=T)
+#==============================================================================
+# generate observations
+var_obs <- 0.1
+obs <- array(data=NA, dim=c(nobs, nens))
+set.seed(nens+1)
+obs[,1] <- bilinear(bgrid, points, vec2listXY(truth, ngrid_x, ngrid_y)) + rnorm(nobs, mean=0, sd=sqrt(var_obs))
+for (e in 2:nens) obs[,e] <- obs[,1]
+```
 
 
 ### Required setup for examples
