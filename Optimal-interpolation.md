@@ -17,7 +17,7 @@ The structure function specifies how analysis increments are spread spatially. G
 structure = gridpp.BarnesStructure(100000, 200)
 ```
 
-The first argument is the horizontal decorrelation length scale (in meters) and the second is the vertical decorrelation length scale (in meters). Optionally, a third argument specifying the decorrelation length across land area fraction (units 1), and a fourth argumnet specifying the maximum length that an observations will have an effect (in meters, also called the localization radius). If the third is unspecified, land area fractions are ignored in the structure function., If the fourth is unspecified, 3.64 times the horizontal scale is used.
+The first argument is the horizontal decorrelation length scale (in meters) and the second is the vertical decorrelation length scale (in meters). Optionally, a third argument specifying the decorrelation length across land area fraction (units 1), and a fourth argument specifying the maximum length that an observations will have an effect (in meters, also called the localization radius). If the third is unspecified, land area fractions are ignored in the structure function., If the fourth is unspecified, 3.64 times the horizontal scale is used.
 
 A Cressman structure function is also available, where correlations decrease linearly to 0 at the length scales:
 ```
@@ -26,7 +26,7 @@ structure = gridpp.CressmanStructure(100000, 200)
 
 ## Spatially varying structure function
 
-The length scales in the Barnes structure function defined above is static. HOwever in some cases it can be useful to allow the decorrelation lengths to vary with the station density. The BarnesStructure class can also be initialized with a 2D field of decorrelation lengths. The grid you chose to compute the lengths for does not have to be the same grid you will use in the OI. The OI function will use the nearest neighbour in the decorrelation length grid when determining what decorrelation length to use.
+The length scales in the Barnes structure function defined above is static. However in some cases it can be useful to allow the decorrelation lengths to vary with the station density. The BarnesStructure class can also be initialized with a 2D field of decorrelation lengths. The grid you chose to compute the lengths for does not have to be the same grid you will use in the OI. The OI function will use the nearest neighbour in the decorrelation length grid when determining what decorrelation length to use.
 
 ```python3
 h = gridpp.distance(points, grid, 5)
@@ -54,7 +54,7 @@ Any of gridpp's [[downscalers|Downscaling]] can be used for this, or the users c
 
 ## Error variances
 
-OI only requires the ratio of the error variance of the observations and background. Since observations are more trustworth than the background, values less than 1 are typically used. The error variance ratios are passed in as vectors, meaning that different observations can be assigned diferent ratios.
+OI only requires the ratio of the error variance of the observations and background. Since observations are more trustworthy than the background, values less than 1 are typically used. The error variance ratios are passed in as vectors, meaning that different observations can be assigned different ratios.
 
 ## Maximum locations
 
@@ -112,7 +112,7 @@ analysis = gridpp.optimal_interpolation_ensi(igrid, temp_analysis, points,
 
 ## Cross validation experiments
 
-In verification experiements, it is unecessary to run the OI on a full high resolution grid. INstead one wishes to only output the analysis at points where the analysis will be evaluated at. Gridpp provides OI functions that perform OI only for a set of output points.
+In verification experiments, it is unnecessary to run the OI on a full high resolution grid. Instead one wishes to only output the analysis at points where the analysis will be evaluated at. Gridpp provides OI functions that perform OI only for a set of output points.
 
 ```python
 analysis = gridpp.optimal_interpolation(points, pbackground, points,
@@ -126,6 +126,6 @@ structure = gridpp.Barnes
 structure_cv = gridpp.CrossValidation(structure, 2000)
 ```
 
-The `structure_cv` object can then be passed into the OI as before. This will force the correlation of all observations within a `2000` m radius of an output point to be 0, effectively discarding the observation. This approach `is highly efficient for finding the optimal parameters in the OI since the computational cost is very low.
+The `structure_cv` object can then be passed into the OI as before. This will force the correlation of all observations within a `2000` m radius of an output point to be 0, effectively discarding the observation. This approach is highly efficient for finding the optimal parameters in the OI since the computational cost is very low.
 
 For an in-depth discussion of using cross validation with gridpp, check out [[SMHI Gridded climatology|https://www.smhi.se/polopoly_fs/1.177515!/RMK_118%20%20SMHI%20Gridded%20Climatology.pdf]], where the authors have done extensive work on optimized OI parameters.
