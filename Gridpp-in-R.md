@@ -339,12 +339,15 @@ for (e in 1:nens) {
 background_std <- mean( apply( background_ens, FUN=function(x){sd(x)}, MAR=1), na.rm=T)
 pbackground_std <- mean( apply( pbackground_ens, FUN=function(x){sd(x)}, MAR=1), na.rm=T)
 #==============================================================================
-# generate observations
+# generate (perturbed) observations
 var_obs <- 0.1
 obs <- array(data=NA, dim=c(nobs, nens))
+obs_aux <- bilinear(bgrid, points, vec2listXY(truth, ngrid_x, ngrid_y))
 set.seed(nens+1)
-obs[,1] <- bilinear(bgrid, points, vec2listXY(truth, ngrid_x, ngrid_y)) + rnorm(nobs, mean=0, sd=sqrt(var_obs))
-for (e in 2:nens) obs[,e] <- obs[,1]
+for (e in 1:nens) { set.seed(nens+e); obs[,e] <- obs_aux + rnorm(nobs, mean=0, sd=sqrt(var_obs))}
+obs_mean <- rowMeans(obs)
+obs1 <- obs
+for (e in 2:nens) obs1[,e] <- obs[,1]
 ```
 
 The following figures display the truth and the background ensemble mean field. The left panels show the fields on the regular 2D grid, while the right panels depict the vertical profile. Dots indicate observation locations. The colors represent the values of the variable. The x-axis in the right panels also serves as a legend.
@@ -378,42 +381,39 @@ ensi <- matrix( unlist(res), ncol=nens, byrow=T)
 
 The next examples will focus on the **EnSI-multi method**. Methodologically, the main difference between EnSI and EnSI-multi is that EnSI calculates the analysis using the ensemble background covariance, while EnSI-multi relies on the ensemble background correlations. There are additional differences as well. EnSI-multi can be applied iteratively, where the output of one iteration becomes the input for the next, in a more effective way that EnSI. EnSI-multi is designed to adjust the background of a variable at a specific observation time by considering the background from different variables or observation times. To achieve this, EnSI-multi uses up to four types of background information: 1) background, the background field to be updated; 2) pbackground, the background values at observation locations, containing the new information for updating background (must correspond to the observations in units and time); 3) background_corr, the background ensemble at grid points, used to compute correlations between background errors at grid points and pbackground errors at observation points; 4) pbackground_corr, the background ensemble at observation points, used in conjunction with background_corr to compute the correlations. Note that background and pbackground can have different units or belong to different times. Therefore, background_corr and pbackground_corr are used to compute their respective correlations on the fly. An additional feature of EnSI-multi, not available in EnSI, is the use of perturbed observations. This allows the analysis to incorporate observation uncertainty through user-specified perturbations of the observed values.
 
-Run EnSI using the function `optimal_interpolation_ensi_staticcorr_multi()`. This method is nearly equivalent to applying OI independently to each ensemble member, with the key difference being that it supports the use of perturbed observations. It is part of the EnSI-multi method because it enables the use of hybrid correlation matrices (partially flow-dependent and partially static) in a straightforward way:
+Run EnSI using the function `optimal_interpolation_ensi_multi_ebesc()`. This method is nearly equivalent to applying OI independently to each ensemble member, with the key difference being that it supports the use of perturbed observations. It is part of the EnSI-multi method because it enables the use of hybrid correlation matrices (partially flow-dependent and partially static) in a straightforward way:
 
 ```R
 bratios <- rep( 1, ngrid)
-bweights <- rep( 1, ngrid)
 pratios <- rep( 0.1, nobs)
 max_points <- 30
-res <- optimal_interpolation_ensi_staticcorr_multi(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, bweights, max_points)
+res <- optimal_interpolation_ensi_multi_ebesc(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, max_points)
 ensi_multista <- matrix( unlist(res), ncol=nens, byrow=T)
 ```
 
-Notes on: 1) bratios, vector representing the ratio of background error standard deviation at grid points (background) to that at observation points (pbackground). This vector contains coefficients (0-1) that adjust the analysis at grid points, accounting for differences in units and variability between the innovations (observation minus background) and the background at grid points. For example, if trusting the ensemble spread, bratios can be set as the ratio between the ensemble spread of the background to be updated and that used to compute the innovations. If the ensemble spread is not trusted at specific times or grid points, the bratios can be based on a typical expected ratio of spreads from multiple ensemble background realizations; 2) bweights, vector representing user-defined weights at grid points. The analysis at each grid point is calculated as the background value plus the analysis increment, multiplied by the weight at that point. These weights are useful when iterating over multiple observation times, for instance, allowing the user to prioritize observations that match the time of the original background. For example, if running the function over three observation times (the same as the original background, one hour prior, and two hours prior), setting the weight for the original background time to 0.8 and 0.1 for the other two times ensures that most of the modification comes from the analysis at the original background time; 3) pratios, vector representing the ratio of observation to background error variance. These coefficients (0-1) indicate the relative trust in observations versus the background. A value of 1 means equal trust in both, while values close to 0 indicate greater trust in the observations. For example, a value of 0.1 means the observations are trusted 10 times more than the background.
+Notes on: 1) bratios, vector representing the ratio of background error standard deviation at grid points (background) to that at observation points (pbackground). This vector contains coefficients (0-1) that adjust the analysis at grid points, accounting for differences in units and variability between the innovations (observation minus background) and the background at grid points. For example, if trusting the ensemble spread, bratios can be set as the ratio between the ensemble spread of the background to be updated and that used to compute the innovations. If the ensemble spread is not trusted at specific times or grid points, the bratios can be based on a typical expected ratio of spreads from multiple ensemble background realizations.
 
-Run EnSI-multi using the function `optimal_interpolation_ensi_multi()`. In this case, the correlations used for OI are derived from the background ensemble, as described earlier. In this example, EnSI-multi is not being applied in a loop:
+Run EnSI-multi using the function `optimal_interpolation_ensi_multi_ebe()`. In this case, the correlations used for OI are derived from the background ensemble, as described earlier. In this example, EnSI-multi is not being applied in a loop:
 
 ```R
 bratios <- rep( 1, ngrid)
-bweights <- rep( 1, ngrid)
 pratios <- rep( 0.1, nobs)
 max_points <- 30
-res <- optimal_interpolation_ensi_multi(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, bweights, max_points)
+res <- optimal_interpolation_ensi_multi_ebe(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, max_points)
 ensi_multidyn <- matrix( unlist(res), ncol=nens, byrow=T)
 ```
 
-Run EnSI-multi by combining `optimal_interpolation_ensi_multi()` and `optimal_interpolation_ensi_staticcorr_multi()` to apply hybrid correlations. This approach can be advantageous when the ensemble background is overconfident, causing the analysis to stay too close to the background, while observations in the same area may suggest that the truth lies outside the ensemble envelope. Note that in this case, we increase pratios:
+Run EnSI-multi by combining `optimal_interpolation_ensi_multi_ebe()` and `optimal_interpolation_ensi_multi_ebesc()` to apply hybrid correlations. This approach can be advantageous when the ensemble background is overconfident, causing the analysis to stay too close to the background, while observations in the same area may suggest that the truth lies outside the ensemble envelope. Note that in this case, we increase pratios:
 
 ```R
 bratios <- rep( 1, ngrid)
-bweights <- rep( 1, ngrid
 pratios <- rep( 1, nobs)
 pensi_multidyn <- array(data=NA, dim=c(nobs, nens))
-res <- optimal_interpolation_ensi_multi(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, bweights, max_points)
+res <- optimal_interpolation_ensi_multi_ebe(pgrid, bratios, vec2listPE(background_ens, ngrid, nens), vec2listPE(background_ens, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pbackground_ens, nobs, nens), vec2listPE(pbackground_ens, nobs, nens), multiple_structure_Soar, max_points)
 ensi_multidyn <- matrix( unlist(res), ncol=nens, byrow=T)
 for (e in 1:nens) 
   pensi_multidyn[,e] <- bilinear(bgrid, points, vec2listXY(ensi_multidyn[,e], ngrid_x, ngrid_y))
-res <- optimal_interpolation_ensi_staticcorr_multi(pgrid, bratios, vec2listPE(ensi_multidyn, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pensi_multidyn, nobs, nens), multiple_structure_Soar, bweights, max_points)
+res <- optimal_interpolation_ensi_multi_ebesc(pgrid, bratios, vec2listPE(ensi_multidyn, ngrid, nens), points, vec2listPE(obs, nobs, nens), pratios, vec2listPE(pensi_multidyn, nobs, nens), multiple_structure_Soar, max_points)
 ensi_multihyb <- matrix( unlist(res), ncol=nens, byrow=T)
 ```
 
