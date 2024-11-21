@@ -129,3 +129,33 @@ structure_cv = gridpp.CrossValidation(structure, 2000)
 The `structure_cv` object can then be passed into the OI as before. This will force the correlation of all observations within a `2000` m radius of an output point to be 0, effectively discarding the observation. This approach is highly efficient for finding the optimal parameters in the OI since the computational cost is very low.
 
 For an in-depth discussion of using cross validation with gridpp, check out [[SMHI Gridded climatology|https://www.smhi.se/polopoly_fs/1.177515!/RMK_118%20%20SMHI%20Gridded%20Climatology.pdf]], where the authors have done extensive work on optimized OI parameters.
+
+## Ensemble multi mode
+
+**Optimal_interpolation_ensi_multi_ebe(...)**
+This function creates an analysis ensemble for a variable at a specific time, using inputs from the ensemble background and observations of the same or different variables and times. Users can define dynamic correlation functions through two additional background ensembles. The function supports iterative corrections to the analysis, incorporating multiple definitions of the correlation functions, multiple information sources, or both. Each ensemble member is adjusted iteratively or "ensemble member by ensemble member" (ebe).
+
+
+If we define: L as the number of grid points; S as the number of observations; E as the number of ensemble members.
+The function returns:
+*  2D vector of analised values (L, E)
+
+The list of inputs follows:
+* bpoints: Points of background field (L)
+* bratios: 1D vector (L) representing the ratio of background error standard deviation at grid points to that at observation points. The background at grid points is the value being updated, while the background at station points shares the units and time of the observations, which may differ from the background at grid points. This vector contains coefficients (0-1) that adjust the analysis at grid points, accounting for differences in units and variability between the innovations (observation minus background) and the background at grid points. For example, if trusting the ensemble spread, bratios can be set as the ratio between the ensemble spread of the background to be updated and that used to compute the innovations. If the ensemble spread is not trusted at specific times or grid points, the bratios can be based on a typical expected ratio of spreads from multiple ensemble background realizations.
+* background: 2D vector (L, E) representing the background values at grid points to be updated.
+* background_corr: 2D vector (L, E) representing the background values used to compute dynamic correlations.
+* obs_points: Observation points (S = num. observations)
+* pobs: 2D vector of perturbed observations (S, E)
+* pratios: 1D vector (S) representing the ratio of observation to background error variance. These coefficients (0-1) indicate the relative trust in observations versus the background. A value of 1 means equal trust in both, while values close to 0 indicate greater trust in the observations. For example, a value of 0.1 means the observations are trusted 10 times more than the background.
+* pbackground: 2D vector (S, E) representing the background values at observation points used to compute innovations.
+* pbackground_corr: 2D vector (S, E) representing the background values at observation points used to compute dynamic correlations.
+* structure: Structure function for the localization function
+* max_points: Maximum number of observations to use inside localization zone; Use 0 to disable
+* allow_extrapolation Allow EnSI to extrapolate increments outside increments at observations
+
+**Optimal_interpolation_ensi_multi_ebesc(...)**
+This function is similar to Optimal_interpolation_ensi_multi_ebe(...), but uses analytical functions to define correlation functions instead of ensembles. Unlike the localization functions in the previous method, the structure functions here represent static correlations.
+
+**Optimal_interpolation_ensi_multi_utem(...)**
+This function extends Optimal_interpolation_ensi() for iterative calls, similar to Optimal_interpolation_ensi_multi_ebe(...). The key difference is in generating the analysis ensemble: first, the ensemble mean is updated, followed by generating ensemble members based on background correlation functions and ensemble spread. The input parameters are the same as Optimal_interpolation_ensi_multi_ebe(...), but observations are not perturbed here.
