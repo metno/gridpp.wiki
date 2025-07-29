@@ -14,7 +14,7 @@ These objects can cost a few seconds to initialize for large datasets (millions 
 Auxillary metadata fields such as altitude [m] and land area fraction [between 0 and 1] can be added as follows:
 ```python
 grid = gridpp.Grid(lats, lons, altitudes, land_area_fractions)
-points = gridpp.Grid(lats, lons, altitudes, land_area_fractions)
+points = gridpp.Points(lats, lons, altitudes, land_area_fractions)
 ```
 
 ## Lat/lon or Cartesian coordinates
