@@ -17,7 +17,7 @@ The `gridding_nearest` function assigns each observation to its nearest gridpoin
 ```python
 min_num = 5
 statistic = gridpp.Mean
-gridpp.gridding(igrid, points, temp_analysis[:, :, 0], min_num, statistic)
+gridpp.gridding_nearest(igrid, points, temp_analysis[:, :, 0], min_num, statistic)
 ```
 
  This differs from `gridding` in that each observation is only used once. The `gridding` will in general let you create a smoother field, by increasing the `radius` argument.
