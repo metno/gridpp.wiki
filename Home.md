@@ -20,6 +20,7 @@ The reference for available functions in the gridpp API is found [[here|https://
 
 Date  | News |
 :-----|:------ |
+Sept 29, 2026 | [Version 0.8.0](https://github.com/metno/gridpp/releases/tag/v0.8.0) released
 Jan 25, 2024 | [Version 0.7.0](https://github.com/metno/gridpp/releases/tag/v0.7.0) released
 Oct 14, 2022 | [Version 0.6.0](https://github.com/metno/gridpp/releases/tag/v0.6.0) released
 Nov 9, 2020 | [Version 0.5.0](https://github.com/metno/gridpp/releases/tag/v0.5.0) released
