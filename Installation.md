@@ -4,7 +4,7 @@ The easiest is to install the latest release of the package using pip, which com
 ```bash
 pip install gridpp --user
 ```
-Precompiled binaries are available for Python 2.7 and 3.5-3.11. To check that the installation worked, run the following in python:
+Precompiled binaries are available for Python 3.10-3.14. To check that the installation worked, run the following in python:
 ```python
 import gridpp
 print(gridpp.version())
